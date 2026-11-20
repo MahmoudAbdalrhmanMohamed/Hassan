@@ -88,12 +88,17 @@ export default defineResuxConfig({
 
 ## 3. Theme Engine & Color Palette
 
-### 3.1 Storage & Variables
-- Local storage keys:
-  - `resux_hassan_theme`: `'light' | 'dark'`
-  - `resux_hassan_accent_key`: `'forest' | 'navy' | 'amber' | 'steel' | 'custom'`
-  - `resux_hassan_custom_hex`: hex string (e.g. `'#1B4332'`)
-- Root CSS variables:
+### 3.1 Cookie-Based Storage for Optimal SSR & Resilient Hydration
+- **Cookie-First Theme & Accent Persistence**:
+  - Theme and accent preferences are stored in first-party `SameSite=Lax` cookies:
+    * `resux_hassan_theme`: `'light' | 'dark'` (Max-Age: 31536000)
+    * `resux_hassan_accent_key`: `'forest' | 'navy' | 'amber' | 'steel' | 'custom'` (Max-Age: 31536000)
+    * `resux_hassan_custom_hex`: hex string (Max-Age: 31536000)
+  - Synchronous `localStorage` mirroring as resilient client fallback.
+  - **Server-Side Rendering (SSR) Integration**:
+    * Nitro server plugin / Resux request hook reads the incoming `resux_hassan_theme` cookie from the request headers and sets `<html data-theme="...">` directly on the initial SSR response HTML.
+    * This completely eliminates client hydration mismatch and guarantees zero layout shift or theme flashing.
+- **Root CSS Variables**:
   - `--accent`: active primary color
   - `--accent-ink`: text color for buttons (`#FFFFFF` or `#0F172A` based on luminance calculation)
   - `--accent-soft`: 10-18% alpha background tint
