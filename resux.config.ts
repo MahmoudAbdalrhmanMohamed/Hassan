@@ -1,236 +1,209 @@
 process.env.RESUX_HALAL_REPORT_SIGNING_SECRET =
   process.env.RESUX_HALAL_REPORT_SIGNING_SECRET || "resux-halal-report-secret-32-chars-minimum-token-abc123"
 
+const PREFS_AND_SHORTCUTS_SCRIPT = `(function(){try{var r=document.documentElement;function getC(n){var m=document.cookie.match(new RegExp('(?:^|;\\\\s*)'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';}var t=getC('resux_hassan_theme')||localStorage.getItem('resux_hassan_theme')||'light';var k=getC('resux_hassan_accent_key')||localStorage.getItem('resux_hassan_accent_key')||'forest';var c=getC('resux_hassan_custom_hex')||localStorage.getItem('resux_hassan_custom_hex')||'#1B4332';var isDark=t==='dark';if(isDark){r.setAttribute('data-theme','dark');}var p={forest:{light:['#1B4332','#FFFFFF'],dark:['#34D399','#0B1510']},navy:{light:['#0F2942','#FFFFFF'],dark:['#60A5FA','#0B0F17']},amber:{light:['#9A3412','#FFFFFF'],dark:['#FBBF24','#0B0F17']},steel:{light:['#334155','#FFFFFF'],dark:['#94A3B8','#0B0F17']}};var acc='#1B4332',ink='#FFFFFF';if(isDark||k!=='forest'){if(k==='custom'&&c){acc=c;var h=c.replace('#','');if(h.length===6){var lum=(0.299*parseInt(h.slice(0,2),16)+0.587*parseInt(h.slice(2,4),16)+0.114*parseInt(h.slice(4,6),16))/255;ink=lum>0.62?'#0F172A':'#FFFFFF';}}else{var v=(p[k]||p.forest)[isDark?'dark':'light'];acc=v[0];ink=v[1];}var ch=acc.replace('#','');var rr=parseInt(ch.slice(0,2),16)||27,gg=parseInt(ch.slice(2,4),16)||67,bb=parseInt(ch.slice(4,6),16)||50;r.style.setProperty('--accent',acc);r.style.setProperty('--accent-ink',ink);r.style.setProperty('--accent-soft','rgba('+rr+','+gg+','+bb+','+(isDark?0.22:0.12)+')');r.style.setProperty('--accent-border','rgba('+rr+','+gg+','+bb+','+(isDark?0.45:0.28)+')');var tm=document.querySelector('meta[name="theme-color"]');if(tm){tm.setAttribute('content',acc);}}}catch(e){}})();`
+
+const JSON_LD_GRAPH = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://el-hassan-resux-portfolio.vercel.app/#website",
+      "url": "https://el-hassan-resux-portfolio.vercel.app/",
+      "name": "الحسن محمد عبد اللاه | أخصائي جودة وسلامة الأغذية",
+      "alternateName": "El Hassan Mohamed | Food Safety & QA/QC Portfolio",
+      "inLanguage": ["ar-EG", "en-US"],
+      "publisher": { "@id": "https://el-hassan-resux-portfolio.vercel.app/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://el-hassan-resux-portfolio.vercel.app/#person",
+      "name": "الحسن محمد عبد اللاه عبد الغني",
+      "alternateName": [
+        "El Hassan Mohamed Abd Alla Abd ElGhani",
+        "El Hassan Mohamed",
+        "Alhassan Mohamed",
+        "الحسن محمد"
+      ],
+      "jobTitle": "Food Safety & Quality Assurance (QA/QC) Specialist",
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Food Safety & Quality Assurance Specialist",
+        "occupationalCategory": "Quality Assurance & Food Safety",
+        "description": "Specialist in Food Safety Management Systems (FSMS), ISO 22000:2018, ISO 50001:2018, ISO 14001, HACCP, PRPs, GMP, and GHP."
+      },
+      "description": "خريج كلية الزراعة جامعة عين شمس (2024) وأخصائي توكيد وجودة الأغذية وسلامة الغذاء معتمد في نظم ISO 22000:2018 و ISO 50001 و ISO 14001 و HACCP و PRPs و GMP و GHP بالجيزة والقاهرة الكبرى.",
+      "image": "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
+      "url": "https://el-hassan-resux-portfolio.vercel.app/",
+      "sameAs": [
+        "https://www.linkedin.com/in/alhassan-mohamed-184a8a286/"
+      ],
+      "email": "mailto:hm6574062@gmail.com",
+      "telephone": "+201143125143",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Giza",
+        "addressRegion": "Giza Governorate",
+        "addressCountry": "EG"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Ain Shams University",
+        "sameAs": "https://asu.edu.eg/"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Bachelor of Science in Agriculture (Ain Shams University, 2024)"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "ISO 22000:2018 – Food Safety Management Systems (FSMS)"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "HACCP & Prerequisite Programs (PRPs)"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "Good Manufacturing Practices (GMP) & Good Hygiene Practices (GHP)"
+        }
+      ],
+      "knowsAbout": [
+        "Food Safety Management Systems (FSMS)",
+        "ISO 22000:2018 & FSSC 22000",
+        "HACCP 7 Principles & Critical Control Points (CCPs)",
+        "Biological, Chemical, Physical & Allergen Hazard Analysis",
+        "Root Cause Analysis (RCA) & CAPA Procedures",
+        "Sanitation Standard Operating Procedures (SSOPs)",
+        "Cold Chain & Temperature Danger Zone Management",
+        "Poultry Production & Biosecurity Protocols"
+      ],
+      "knowsLanguage": ["ar-EG", "en-US"]
+    }
+  ]
+})
+
 export default defineResuxConfig({
   deploy: {
     target: "auto"
   },
+  router: {
+    viewTransition: true
+  },
+  routeRules: {
+    '/**': {
+      headers: { 'cache-control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, must-revalidate' }
+    },
+    '/api/**': {
+      headers: { 'cache-control': 'no-store' }
+    },
+    '/styles.css': {
+      headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' }
+    },
+    '/el-hassan-*': {
+      headers: { 'cache-control': 'public, max-age=31536000, immutable' }
+    }
+  },
+  modules: [
+    'resuxjs/i18n',
+    'security',
+    [
+      'resuxjs/fonts',
+      {
+        autoScan: false,
+        preconnect: true,
+        strategy: 'preload',
+        families: [
+          {
+            name: 'IBM Plex Sans Arabic',
+            provider: 'google',
+            weights: [400, 600, 700],
+            display: 'swap',
+            fallbacks: ['Arial']
+          },
+          {
+            name: 'Readex Pro',
+            provider: 'google',
+            weights: [600, 700],
+            display: 'swap',
+            fallbacks: ['Arial']
+          },
+          {
+            name: 'Plus Jakarta Sans',
+            provider: 'google',
+            weights: [400, 600, 700],
+            display: 'swap',
+            fallbacks: ['Arial']
+          }
+        ]
+      }
+    ]
+  ],
+  i18n: {
+    defaultLocale: 'ar',
+    fallbackLocale: 'ar',
+    strategy: 'prefix_except_default',
+    locales: [
+      { code: 'ar', name: 'العربية', dir: 'rtl' },
+      { code: 'en', name: 'English', dir: 'ltr' }
+    ]
+  },
   app: {
     head: {
-      htmlAttrs: {
-        lang: "en",
-        dir: "ltr"
-      },
-      title: "El Hassan Mohamed | Food Safety & Quality Assurance Specialist (ISO 22000, HACCP, GMP)",
+      title: 'الحسن محمد عبد اللاه | أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000, HACCP, GMP)',
       meta: [
-        { charset: "utf-8" },
-        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
-          name: "description",
-          content: "Official portfolio & ATS resume of El Hassan Mohamed Abd Alla Abd ElGhani — Agriculture Graduate (Ain Shams University, 2024) & Food Safety / Quality Assurance Specialist trained in ISO 22000:2018, ISO 50001:2018, ISO 14001, HACCP, PRPs, GMP, and GHP in Giza, Egypt."
+          name: 'description',
+          content: 'الملف المهني الرسمي والسيرة الذاتية للحسن محمد عبد اللاه عبد الغني — خريج كلية الزراعة جامعة عين شمس (2024) وأخصائي توكيد وجودة الأغذية ونظم سلامة الغذاء (ISO 22000, ISO 50001, ISO 14001, HACCP, PRPs, GMP, GHP) بالجيزة ومصر.'
         },
-        { name: "author", content: "El Hassan Mohamed Abd Alla Abd ElGhani" },
-        { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
-        { name: "googlebot", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
-        { name: "bingbot", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
-        { property: "og:type", content: "profile" },
-        { property: "og:site_name", content: "El Hassan Mohamed Portfolio" },
-        { property: "og:title", content: "El Hassan Mohamed | Food Safety & Quality Assurance Specialist" },
-        { property: "og:description", content: "Official portfolio & ATS resume of El Hassan Mohamed Abd Alla Abd ElGhani — Agriculture Graduate (Ain Shams University, 2024) & Food Safety / Quality Assurance Specialist (ISO 22000, HACCP, GMP) in Giza, Egypt." },
-        { property: "og:image", content: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg" },
-        { property: "og:image:width", content: "887" },
-        { property: "og:image:height", content: "1024" },
-        { property: "og:image:type", content: "image/jpeg" },
-        { property: "og:image:alt", content: "El Hassan Mohamed Abd Alla Abd ElGhani — Food Safety & QA/QC Specialist" },
-        { property: "og:url", content: "https://el-hassan-resux-portfolio.vercel.app/" },
-        { property: "og:locale", content: "en_US" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: "El Hassan Mohamed | Food Safety & QA Specialist" },
-        { name: "twitter:description", content: "Food Safety & QA Specialist trained in ISO 22000, HACCP, GMP. Agriculture graduate from Ain Shams University." },
-        { name: "twitter:image", content: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg" },
-        { name: "twitter:image:alt", content: "El Hassan Mohamed Abd Alla Abd ElGhani — Food Safety & QA/QC Specialist" },
-        { name: "theme-color", content: "#1B4332" },
-        { name: "geo.region", content: "EG-GZ" },
-        { name: "geo.placename", content: "Giza, Egypt" },
-        { name: "geo.position", content: "30.0131;31.2089" },
-        { name: "ICBM", content: "30.0131, 31.2089" },
-        { name: "google-site-verification", content: "googlecc11456c182b76e5" }
+        { name: 'author', content: 'El Hassan Mohamed Abd Alla Abd ElGhani' },
+        { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
+        { name: 'theme-color', content: '#1B4332' },
+        { name: 'geo.region', content: 'EG-GZ' },
+        { name: 'geo.placename', content: 'Giza, Egypt' },
+        { name: 'geo.position', content: '30.0131;31.2089' },
+        { name: 'ICBM', content: '30.0131, 31.2089' },
+        { name: 'google-site-verification', content: 'googlecc11456c182b76e5' },
+        { property: 'og:type', content: 'profile' },
+        { property: 'og:site_name', content: 'El Hassan Mohamed Portfolio' },
+        { property: 'og:image', content: 'https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg' },
+        { property: 'og:image:width', content: '887' },
+        { property: 'og:image:height', content: '1024' },
+        { property: 'og:image:type', content: 'image/jpeg' },
+        { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
-        { rel: "preconnect", href: "https://www.googletagmanager.com" },
-        { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
-        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
-        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-        { rel: "apple-touch-icon", href: "/favicon.svg" },
-        { rel: "preload", as: "style", href: "/styles.css" },
-        { rel: "stylesheet", href: "/styles.css" },
-        { rel: "canonical", href: "https://el-hassan-resux-portfolio.vercel.app/" },
-        { rel: "alternate", hreflang: "en", href: "https://el-hassan-resux-portfolio.vercel.app/" },
-        { rel: "alternate", hreflang: "x-default", href: "https://el-hassan-resux-portfolio.vercel.app/" }
+        { rel: 'preconnect', href: 'https://www.googletagmanager.com' },
+        { rel: 'dns-prefetch', href: 'https://www.googletagmanager.com' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/favicon.svg' },
+        { rel: 'stylesheet', href: '/styles.css' },
+        { rel: 'alternate', type: 'text/plain', title: 'LLMs Dossier', href: '/llms.txt' }
       ],
       script: [
         {
-          src: "https://www.googletagmanager.com/gtag/js?id=G-G1N6SFKGQG",
+          src: 'https://www.googletagmanager.com/gtag/js?id=G-G1N6SFKGQG',
           async: true
         },
         {
           innerHTML: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'G-G1N6SFKGQG');"
         },
+        { innerHTML: PREFS_AND_SHORTCUTS_SCRIPT },
+        { type: 'application/ld+json', innerHTML: JSON_LD_GRAPH }
+      ],
+      style: [
         {
-          type: "application/ld+json",
-          innerHTML: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "Person",
-                "@id": "https://el-hassan-resux-portfolio.vercel.app/#person",
-                "name": "El Hassan Mohamed Abd Alla Abd ElGhani",
-                "alternateName": [
-                  "El Hassan Mohamed",
-                  "Alhassan Mohamed",
-                  "El Hassan Mohamed Abd ElGhani",
-                  "الحسن محمد عبد اللاه عبد الغني"
-                ],
-                "jobTitle": "Food Safety & Quality Assurance Specialist",
-                "hasOccupation": {
-                  "@type": "Occupation",
-                  "name": "Food Safety & Quality Assurance Specialist",
-                  "occupationalCategory": "Quality Assurance & Food Safety",
-                  "description": "Specialist in Food Safety Management Systems (FSMS), ISO 22000:2018, ISO 50001:2018, ISO 14001, HACCP, PRPs, GMP, and GHP."
-                },
-                "description": "Agriculture Graduate (Ain Shams University, 2024) and Food Safety / Quality Assurance Specialist trained in ISO 22000:2018, ISO 50001:2018, ISO 14001, HACCP, PRPs, GMP, and GHP in Giza, Egypt.",
-                "image": "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-                "url": "https://el-hassan-resux-portfolio.vercel.app/",
-                "sameAs": [
-                  "https://www.linkedin.com/in/alhassan-mohamed-184a8a286/"
-                ],
-                "email": "mailto:hm6574062@gmail.com",
-                "telephone": "+201143125143",
-                "contactPoint": {
-                  "@type": "ContactPoint",
-                  "telephone": "+201143125143",
-                  "contactType": "recruitment",
-                  "email": "hm6574062@gmail.com",
-                  "availableLanguage": ["English", "Arabic"]
-                },
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressLocality": "Giza",
-                  "addressRegion": "Giza Governorate",
-                  "addressCountry": "EG"
-                },
-                "alumniOf": {
-                  "@type": "CollegeOrUniversity",
-                  "name": "Ain Shams University",
-                  "department": "Faculty of Agriculture"
-                },
-                "knowsAbout": [
-                  "Food Safety Management Systems (FSMS)",
-                  "ISO 22000:2018",
-                  "ISO 50001:2018",
-                  "ISO 14001:2015",
-                  "HACCP (Hazard Analysis Critical Control Point)",
-                  "Good Manufacturing Practices (GMP)",
-                  "Good Hygiene Practices (GHP)",
-                  "Prerequisite Programs (PRPs)",
-                  "Quality Assurance (QA)",
-                  "Quality Control (QC)",
-                  "Root Cause Analysis (RCA)",
-                  "Corrective and Preventive Actions (CAPA)",
-                  "Internal Auditing"
-                ],
-                "hasCredential": [
-                  {
-                    "@type": "EducationalOccupationalCredential",
-                    "name": "Bachelor of Agricultural Sciences",
-                    "credentialCategory": "degree",
-                    "recognizedBy": {
-                      "@type": "CollegeOrUniversity",
-                      "name": "Ain Shams University"
-                    }
-                  },
-                  {
-                    "@type": "EducationalOccupationalCredential",
-                    "name": "ISO 22000:2018 Food Safety Management System Internal Auditor",
-                    "credentialCategory": "certification"
-                  },
-                  {
-                    "@type": "EducationalOccupationalCredential",
-                    "name": "HACCP & PRPs Implementation & Verification",
-                    "credentialCategory": "certification"
-                  },
-                  {
-                    "@type": "EducationalOccupationalCredential",
-                    "name": "ISO 50001:2018 Energy Management System",
-                    "credentialCategory": "certification"
-                  }
-                ]
-              },
-              {
-                "@type": "WebSite",
-                "@id": "https://el-hassan-resux-portfolio.vercel.app/#website",
-                "url": "https://el-hassan-resux-portfolio.vercel.app/",
-                "name": "El Hassan Mohamed | Food Safety & Quality Assurance Portfolio",
-                "description": "Official ATS Resume and Professional Portfolio of El Hassan Mohamed, Food Safety & QA Specialist.",
-                "publisher": {
-                  "@id": "https://el-hassan-resux-portfolio.vercel.app/#person"
-                },
-                "inLanguage": ["en", "ar"]
-              },
-              {
-                "@type": "BreadcrumbList",
-                "@id": "https://el-hassan-resux-portfolio.vercel.app/#breadcrumb",
-                "itemListElement": [
-                  {
-                    "@type": "ListItem",
-                    "position": 1,
-                    "name": "Portfolio Overview",
-                    "item": "https://el-hassan-resux-portfolio.vercel.app/"
-                  },
-                  {
-                    "@type": "ListItem",
-                    "position": 2,
-                    "name": "ATS CV Viewer",
-                    "item": "https://el-hassan-resux-portfolio.vercel.app/cv"
-                  }
-                ]
-              },
-              {
-                "@type": "ProfilePage",
-                "@id": "https://el-hassan-resux-portfolio.vercel.app/#profilepage",
-                "url": "https://el-hassan-resux-portfolio.vercel.app/",
-                "name": "El Hassan Mohamed — Food Safety & QA/QC Specialist Profile",
-                "isPartOf": {
-                  "@id": "https://el-hassan-resux-portfolio.vercel.app/#website"
-                },
-                "breadcrumb": {
-                  "@id": "https://el-hassan-resux-portfolio.vercel.app/#breadcrumb"
-                },
-                "about": {
-                  "@id": "https://el-hassan-resux-portfolio.vercel.app/#person"
-                },
-                "mainEntity": {
-                  "@id": "https://el-hassan-resux-portfolio.vercel.app/#person"
-                },
-                "primaryImageOfPage": {
-                  "@type": "ImageObject",
-                  "@id": "https://el-hassan-resux-portfolio.vercel.app/#portrait",
-                  "url": "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-                  "contentUrl": "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-                  "caption": "El Hassan Mohamed Abd Alla Abd ElGhani — Food Safety & QA Specialist"
-                }
-              }
-            ]
-          })
+          textContent: ':root { --accent: #1B4332; --accent-ink: #FFFFFF; }'
         }
       ]
-    }
-  },
-  runtimeConfig: {
-    public: {
-      appName: "El Hassan Mohamed | Food Safety & QA Portfolio",
-      candidateName: "El Hassan Mohamed Abd Alla Abd ElGhani",
-      location: "Giza, Egypt",
-      phone: "+201143125143",
-      email: "hm6574062@gmail.com",
-      linkedinUrl: "https://www.linkedin.com/in/alhassan-mohamed-184a8a286/",
-      photoUrl: "/el-hassan-portrait.jpg",
-      cvPdfUrl: "/El_Hassan_Mohamed_CV.pdf",
-      cvDocxUrl: "/El_Hassan_Mohamed_CV.docx",
-      image: {
-        format: "webp",
-        quality: 85
-      }
     }
   }
 })
