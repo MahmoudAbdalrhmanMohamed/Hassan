@@ -117,6 +117,12 @@ export function applyThemeAndAccent(theme: ThemeMode, accentKey: AccentPresetKey
   }
 }
 
+export function sendMailtoInquiry(email: string, subject: string, body: string): void {
+  if (typeof window === 'undefined') return
+  const enc = encodeURIComponent
+  window.location.href = `mailto:${email}?subject=${enc(subject)}&body=${enc(body)}`
+}
+
 export function showToast(message: string): void {
   if (typeof document === 'undefined') return
   let toast = document.getElementById('hassan-toast')

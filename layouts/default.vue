@@ -57,8 +57,8 @@ function selectAccent(nextKey: 'forest' | 'navy' | 'amber' | 'steel') {
   showToast(lang.value === 'ar' ? 'تم تحديث وحفظ لون المظهر بنجاح' : 'Theme accent color updated and saved')
 }
 
-function onCustomColorInput(event: Event) {
-  const target = event?.target as HTMLInputElement | null
+function onCustomColorInput(event: any) {
+  const target = event?.target
   const hex = target?.value || ''
   if (!hex) return
   accentKey.value = 'custom'

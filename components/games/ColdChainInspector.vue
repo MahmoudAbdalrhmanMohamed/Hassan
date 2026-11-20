@@ -1,0 +1,147 @@
+<script setup lang="ts">
+import { useColdChainGame } from '../../composables/useColdChainGame'
+
+const props = defineProps<{
+  lang: 'ar' | 'en'
+}>()
+
+const {
+  currentTargetIndex,
+  currentTarget,
+  currentTemp,
+  score,
+  audited,
+  zoneAnalysis,
+  lastAuditResult,
+  evaluateAudit,
+  nextTarget,
+  resetGame
+} = useColdChainGame()
+
+function onTempInput(event: any) {
+  const val = Number(event?.target?.value)
+  if (!Number.isNaN(val)) {
+    currentTemp.value = val
+  }
+}
+
+function onEvaluateAudit() {
+  evaluateAudit()
+}
+
+function onNextTarget() {
+  nextTarget()
+}
+
+function onResetGame() {
+  resetGame()
+}
+</script>
+
+<template>
+  <div class="game-container" style="background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 1.25rem; padding: 1.75rem;">
+    <!-- Top Progress & Score Board -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-stone); padding-bottom: 1rem;">
+      <div>
+        <span class="pill-iso">{{ lang === 'ar' ? 'فاحص درجات الحرارة وسلسلة التبريد' : 'Cold Chain & Thermal Limit Auditor' }}</span>
+        <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-ink); margin: 0.35rem 0 0 0;">
+          {{ lang === 'ar' ? currentTarget.nameAr : currentTarget.nameEn }}
+        </h3>
+        <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-top: 0.2rem; display: inline-block;">
+          {{ lang === 'ar' ? currentTarget.categoryAr : currentTarget.categoryEn }}
+        </span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="background: var(--bg-paper); border: 1px solid var(--border-stone); border-radius: 0.65rem; padding: 0.4rem 0.85rem; text-align: center;">
+          <span style="font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block;">{{ lang === 'ar' ? 'نقاط التدقيق' : 'Audit Score' }}</span>
+          <span style="font-size: 1.15rem; font-weight: 900; color: var(--accent);">{{ score }}</span>
+        </div>
+        <button type="button" class="btn-outline" style="padding: 0.4rem 0.75rem; font-size: 0.75rem;" @click="onResetGame">
+          {{ lang === 'ar' ? 'إعادة' : 'Reset' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Target Objective Strip -->
+    <div style="background: var(--bg-subtle); border-radius: 0.75rem; padding: 1rem; margin-bottom: 1.5rem;">
+      <p style="font-size: 0.88rem; color: var(--text-ink); margin: 0 0 0.35rem 0;">
+        <strong>{{ lang === 'ar' ? 'المعيار المطلوب ضبطه:' : 'Required Inspection Standard:' }}</strong>
+        <span style="color: var(--accent); font-weight: 800; margin-inline-start: 0.35rem;">
+          {{ lang === 'ar' ? currentTarget.targetRangeTextAr : currentTarget.targetRangeTextEn }}
+        </span>
+      </p>
+      <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0;">
+        {{ lang === 'ar' ? 'حرك مؤشر درجة الحرارة لاختبار الامتثال وتفادي منطقة الخطر الميكروبيولوجي.' : 'Adjust the interactive temperature slider to calibrate compliance and avoid microbial danger zones.' }}
+      </p>
+    </div>
+
+    <!-- Interactive Thermometer & Slider Gauge -->
+    <div style="background: var(--bg-paper); border: 1px solid var(--border-stone); border-radius: 1rem; padding: 1.75rem; margin-bottom: 1.5rem;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+        <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">
+          {{ lang === 'ar' ? 'درجة الحرارة المقاسة:' : 'Audited Temperature:' }}
+        </span>
+        <span :style="{ fontSize: '2rem', fontWeight: 900, color: zoneAnalysis.color }" dir="ltr">
+          {{ currentTemp }} °C
+        </span>
+      </div>
+
+      <!-- Thermal Range Slider -->
+      <div style="margin-bottom: 1rem;">
+        <input
+          :value="currentTemp"
+          type="range"
+          min="-25"
+          max="100"
+          step="1"
+          style="width: 100%; height: 8px; border-radius: 4px; cursor: pointer; accent-color: var(--accent);"
+          :disabled="audited"
+          @input="onTempInput"
+        />
+        <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.35rem;" dir="ltr">
+          <span>-25°C (Freezer)</span>
+          <span>0°C</span>
+          <span style="color: #EF4444; font-weight: 700;">5°C-60°C (DANGER ZONE)</span>
+          <span>72°C (Pasteur)</span>
+          <span>100°C</span>
+        </div>
+      </div>
+
+      <!-- Current Zone Status Indicator -->
+      <div :style="{ background: zoneAnalysis.color + '15', border: '1px solid ' + zoneAnalysis.color, borderRadius: '0.65rem', padding: '0.75rem 1rem', display: 'flex', alignItems: 'center', gap: '0.65rem' }">
+        <span :style="{ width: '0.65rem', height: '0.65rem', borderRadius: '50%', background: zoneAnalysis.color, flexShrink: 0 }"></span>
+        <span :style="{ fontSize: '0.85rem', fontWeight: 800, color: zoneAnalysis.color }">
+          {{ lang === 'ar' ? zoneAnalysis.ar : zoneAnalysis.zone }}
+        </span>
+      </div>
+
+      <!-- Audit Evaluation Button -->
+      <div v-if="!audited" style="margin-top: 1.25rem;">
+        <button type="button" class="btn-primary" style="width: 100%; justify-content: center;" @click="onEvaluateAudit">
+          <span>{{ lang === 'ar' ? 'فحص ومطابقة المعيار (Execute Audit)' : 'Execute Thermal Audit' }}</span>
+        </button>
+      </div>
+
+      <!-- Audit Result & Explanation -->
+      <div v-else style="margin-top: 1.25rem; border-top: 1px solid var(--border-stone); padding-top: 1.25rem;">
+        <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem;">
+          <span :style="{ background: lastAuditResult?.isPass ? '#10B981' : '#EF4444', color: '#FFFFFF', padding: '0.25rem 0.65rem', borderRadius: '0.35rem', fontWeight: 800, fontSize: '0.8rem' }">
+            {{ lastAuditResult?.isPass ? (lang === 'ar' ? 'مطابق للمواصفة القياسية' : 'Standard Compliant') : (lang === 'ar' ? 'حالة عدم مطابقة' : 'Nonconformity Detected') }}
+          </span>
+        </div>
+
+        <p style="font-size: 0.88rem; line-height: 1.6; color: var(--text-ink); margin: 0 0 1.25rem 0;">
+          {{ lang === 'ar' ? lastAuditResult?.messageAr : lastAuditResult?.messageEn }}
+        </p>
+
+        <button type="button" class="btn-primary" @click="onNextTarget">
+          <span>{{ lang === 'ar' ? 'فحص المنشأة التالية' : 'Audit Next Inspection Point' }}</span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
