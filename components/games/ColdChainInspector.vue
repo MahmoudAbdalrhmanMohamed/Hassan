@@ -1,40 +1,71 @@
 <script setup lang="ts">
-import { useColdChainGame } from '../../composables/useColdChainGame'
+import { COLD_CHAIN_TARGETS } from '../../composables/useColdChainGame'
+import { normalizeLocale } from '../../composables/browserHelpers'
 
-const props = defineProps<{
-  lang: 'ar' | 'en'
-}>()
+const i18n = useI18n()
+const lang = computed(() => normalizeLocale(i18n.locale.value))
 
-const {
-  currentTargetIndex,
-  currentTarget,
-  currentTemp,
-  score,
-  audited,
-  zoneAnalysis,
-  lastAuditResult,
-  evaluateAudit,
-  nextTarget,
-  resetGame
-} = useColdChainGame()
+const currentTargetIndex = ref(0)
+const currentTemp = ref(4)
+const score = ref(0)
+const audited = ref(false)
+const lastAuditResult = ref<{ isPass: boolean; messageAr: string; messageEn: string; zone: string } | null>(null)
+
+const currentTarget = computed(() => COLD_CHAIN_TARGETS[currentTargetIndex.value] || COLD_CHAIN_TARGETS[0])
+
+const zoneAnalysis = computed(() => {
+  const t = currentTemp.value
+  if (t < 0) return { zone: 'Freezing Zone', color: '#3B82F6', ar: 'منطقة التجميد (تثبيط ميكروبي كامل)' }
+  if (t >= 0 && t <= 4) return { zone: 'Safe Refrigeration', color: '#10B981', ar: 'منطقة التبريد الآمن (0 إلى 4°م)' }
+  if (t > 4 && t < 60) return { zone: 'DANGER ZONE', color: '#EF4444', ar: 'منطقة الخطر الحراري! (تضاعف بكتيري سريع 5 إلى 60°م)' }
+  if (t >= 60 && t < 72) return { zone: 'Safe Hot Holding', color: '#F59E0B', ar: 'منطقة الحفظ الساخن الآمن (60°م فأكثر)' }
+  return { zone: 'Thermal Kill / Pasteurization', color: '#881337', ar: 'منطقة المعاملة الحرارية الفعالة (72°م فأكثر)' }
+})
 
 function onTempInput(event: any) {
   const val = Number(event?.target?.value)
   if (!Number.isNaN(val)) {
     currentTemp.value = val
+    audited.value = false
+    lastAuditResult.value = null
   }
 }
 
 function onEvaluateAudit() {
-  evaluateAudit()
+  const target = currentTarget.value
+  const t = currentTemp.value
+  const isPass = t >= target.minTemp && t <= target.maxTemp
+
+  if (isPass) {
+    score.value += 25
+  }
+
+  lastAuditResult.value = {
+    isPass,
+    zone: zoneAnalysis.value.zone,
+    messageAr: isPass
+      ? `مطابقة تامة! درجة الحرارة المحددة (${t}°م) تقع ضمن المدى الآمن المطلوب (${target.targetRangeTextAr}). ${target.explanationAr}`
+      : `عدم مطابقة! درجة الحرارة (${t}°م) خارج المدى المسموح به (${target.targetRangeTextAr}). ${target.explanationAr}`,
+    messageEn: isPass
+      ? `Audit Passed! Configured temperature (${t}°C) meets required safety standard (${target.targetRangeTextEn}). ${target.explanationEn}`
+      : `Audit Failed! Configured temperature (${t}°C) violates critical limit (${target.targetRangeTextEn}). ${target.explanationEn}`
+  }
+  audited.value = true
 }
 
 function onNextTarget() {
-  nextTarget()
+  currentTargetIndex.value = (currentTargetIndex.value + 1) % COLD_CHAIN_TARGETS.length
+  currentTemp.value = 4
+  audited.value = false
+  lastAuditResult.value = null
 }
 
 function onResetGame() {
-  resetGame()
+  currentTargetIndex.value = 0
+  currentTemp.value = 4
+  score.value = 0
+  audited.value = false
+  lastAuditResult.value = null
 }
 </script>
 

@@ -35,18 +35,6 @@ const accentKey = ref<'forest' | 'navy' | 'amber' | 'steel' | 'custom'>('forest'
 const customHex = ref('#1B4332')
 const mobileMenuOpen = ref(false)
 
-onMounted(() => {
-  const currentTheme = (readStoredPref(STORAGE_KEYS.theme, 'light') === 'dark' ? 'dark' : 'light') as 'light' | 'dark'
-  const currentAccent = (readStoredPref(STORAGE_KEYS.accentKey, 'forest') || 'forest') as 'forest' | 'navy' | 'amber' | 'steel' | 'custom'
-  const currentHex = readStoredPref(STORAGE_KEYS.customHex, '#1B4332') || '#1B4332'
-
-  theme.value = currentTheme
-  accentKey.value = currentAccent
-  customHex.value = currentHex
-
-  applyThemeAndAccent(currentTheme, currentAccent, currentHex)
-})
-
 function selectAccent(nextKey: 'forest' | 'navy' | 'amber' | 'steel') {
   accentKey.value = nextKey
   customHex.value = ACCENT_PRESETS[nextKey].light.accent
@@ -101,6 +89,10 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
 
 <template>
   <div class="shell">
+    <a href="#main-content" class="skip-to-content">
+      {{ lang === 'ar' ? 'الانتقال إلى المحتوى الرئيسي' : 'Skip to main content' }}
+    </a>
+
     <!-- Top Action & Preferences Bar -->
     <div class="top-prefs-bar no-print">
       <div class="top-prefs-container">
@@ -125,6 +117,7 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
           <div class="color-picker-group" role="group" :aria-label="profile.colorPickerLabel">
             <span class="color-picker-label">{{ profile.colorPickerLabel }}</span>
             <button
+              id="swatch-forest"
               type="button"
               :aria-label="lang === 'ar' ? 'أخضر نباتي' : 'Botanical Forest'"
               :title="lang === 'ar' ? 'أخضر نباتي' : 'Botanical Forest'"
@@ -133,6 +126,7 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
               @click="selectAccent('forest')"
             />
             <button
+              id="swatch-navy"
               type="button"
               :aria-label="lang === 'ar' ? 'كحلي جودة' : 'Quality Navy'"
               :title="lang === 'ar' ? 'كحلي جودة' : 'Quality Navy'"
@@ -141,6 +135,7 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
               @click="selectAccent('navy')"
             />
             <button
+              id="swatch-amber"
               type="button"
               :aria-label="lang === 'ar' ? 'كهرماني زراعي' : 'Harvest Amber'"
               :title="lang === 'ar' ? 'كهرماني زراعي' : 'Harvest Amber'"
@@ -149,6 +144,7 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
               @click="selectAccent('amber')"
             />
             <button
+              id="swatch-steel"
               type="button"
               :aria-label="lang === 'ar' ? 'رمادي صناعي' : 'Slate Steel'"
               :title="lang === 'ar' ? 'رمادي صناعي' : 'Slate Steel'"
@@ -203,7 +199,7 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
               <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
             </svg>
-            <span>{{ lang === 'ar' ? (theme === 'light' ? 'المظهر الداكن' : 'المظهر الفاتح') : (theme === 'light' ? 'Dark Mode' : 'Light Mode') }}</span>
+            <span id="btn-theme-text">{{ lang === 'ar' ? (theme === 'light' ? 'المظهر الداكن' : 'المظهر الفاتح') : (theme === 'light' ? 'Dark Mode' : 'Light Mode') }}</span>
           </button>
         </div>
       </div>

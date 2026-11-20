@@ -3,7 +3,8 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale } from '../composables/browserHelpers'
 
 definePageMeta({
-  layout: "default"
+  layout: "default",
+  viewTransition: true
 })
 
 const i18n = useI18n()
@@ -91,15 +92,15 @@ const activeTab = ref<'haccp' | 'sorter' | 'temp'>('haccp')
 
       <!-- Active Game Pane -->
       <div v-show="activeTab === 'haccp'">
-        <HaccpDecisionTree :lang="lang" />
+        <HaccpDecisionTree />
       </div>
 
       <div v-show="activeTab === 'sorter'">
-        <HazardSorterGame :lang="lang" />
+        <HazardSorterGame />
       </div>
 
       <div v-show="activeTab === 'temp'">
-        <ColdChainInspector :lang="lang" />
+        <ColdChainInspector />
       </div>
     </div>
   </main>

@@ -1,29 +1,55 @@
 <script setup lang="ts">
-import { useHazardSorterGame } from '../../composables/useHazardSorterGame'
+import { HAZARDS_POOL } from '../../composables/useHazardSorterGame'
+import { normalizeLocale } from '../../composables/browserHelpers'
 
-const props = defineProps<{
-  lang: 'ar' | 'en'
-}>()
+const i18n = useI18n()
+const lang = computed(() => normalizeLocale(i18n.locale.value))
 
-const {
-  currentIndex,
-  totalItems,
-  currentItem,
-  score,
-  streak,
-  bestStreak,
-  completed,
-  lastResult,
-  classify,
-  restartGame
-} = useHazardSorterGame()
+const currentIndex = ref(0)
+const score = ref(0)
+const streak = ref(0)
+const bestStreak = ref(0)
+const completed = ref(false)
+const lastResult = ref<{ isCorrect: boolean; selected: string; item: any } | null>(null)
+
+const totalItems = computed(() => HAZARDS_POOL.length)
+const currentItem = computed(() => HAZARDS_POOL[currentIndex.value] || HAZARDS_POOL[0])
 
 function onClassify(category: 'biological' | 'chemical' | 'physical' | 'allergen') {
-  classify(category)
+  if (completed.value) return
+
+  const item = currentItem.value
+  const isCorrect = item.category === category
+
+  if (isCorrect) {
+    score.value += 10 + streak.value * 2
+    streak.value += 1
+    if (streak.value > bestStreak.value) {
+      bestStreak.value = streak.value
+    }
+  } else {
+    streak.value = 0
+  }
+
+  lastResult.value = {
+    isCorrect,
+    selected: category,
+    item
+  }
+
+  if (currentIndex.value < totalItems.value - 1) {
+    currentIndex.value += 1
+  } else {
+    completed.value = true
+  }
 }
 
 function onRestartGame() {
-  restartGame()
+  currentIndex.value = 0
+  score.value = 0
+  streak.value = 0
+  completed.value = false
+  lastResult.value = null
 }
 </script>
 

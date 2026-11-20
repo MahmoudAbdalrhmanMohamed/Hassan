@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { HASSAN_DATA } from '../composables/portfolioContent'
-import { normalizeLocale } from '../composables/browserHelpers'
+import { normalizeLocale, printDocument } from '../composables/browserHelpers'
 
 definePageMeta({
-  layout: "default"
+  layout: "default",
+  viewTransition: true
 })
 
 const i18n = useI18n()
@@ -25,6 +26,10 @@ useSeoMeta({
 
 const cvPdfLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arabic_CV.pdf' : '/El_Hassan_Mohamed_CV.pdf')
 const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arabic_CV.docx' : '/El_Hassan_Mohamed_CV.docx')
+
+function onPrint() {
+  printDocument()
+}
 </script>
 
 <template>
@@ -44,7 +49,7 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
         <a :href="cvDocxLink" download class="btn-secondary" style="padding: 0.65rem 1.15rem; font-size: 0.85rem;">
           {{ cv.downloadDocx }}
         </a>
-        <button type="button" onclick="window.print()" class="btn-outline" style="padding: 0.65rem 1.15rem; font-size: 0.85rem; cursor: pointer;">
+        <button type="button" class="btn-outline" style="padding: 0.65rem 1.15rem; font-size: 0.85rem; cursor: pointer;" @click="onPrint">
           {{ cv.printLabel }}
         </button>
       </div>

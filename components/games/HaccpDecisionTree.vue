@@ -1,22 +1,69 @@
 <script setup lang="ts">
-import { useHaccpGame } from '../../composables/useHaccpGame'
+import { HACCP_SCENARIOS } from '../../composables/useHaccpGame'
+import { normalizeLocale } from '../../composables/browserHelpers'
 
-const props = defineProps<{
-  lang: 'ar' | 'en'
-}>()
+const i18n = useI18n()
+const lang = computed(() => normalizeLocale(i18n.locale.value))
 
-const {
-  currentScenarioIndex,
-  currentScenario,
-  currentQuestionStep,
-  userAnswers,
-  completed,
-  score,
-  feedback,
-  answerQuestion,
-  nextScenario,
-  resetGame
-} = useHaccpGame()
+const currentScenarioIndex = ref(0)
+const currentQuestionStep = ref<1 | 2 | 3 | 4>(1)
+const userAnswers = ref<{ q1?: boolean; q2?: boolean; q3?: boolean; q4?: boolean }>({})
+const completed = ref(false)
+const score = ref(0)
+const feedback = ref<{ success: boolean; outcome: string; messageAr: string; messageEn: string } | null>(null)
+
+const currentScenario = computed(() => HACCP_SCENARIOS[currentScenarioIndex.value] || HACCP_SCENARIOS[0])
+
+function finishScenario(derivedOutcome: 'CCP' | 'OPRP' | 'PRP', isCorrect: boolean) {
+  completed.value = true
+  if (isCorrect) {
+    score.value += 25
+  }
+  feedback.value = {
+    success: isCorrect,
+    outcome: derivedOutcome,
+    messageAr: isCorrect
+      ? `إجابة صحيحة! تصنيف الخطوة المعتمد هو (${currentScenario.value.correctOutcome}). ${currentScenario.value.explanationAr}`
+      : `النتيجة المشتقة هي (${derivedOutcome}) بينما التصنيف المعتمد للصناعة هو (${currentScenario.value.correctOutcome}). ${currentScenario.value.explanationAr}`,
+    messageEn: isCorrect
+      ? `Correct! Validated industry classification is (${currentScenario.value.correctOutcome}). ${currentScenario.value.explanationEn}`
+      : `Your derived outcome was (${derivedOutcome}), but the benchmark standard is (${currentScenario.value.correctOutcome}). ${currentScenario.value.explanationEn}`
+  }
+}
+
+function answerQuestion(val: boolean) {
+  if (completed.value) return
+
+  if (currentQuestionStep.value === 1) {
+    userAnswers.value.q1 = val
+    if (!val) {
+      finishScenario('PRP', false)
+    } else {
+      currentQuestionStep.value = 2
+    }
+  } else if (currentQuestionStep.value === 2) {
+    userAnswers.value.q2 = val
+    if (val) {
+      finishScenario('CCP', currentScenario.value.correctOutcome === 'CCP')
+    } else {
+      currentQuestionStep.value = 3
+    }
+  } else if (currentQuestionStep.value === 3) {
+    userAnswers.value.q3 = val
+    if (!val) {
+      finishScenario('PRP', currentScenario.value.correctOutcome === 'PRP')
+    } else {
+      currentQuestionStep.value = 4
+    }
+  } else if (currentQuestionStep.value === 4) {
+    userAnswers.value.q4 = val
+    if (val) {
+      finishScenario('OPRP', currentScenario.value.correctOutcome === 'OPRP')
+    } else {
+      finishScenario('CCP', currentScenario.value.correctOutcome === 'CCP')
+    }
+  }
+}
 
 function onAnswerTrue() {
   answerQuestion(true)
@@ -27,11 +74,20 @@ function onAnswerFalse() {
 }
 
 function onNextScenario() {
-  nextScenario()
+  currentScenarioIndex.value = (currentScenarioIndex.value + 1) % HACCP_SCENARIOS.length
+  currentQuestionStep.value = 1
+  userAnswers.value = {}
+  completed.value = false
+  feedback.value = null
 }
 
 function onResetGame() {
-  resetGame()
+  currentScenarioIndex.value = 0
+  currentQuestionStep.value = 1
+  userAnswers.value = {}
+  completed.value = false
+  score.value = 0
+  feedback.value = null
 }
 </script>
 

@@ -1,7 +1,61 @@
+import { existsSync, readFileSync } from 'node:fs'
+
 process.env.RESUX_HALAL_REPORT_SIGNING_SECRET =
   process.env.RESUX_HALAL_REPORT_SIGNING_SECRET || "resux-halal-report-secret-32-chars-minimum-token-abc123"
 
-const PREFS_AND_SHORTCUTS_SCRIPT = `(function(){try{var r=document.documentElement;function getC(n){var m=document.cookie.match(new RegExp('(?:^|;\\\\s*)'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';}var t=getC('resux_hassan_theme')||localStorage.getItem('resux_hassan_theme')||'light';var k=getC('resux_hassan_accent_key')||localStorage.getItem('resux_hassan_accent_key')||'forest';var c=getC('resux_hassan_custom_hex')||localStorage.getItem('resux_hassan_custom_hex')||'#1B4332';var isDark=t==='dark';if(isDark){r.setAttribute('data-theme','dark');}var p={forest:{light:['#1B4332','#FFFFFF'],dark:['#34D399','#0B1510']},navy:{light:['#0F2942','#FFFFFF'],dark:['#60A5FA','#0B0F17']},amber:{light:['#9A3412','#FFFFFF'],dark:['#FBBF24','#0B0F17']},steel:{light:['#334155','#FFFFFF'],dark:['#94A3B8','#0B0F17']}};var acc='#1B4332',ink='#FFFFFF';if(isDark||k!=='forest'){if(k==='custom'&&c){acc=c;var h=c.replace('#','');if(h.length===6){var lum=(0.299*parseInt(h.slice(0,2),16)+0.587*parseInt(h.slice(2,4),16)+0.114*parseInt(h.slice(4,6),16))/255;ink=lum>0.62?'#0F172A':'#FFFFFF';}}else{var v=(p[k]||p.forest)[isDark?'dark':'light'];acc=v[0];ink=v[1];}var ch=acc.replace('#','');var rr=parseInt(ch.slice(0,2),16)||27,gg=parseInt(ch.slice(2,4),16)||67,bb=parseInt(ch.slice(4,6),16)||50;r.style.setProperty('--accent',acc);r.style.setProperty('--accent-ink',ink);r.style.setProperty('--accent-soft','rgba('+rr+','+gg+','+bb+','+(isDark?0.22:0.12)+')');r.style.setProperty('--accent-border','rgba('+rr+','+gg+','+bb+','+(isDark?0.45:0.28)+')');var tm=document.querySelector('meta[name="theme-color"]');if(tm){tm.setAttribute('content',acc);}}}catch(e){}})();`
+const INLINE_STYLES_CSS = existsSync('public/styles.css')
+  ? readFileSync('public/styles.css', 'utf8')
+  : ''
+
+const PREFS_AND_SHORTCUTS_SCRIPT = `(function(){try{
+  var r=document.documentElement;
+  function getC(n){var m=document.cookie.match(new RegExp('(?:^|;\\\\s*)'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';}
+  var t=getC('resux_hassan_theme')||localStorage.getItem('resux_hassan_theme')||'light';
+  var k=getC('resux_hassan_accent_key')||localStorage.getItem('resux_hassan_accent_key')||'forest';
+  var c=getC('resux_hassan_custom_hex')||localStorage.getItem('resux_hassan_custom_hex')||'#1B4332';
+  var isDark=t==='dark';
+  if(isDark){r.setAttribute('data-theme','dark');}
+  var p={
+    forest:{light:['#1B4332','#FFFFFF'],dark:['#34D399','#0B1510']},
+    navy:{light:['#0F2942','#FFFFFF'],dark:['#60A5FA','#0B0F17']},
+    amber:{light:['#9A3412','#FFFFFF'],dark:['#FBBF24','#0B0F17']},
+    steel:{light:['#334155','#FFFFFF'],dark:['#94A3B8','#0B0F17']}
+  };
+  var acc='#1B4332',ink='#FFFFFF';
+  if(isDark||k!=='forest'){
+    if(k==='custom'&&c){
+      acc=c;
+      var h=c.replace('#','');
+      if(h.length===6){
+        var lum=(0.299*parseInt(h.slice(0,2),16)+0.587*parseInt(h.slice(2,4),16)+0.114*parseInt(h.slice(4,6),16))/255;
+        ink=lum>0.62?'#0F172A':'#FFFFFF';
+      }
+    }else{
+      var v=(p[k]||p.forest)[isDark?'dark':'light'];
+      acc=v[0];ink=v[1];
+    }
+    var ch=acc.replace('#','');
+    var rr=parseInt(ch.slice(0,2),16)||27,gg=parseInt(ch.slice(2,4),16)||67,bb=parseInt(ch.slice(4,6),16)||50;
+    r.style.setProperty('--accent',acc);
+    r.style.setProperty('--accent-ink',ink);
+    r.style.setProperty('--accent-soft','rgba('+rr+','+gg+','+bb+','+(isDark?0.22:0.12)+')');
+    r.style.setProperty('--accent-border','rgba('+rr+','+gg+','+bb+','+(isDark?0.45:0.28)+')');
+  }
+  var syncUi=function(){
+    var isAr=(r.getAttribute('lang')||'ar')==='ar';
+    var tl=document.getElementById('btn-theme-text');
+    if(tl){tl.textContent=isAr?(t==='light'?'المظهر الداكن':'المظهر الفاتح'):(t==='light'?'Dark Mode':'Light Mode');}
+    ['forest','navy','amber','steel'].forEach(function(id){
+      var b=document.getElementById('swatch-'+id);
+      if(b){b.className=id===k?'swatch-dot active-swatch':'swatch-dot';}
+    });
+    var ci=document.getElementById('custom-color-input');
+    if(ci){ci.value=k==='custom'?c:(p[k]||p.forest).light[0];}
+    var tm=document.querySelector('meta[name="theme-color"]');
+    if(tm){tm.setAttribute('content',acc);}
+  };
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',syncUi,{once:true});}else{syncUi();}
+}catch(e){}})();`
 
 const JSON_LD_GRAPH = JSON.stringify({
   "@context": "https://schema.org",
@@ -84,6 +138,44 @@ const JSON_LD_GRAPH = JSON.stringify({
         "Poultry Production & Biosecurity Protocols"
       ],
       "knowsLanguage": ["ar-EG", "en-US"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://el-hassan-resux-portfolio.vercel.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هي المؤهلات العلمية والشهادات المهنية لأخصائي سلامة الغذاء الحسن محمد عبد اللاه؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الحسن محمد عبد اللاه حاصل على بكالوريوس العلوم الزراعية من جامعة عين شمس دفعة 2024 بتقدير عام جيد، وهو أخصائي معتمد في نظم إدارة سلامة الغذاء ISO 22000:2018 ونظام الهاسب (HACCP) وممارسات التصنيع الجيد (GMP/GHP)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هو الفرق العملي بين نقطة التحكم الحرجة (CCP) وبرنامج المتطلبات المسبقة التشغيلي (OPRP)؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الـ CCP خطوة محددة يمكن قياسها بحدود حرجة رقمية فورية (مثل درجة حرارة البسترة 72°م لمدة 15 ثانية أو جهاز كشف المعادن) للقضاء التام على الخطر. أما الـ OPRP فهو تدبير أساسي للسيطرة على احتمالية دخول الخطر دون حد حرج قياسي مباشر فوري (مثل بروتوكولات النظافة والتطهير SSOPs)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي الحدود الحرجة لسلسلة التبريد وتجنب منطقة الخطر الحراري للأغذية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تمتد منطقة الخطر الحراري من 5°م إلى 60°م حيث تتكاثر البكتيريا بسرعة فائقة. تتطلب معايير سلامة الغذاء حفظ المنتجات المبردة بين 0°م و 4°م، والمجمدة عند -18°م أو أقل، والحفظ الساخن عند 60°م فأكثر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to contact Food Safety & QA/QC Specialist El Hassan Mohamed or download his ATS resume?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Direct contact is available via phone at +201143125143, email at hm6574062@gmail.com, or LinkedIn. Official bilingual ATS-compliant resumes in PDF and Word formats can be downloaded directly from /cv and /en/cv."
+          }
+        }
+      ]
     }
   ]
 })
@@ -102,11 +194,26 @@ export default defineResuxConfig({
     '/api/**': {
       headers: { 'cache-control': 'no-store' }
     },
+    '/__resux/runtime-client.mjs': {
+      headers: { 'cache-control': 'public, max-age=0, s-maxage=3600, must-revalidate' }
+    },
+    '/__resux/handlers/**': {
+      headers: { 'cache-control': 'public, max-age=0, s-maxage=3600, must-revalidate' }
+    },
+    '/__resux/plugins/**': {
+      headers: { 'cache-control': 'public, max-age=0, s-maxage=3600, must-revalidate' }
+    },
+    '/__resux/chunks/**': {
+      headers: { 'cache-control': 'public, max-age=31536000, immutable' }
+    },
     '/styles.css': {
       headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' }
     },
     '/el-hassan-*': {
       headers: { 'cache-control': 'public, max-age=31536000, immutable' }
+    },
+    '/El_Hassan_*': {
+      headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' }
     }
   },
   modules: [
@@ -117,7 +224,7 @@ export default defineResuxConfig({
       {
         autoScan: false,
         preconnect: true,
-        strategy: 'preload',
+        strategy: 'lazy',
         families: [
           {
             name: 'IBM Plex Sans Arabic',
@@ -180,12 +287,14 @@ export default defineResuxConfig({
         { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'preconnect', href: 'https://www.googletagmanager.com' },
         { rel: 'dns-prefetch', href: 'https://www.googletagmanager.com' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', href: '/favicon.svg' },
-        { rel: 'stylesheet', href: '/styles.css' },
+        ...(INLINE_STYLES_CSS ? [] : [{ rel: 'stylesheet', href: '/styles.css' }]),
         { rel: 'alternate', type: 'text/plain', title: 'LLMs Dossier', href: '/llms.txt' }
       ],
       script: [
@@ -200,8 +309,11 @@ export default defineResuxConfig({
         { type: 'application/ld+json', innerHTML: JSON_LD_GRAPH }
       ],
       style: [
+        ...(INLINE_STYLES_CSS
+          ? [{ id: 'resux-styles-inline', innerHTML: INLINE_STYLES_CSS }]
+          : []),
         {
-          textContent: ':root { --accent: #1B4332; --accent-ink: #FFFFFF; }'
+          innerHTML: ':root { --accent: #1B4332; --accent-ink: #FFFFFF; }'
         }
       ]
     }

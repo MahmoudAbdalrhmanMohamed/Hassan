@@ -3,7 +3,8 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale, showToast, sendMailtoInquiry } from '../composables/browserHelpers'
 
 definePageMeta({
-  layout: "default"
+  layout: "default",
+  viewTransition: true
 })
 
 const i18n = useI18n()

@@ -123,20 +123,23 @@ export function sendMailtoInquiry(email: string, subject: string, body: string):
   window.location.href = `mailto:${email}?subject=${enc(subject)}&body=${enc(body)}`
 }
 
+export function printDocument(): void {
+  if (typeof window !== 'undefined') {
+    window.print()
+  }
+}
+
 export function showToast(message: string): void {
   if (typeof document === 'undefined') return
   let toast = document.getElementById('hassan-toast')
   if (!toast) {
     toast = document.createElement('div')
     toast.id = 'hassan-toast'
-    toast.className = 'fixed bottom-5 start-5 z-50 px-4 py-2.5 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 transition-all duration-300 transform translate-y-12 opacity-0 bg-[var(--surface)] text-[var(--ink)] border-[var(--accent)]'
     document.body.appendChild(toast)
   }
   toast.textContent = message
-  toast.classList.remove('translate-y-12', 'opacity-0')
-  toast.classList.add('translate-y-0', 'opacity-100')
+  toast.classList.add('toast-visible')
   setTimeout(() => {
-    toast?.classList.remove('translate-y-0', 'opacity-100')
-    toast?.classList.add('translate-y-12', 'opacity-0')
+    toast?.classList.remove('toast-visible')
   }, 2400)
 }
