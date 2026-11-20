@@ -65,6 +65,11 @@ export default defineNitroConfig({
         "cache-control": "public, max-age=31536000, immutable"
       }
     },
+    "/__resux/plugins/**": {
+      headers: {
+        "cache-control": "public, max-age=31536000, immutable"
+      }
+    },
     "/__resux/runtime-client.mjs": {
       headers: {
         "cache-control": "public, max-age=31536000, immutable"

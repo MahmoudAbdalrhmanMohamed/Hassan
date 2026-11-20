@@ -165,6 +165,7 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
 
           <!-- Language Switcher -->
           <ResuxLink
+            id="btn-lang-switch"
             :to="switchLangHref"
             view-transition
             class="btn-lang-toggle"
@@ -226,7 +227,7 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
         </ResuxLink>
 
         <!-- Desktop Navigation Links -->
-        <nav class="nav-links desktop-only" aria-label="Primary Navigation">
+        <nav id="primary-desktop-nav" class="nav-links desktop-only" aria-label="Primary Navigation">
           <ResuxLink :to="overviewHref" view-transition :class="{ 'active-link': cleanPath === '/' }">{{ profile.nav[0]?.label || 'الرئيسية' }}</ResuxLink>
           <ResuxLink :to="proceduresHref" view-transition :class="{ 'active-link': cleanPath === '/procedures' }">{{ profile.nav[1]?.label || 'البروتوكولات' }}</ResuxLink>
           <ResuxLink :to="faqHref" view-transition :class="{ 'active-link': cleanPath === '/faq' }">{{ profile.nav[2]?.label || 'دليل الجودة' }}</ResuxLink>

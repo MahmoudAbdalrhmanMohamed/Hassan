@@ -225,6 +225,23 @@ export default defineResuxConfig({
         autoScan: false,
         preconnect: true,
         strategy: 'lazy',
+        google: [
+          {
+            name: 'IBM Plex Sans Arabic',
+            weights: [400, 600, 700],
+            display: 'swap'
+          },
+          {
+            name: 'Readex Pro',
+            weights: [600, 700],
+            display: 'swap'
+          },
+          {
+            name: 'Plus Jakarta Sans',
+            weights: [400, 600, 700],
+            display: 'swap'
+          }
+        ],
         families: [
           {
             name: 'IBM Plex Sans Arabic',
@@ -294,6 +311,12 @@ export default defineResuxConfig({
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', href: '/favicon.svg' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap',
+          media: 'print',
+          'data-font-lazy': 'true'
+        },
         ...(INLINE_STYLES_CSS ? [] : [{ rel: 'stylesheet', href: '/styles.css' }]),
         { rel: 'alternate', type: 'text/plain', title: 'LLMs Dossier', href: '/llms.txt' }
       ],
@@ -306,7 +329,15 @@ export default defineResuxConfig({
           innerHTML: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'G-G1N6SFKGQG');"
         },
         { innerHTML: PREFS_AND_SHORTCUTS_SCRIPT },
+        {
+          innerHTML: "(function(){function l(){document.querySelectorAll('link[data-font-lazy]').forEach(function(e){e.media='all';});}if(document.readyState==='complete'){l();}else{window.addEventListener('load',l,{once:true});}})();"
+        },
         { type: 'application/ld+json', innerHTML: JSON_LD_GRAPH }
+      ],
+      noscript: [
+        {
+          innerHTML: '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">'
+        }
       ],
       style: [
         ...(INLINE_STYLES_CSS
