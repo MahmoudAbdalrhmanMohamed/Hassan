@@ -1530,6 +1530,14 @@ body {
   border-color: var(--accent);
 }
 
+.game-pane {
+  display: none;
+}
+
+.game-pane.is-active {
+  display: block;
+}
+
 /* Footer */
 .footer {
   border-top: 1px solid var(--border-stone);

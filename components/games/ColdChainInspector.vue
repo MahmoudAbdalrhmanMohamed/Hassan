@@ -31,6 +31,21 @@ function onTempInput(event: any) {
   }
 }
 
+function setPreset(t: number) {
+  if (audited.value) return
+  currentTemp.value = t
+  audited.value = false
+  lastAuditResult.value = null
+}
+
+function adjustTemp(delta: number) {
+  if (audited.value) return
+  const next = Math.max(-25, Math.min(100, currentTemp.value + delta))
+  currentTemp.value = next
+  audited.value = false
+  lastAuditResult.value = null
+}
+
 function onEvaluateAudit() {
   const target = currentTarget.value
   const t = currentTemp.value
@@ -118,8 +133,27 @@ function onResetGame() {
         </span>
       </div>
 
+      <!-- Quick Calibration Presets -->
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
+        <button type="button" class="btn-outline" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;" :disabled="audited" @click="setPreset(-18)">
+          {{ lang === 'ar' ? '-18°م (تجميد)' : '-18°C (Frozen)' }}
+        </button>
+        <button type="button" class="btn-outline" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;" :disabled="audited" @click="setPreset(3)">
+          {{ lang === 'ar' ? '3°م (تبريد)' : '3°C (Chilled)' }}
+        </button>
+        <button type="button" class="btn-outline" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;" :disabled="audited" @click="setPreset(25)">
+          {{ lang === 'ar' ? '25°م (غرفة)' : '25°C (Ambient)' }}
+        </button>
+        <button type="button" class="btn-outline" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;" :disabled="audited" @click="setPreset(65)">
+          {{ lang === 'ar' ? '65°م (حفظ ساخن)' : '65°C (Hot Hold)' }}
+        </button>
+        <button type="button" class="btn-outline" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;" :disabled="audited" @click="setPreset(75)">
+          {{ lang === 'ar' ? '75°م (بسترة)' : '75°C (Pasteur)' }}
+        </button>
+      </div>
+
       <!-- Thermal Range Slider -->
-      <div style="margin-bottom: 1rem;">
+      <div style="margin-bottom: 1.25rem;">
         <input
           :value="currentTemp"
           type="range"
@@ -131,12 +165,20 @@ function onResetGame() {
           @input="onTempInput"
         />
         <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.35rem;" dir="ltr">
-          <span>-25°C (Freezer)</span>
+          <span>{{ lang === 'ar' ? '-25°م' : '-25°C' }}</span>
           <span>0°C</span>
-          <span style="color: #EF4444; font-weight: 700;">5°C-60°C (DANGER ZONE)</span>
-          <span>72°C (Pasteur)</span>
+          <span style="color: #EF4444; font-weight: 700;">{{ lang === 'ar' ? '5-60°م (خطر)' : '5-60°C (DANGER)' }}</span>
+          <span>72°C</span>
           <span>100°C</span>
         </div>
+      </div>
+
+      <!-- Fine Increment Controls -->
+      <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1.25rem;">
+        <button type="button" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 700;" :disabled="audited" @click="adjustTemp(-5)">-5°</button>
+        <button type="button" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 700;" :disabled="audited" @click="adjustTemp(-1)">-1°</button>
+        <button type="button" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 700;" :disabled="audited" @click="adjustTemp(1)">+1°</button>
+        <button type="button" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 700;" :disabled="audited" @click="adjustTemp(5)">+5°</button>
       </div>
 
       <!-- Current Zone Status Indicator -->

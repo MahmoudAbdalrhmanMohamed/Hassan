@@ -36,6 +36,25 @@ useSeoMeta({
 })
 
 const activeTab = ref<'haccp' | 'sorter' | 'temp'>('haccp')
+
+function switchTab(tab: 'haccp' | 'sorter' | 'temp') {
+  activeTab.value = tab
+  if (typeof document !== 'undefined') {
+    const panes = document.querySelectorAll('.game-pane')
+    panes.forEach((p, idx) => {
+      const match = (tab === 'haccp' && idx === 0) || (tab === 'sorter' && idx === 1) || (tab === 'temp' && idx === 2)
+      if (match) {
+        p.classList.add('is-active')
+        p.removeAttribute('hidden')
+        ;(p as HTMLElement).style.display = 'block'
+      } else {
+        p.classList.remove('is-active')
+        p.setAttribute('hidden', 'true')
+        ;(p as HTMLElement).style.display = 'none'
+      }
+    })
+  }
+}
 </script>
 
 <template>
@@ -64,7 +83,7 @@ const activeTab = ref<'haccp' | 'sorter' | 'temp'>('haccp')
           role="tab"
           :class="['game-tab-btn', { active: activeTab === 'haccp' }]"
           :aria-selected="activeTab === 'haccp'"
-          @click="activeTab = 'haccp'"
+          @click="switchTab('haccp')"
         >
           <span>🌳 1. {{ lang === 'ar' ? 'شجرة قرارات الهاسب (HACCP Tree)' : 'HACCP Decision Tree' }}</span>
         </button>
@@ -74,7 +93,7 @@ const activeTab = ref<'haccp' | 'sorter' | 'temp'>('haccp')
           role="tab"
           :class="['game-tab-btn', { active: activeTab === 'sorter' }]"
           :aria-selected="activeTab === 'sorter'"
-          @click="activeTab = 'sorter'"
+          @click="switchTab('sorter')"
         >
           <span>🎯 2. {{ lang === 'ar' ? 'تحدي فرز المخاطر (Hazard Sorter)' : 'Hazard Sorter Challenge' }}</span>
         </button>
@@ -84,22 +103,24 @@ const activeTab = ref<'haccp' | 'sorter' | 'temp'>('haccp')
           role="tab"
           :class="['game-tab-btn', { active: activeTab === 'temp' }]"
           :aria-selected="activeTab === 'temp'"
-          @click="activeTab = 'temp'"
+          @click="switchTab('temp')"
         >
           <span>❄️ 3. {{ lang === 'ar' ? 'فاحص سلسلة التبريد (Cold Chain)' : 'Cold Chain Auditor' }}</span>
         </button>
       </div>
 
-      <!-- Active Game Pane -->
-      <div v-show="activeTab === 'haccp'">
+      <!-- Active Game Pane 1: HACCP Decision Tree -->
+      <div :class="['game-pane', { 'is-active': activeTab === 'haccp' }]">
         <HaccpDecisionTree />
       </div>
 
-      <div v-show="activeTab === 'sorter'">
+      <!-- Active Game Pane 2: Hazard Sorter -->
+      <div :class="['game-pane', { 'is-active': activeTab === 'sorter' }]">
         <HazardSorterGame />
       </div>
 
-      <div v-show="activeTab === 'temp'">
+      <!-- Active Game Pane 3: Cold Chain Inspector -->
+      <div :class="['game-pane', { 'is-active': activeTab === 'temp' }]">
         <ColdChainInspector />
       </div>
     </div>

@@ -103,7 +103,7 @@ function onRestartGame() {
         >
           <span style="font-size: 1.5rem; margin-bottom: 0.25rem;">🦠</span>
           <span style="font-weight: 800; font-size: 0.95rem;">{{ lang === 'ar' ? 'خطر بيولوجي (حيوي)' : 'Biological Hazard' }}</span>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">بكتيريا، فطريات، فيروسات</span>
+          <span style="font-size: 0.72rem; color: var(--text-muted);">{{ lang === 'ar' ? 'بكتيريا، فطريات، فيروسات' : 'Bacteria, Fungi, Viruses' }}</span>
         </button>
 
         <button
@@ -114,7 +114,7 @@ function onRestartGame() {
         >
           <span style="font-size: 1.5rem; margin-bottom: 0.25rem;">🧪</span>
           <span style="font-weight: 800; font-size: 0.95rem;">{{ lang === 'ar' ? 'خطر كيميائي' : 'Chemical Hazard' }}</span>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">متبقيات مبيدات، منظفات، سموم</span>
+          <span style="font-size: 0.72rem; color: var(--text-muted);">{{ lang === 'ar' ? 'متبقيات مبيدات، منظفات، سموم' : 'Pesticides, Cleaners, Toxins' }}</span>
         </button>
 
         <button
@@ -125,7 +125,7 @@ function onRestartGame() {
         >
           <span style="font-size: 1.5rem; margin-bottom: 0.25rem;">⚙️</span>
           <span style="font-weight: 800; font-size: 0.95rem;">{{ lang === 'ar' ? 'خطر فيزيائي' : 'Physical Hazard' }}</span>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">زجاج، معادن، بلاستيك، خشب</span>
+          <span style="font-size: 0.72rem; color: var(--text-muted);">{{ lang === 'ar' ? 'زجاج، معادن، بلاستيك، خشب' : 'Glass, Metal, Plastics, Wood' }}</span>
         </button>
 
         <button
@@ -136,7 +136,7 @@ function onRestartGame() {
         >
           <span style="font-size: 1.5rem; margin-bottom: 0.25rem;">⚠️</span>
           <span style="font-weight: 800; font-size: 0.95rem;">{{ lang === 'ar' ? 'مسبب للحساسية' : 'Food Allergen' }}</span>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">فول سوداني، جلوتين، صويا</span>
+          <span style="font-size: 0.72rem; color: var(--text-muted);">{{ lang === 'ar' ? 'فول سوداني، جلوتين، صويا' : 'Peanuts, Gluten, Soybeans' }}</span>
         </button>
       </div>
 
