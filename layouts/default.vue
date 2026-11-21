@@ -93,18 +93,17 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
       {{ lang === 'ar' ? 'الانتقال إلى المحتوى الرئيسي' : 'Skip to main content' }}
     </a>
 
-    <!-- Top Action & Preferences Bar -->
+    <!-- Clean Top Credentials & Preferences Bar -->
     <div class="top-prefs-bar no-print">
       <div class="top-prefs-container">
+        <!-- Start: Credentials & Phone -->
         <div class="top-credentials">
           <span class="badge-credential">
-            <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-            </svg>
+            <span class="live-status-pulse"></span>
             <span>{{ profile.topBadge }}</span>
           </span>
 
-          <a href="tel:+201143125143" class="badge-tel">
+          <a href="tel:+201143125143" class="badge-tel" :title="lang === 'ar' ? 'اتصال هاتف مباشر' : 'Direct Phone'">
             <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
             </svg>
@@ -112,6 +111,7 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
           </a>
         </div>
 
+        <!-- End: Color Swatches, Language Switcher, Theme Switcher -->
         <div class="top-controls">
           <!-- Color Picker Swatches -->
           <div class="color-picker-group" role="group" :aria-label="profile.colorPickerLabel">
@@ -119,8 +119,8 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
             <button
               id="swatch-forest"
               type="button"
-              :aria-label="lang === 'ar' ? 'أخضر نباتي' : 'Botanical Forest'"
-              :title="lang === 'ar' ? 'أخضر نباتي' : 'Botanical Forest'"
+              :aria-label="lang === 'ar' ? 'أخضر زراعي' : 'Botanical Forest'"
+              :title="lang === 'ar' ? 'أخضر زراعي' : 'Botanical Forest'"
               :class="accentKey === 'forest' ? 'swatch-dot active-swatch' : 'swatch-dot'"
               style="background-color: #1B4332;"
               @click="selectAccent('forest')"
@@ -137,8 +137,8 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
             <button
               id="swatch-amber"
               type="button"
-              :aria-label="lang === 'ar' ? 'كهرماني زراعي' : 'Harvest Amber'"
-              :title="lang === 'ar' ? 'كهرماني زراعي' : 'Harvest Amber'"
+              :aria-label="lang === 'ar' ? 'كهرماني محصول' : 'Harvest Amber'"
+              :title="lang === 'ar' ? 'كهرماني محصول' : 'Harvest Amber'"
               :class="accentKey === 'amber' ? 'swatch-dot active-swatch' : 'swatch-dot'"
               style="background-color: #9A3412;"
               @click="selectAccent('amber')"
@@ -206,113 +206,165 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
       </div>
     </div>
 
-    <!-- Main Navigation Header -->
-    <header class="nav" role="banner">
+    <!-- Clean Two-Tier Sticky Header -->
+    <header class="nav no-print" role="banner">
       <div class="nav-container">
-        <!-- Brand Group -->
-        <ResuxLink :to="overviewHref" view-transition class="brand-group">
-          <img
-            src="/el-hassan-avatar.webp"
-            alt="El Hassan Mohamed"
-            class="brand-avatar"
-            width="42"
-            height="42"
-            loading="eager"
-            decoding="async"
-          />
-          <div class="brand-info">
-            <span class="brand-name">{{ profile.name }}</span>
-            <span class="brand-role">{{ profile.role }}</span>
-          </div>
-        </ResuxLink>
+        <!-- Tier 1: Brand Info & Desktop Action Buttons -->
+        <div class="nav-main-row">
+          <ResuxLink :to="overviewHref" view-transition class="brand-group">
+            <img
+              src="/el-hassan-avatar.webp"
+              :alt="profile.name"
+              class="brand-avatar"
+              width="46"
+              height="46"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="brand-info">
+              <div class="brand-name-wrap">
+                <span class="brand-name">{{ profile.name }}</span>
+                <span class="brand-badge-pill">{{ profile.degreeBadge }}</span>
+              </div>
+              <p class="brand-role">{{ profile.role }}</p>
+            </div>
+          </ResuxLink>
 
-        <!-- Desktop Navigation Links -->
-        <nav id="primary-desktop-nav" class="nav-links desktop-only" aria-label="Primary Navigation">
-          <ResuxLink :to="overviewHref" view-transition :class="{ 'active-link': cleanPath === '/' }">{{ profile.nav[0]?.label || 'الرئيسية' }}</ResuxLink>
-          <ResuxLink :to="proceduresHref" view-transition :class="{ 'active-link': cleanPath === '/procedures' }">{{ profile.nav[1]?.label || 'البروتوكولات' }}</ResuxLink>
-          <ResuxLink :to="faqHref" view-transition :class="{ 'active-link': cleanPath === '/faq' }">{{ profile.nav[2]?.label || 'دليل الجودة' }}</ResuxLink>
-          <ResuxLink :to="gamesHref" view-transition :class="{ 'active-link': cleanPath === '/games' }">
-            <span class="nav-game-badge">
-              <span>{{ profile.nav[3]?.label || 'مختبر الألعاب' }}</span>
+          <!-- Desktop Action Buttons -->
+          <div class="nav-actions desktop-only">
+            <a :href="cvPdfLink" download class="btn-download-nav">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"/>
+              </svg>
+              <span>{{ lang === 'ar' ? 'تحميل PDF' : 'Download PDF' }}</span>
+            </a>
+            <a :href="cvDocxLink" download class="btn-docx-nav" :title="lang === 'ar' ? 'تحميل بصيغة Word' : 'Download Word .DOCX'">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <span>DOCX</span>
+            </a>
+            <ResuxLink :to="contactHref" view-transition class="btn-contact-nav">
+              <span>{{ profile.btnContact || (lang === 'ar' ? 'تواصل مباشر' : 'Contact') }}</span>
+            </ResuxLink>
+          </div>
+
+          <!-- Mobile Controls (CV + Hamburger) -->
+          <div class="mobile-nav-wrapper mobile-only">
+            <a :href="cvPdfLink" download class="btn-download-nav-compact" aria-label="Download CV (PDF)">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"/>
+              </svg>
+              <span>CV</span>
+            </a>
+
+            <button
+              type="button"
+              class="mobile-hamburger-btn"
+              :aria-expanded="mobileMenuOpen"
+              aria-label="Toggle navigation menu"
+              @click="toggleMobileMenu"
+            >
+              <svg v-if="!mobileMenuOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="4" y1="6" x2="20" y2="6"/>
+                <line x1="4" y1="12" x2="20" y2="12"/>
+                <line x1="4" y1="18" x2="20" y2="18"/>
+              </svg>
+              <svg v-else width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tier 2: 6-Column Navigation Pill Grid (Desktop only) -->
+        <nav id="primary-desktop-nav" class="nav-pills-row desktop-only" :aria-label="lang === 'ar' ? 'التنقل الرئيسي' : 'Primary Navigation'">
+          <ResuxLink :to="overviewHref" view-transition :class="['nav-pill', { 'active-link': cleanPath === '/' }]">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>{{ profile.nav[0]?.label || (lang === 'ar' ? 'الرئيسية' : 'Overview') }}</span>
+          </ResuxLink>
+
+          <ResuxLink :to="proceduresHref" view-transition :class="['nav-pill', { 'active-link': cleanPath === '/procedures' }]">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span>{{ profile.nav[1]?.label || (lang === 'ar' ? 'بروتوكولات التفتيش' : 'Protocols') }}</span>
+          </ResuxLink>
+
+          <ResuxLink :to="faqHref" view-transition :class="['nav-pill', { 'active-link': cleanPath === '/faq' }]">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>{{ profile.nav[2]?.label || (lang === 'ar' ? 'دليل الجودة (FAQ)' : 'QA Guide') }}</span>
+          </ResuxLink>
+
+          <ResuxLink :to="gamesHref" view-transition :class="['nav-pill', { 'active-link': cleanPath === '/games' }]">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <path d="M6 12h4m-2-2v4m7-2h.01m3 0h.01"/>
+            </svg>
+            <span class="inline-flex items-center gap-1.5">
+              <span>{{ profile.nav[3]?.label || (lang === 'ar' ? 'مختبر الألعاب' : 'QA Lab Games') }}</span>
               <span class="game-indicator-dot"></span>
             </span>
           </ResuxLink>
-          <ResuxLink :to="cvHref" view-transition :class="{ 'active-link': cleanPath === '/cv' }">{{ profile.nav[4]?.label || 'السيرة الذاتية' }}</ResuxLink>
-          <ResuxLink :to="contactHref" view-transition :class="{ 'active-link': cleanPath === '/contact' }">{{ profile.nav[5]?.label || 'تواصل' }}</ResuxLink>
+
+          <ResuxLink :to="cvHref" view-transition :class="['nav-pill', { 'active-link': cleanPath === '/cv' }]">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span>{{ profile.nav[4]?.label || (lang === 'ar' ? 'السيرة الذاتية (ATS)' : 'ATS Resume') }}</span>
+          </ResuxLink>
+
+          <ResuxLink :to="contactHref" view-transition :class="['nav-pill', { 'active-link': cleanPath === '/contact' }]">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>{{ profile.nav[5]?.label || (lang === 'ar' ? 'تواصل' : 'Contact') }}</span>
+          </ResuxLink>
         </nav>
 
-        <!-- Desktop Action Buttons -->
-        <div class="nav-actions desktop-only">
-          <a :href="cvPdfLink" download class="btn-download-nav">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"/>
-            </svg>
-            <span>PDF CV</span>
-          </a>
-          <a :href="cvDocxLink" download class="btn-docx-nav" title="Download Word (.DOCX) CV">
-            <span>.DOCX</span>
-          </a>
-        </div>
+        <!-- Mobile Dropdown Navigation (v-if prevents SSR leakage!) -->
+        <div v-if="mobileMenuOpen" id="mobile-nav-drawer" class="mobile-dropdown-menu" role="dialog" aria-label="Mobile Navigation Menu">
+          <div class="mobile-nav-grid">
+            <ResuxLink :to="overviewHref" view-transition :class="['mobile-pill', { 'active-link': cleanPath === '/' }]" @click="closeMobileMenu">
+              {{ profile.nav[0]?.label || (lang === 'ar' ? 'الرئيسية' : 'Overview') }}
+            </ResuxLink>
+            <ResuxLink :to="proceduresHref" view-transition :class="['mobile-pill', { 'active-link': cleanPath === '/procedures' }]" @click="closeMobileMenu">
+              {{ profile.nav[1]?.label || (lang === 'ar' ? 'بروتوكولات التفتيش' : 'Protocols') }}
+            </ResuxLink>
+            <ResuxLink :to="faqHref" view-transition :class="['mobile-pill', { 'active-link': cleanPath === '/faq' }]" @click="closeMobileMenu">
+              {{ profile.nav[2]?.label || (lang === 'ar' ? 'دليل الجودة (FAQ)' : 'QA Guide') }}
+            </ResuxLink>
+            <ResuxLink :to="gamesHref" view-transition :class="['mobile-pill', { 'active-link': cleanPath === '/games' }]" @click="closeMobileMenu">
+              {{ profile.nav[3]?.label || (lang === 'ar' ? 'مختبر الألعاب' : 'QA Lab Games') }}
+            </ResuxLink>
+            <ResuxLink :to="cvHref" view-transition :class="['mobile-pill', { 'active-link': cleanPath === '/cv' }]" @click="closeMobileMenu">
+              {{ profile.nav[4]?.label || (lang === 'ar' ? 'السيرة الذاتية (ATS)' : 'ATS Resume') }}
+            </ResuxLink>
+            <ResuxLink :to="contactHref" view-transition :class="['mobile-pill', { 'active-link': cleanPath === '/contact' }]" @click="closeMobileMenu">
+              {{ profile.nav[5]?.label || (lang === 'ar' ? 'تواصل' : 'Contact') }}
+            </ResuxLink>
+          </div>
 
-        <!-- Mobile Menu Toggle Button -->
-        <div class="mobile-nav-wrapper">
-          <a :href="cvPdfLink" download class="btn-download-nav-compact" aria-label="Download CV (PDF)">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"/>
-            </svg>
-            <span>CV</span>
-          </a>
-
-          <button
-            type="button"
-            class="mobile-hamburger-btn"
-            :aria-expanded="mobileMenuOpen"
-            aria-label="Toggle navigation menu"
-            @click="toggleMobileMenu"
-          >
-            <svg v-if="!mobileMenuOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <line x1="4" y1="6" x2="20" y2="6"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="18" x2="20" y2="18"/>
-            </svg>
-            <svg v-else width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <line x1="18" y1="6" x2="6" y2="18"/>
-              <line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Dropdown Navigation -->
-      <div v-show="mobileMenuOpen" class="mobile-dropdown-menu" role="dialog" aria-label="Mobile Navigation Menu">
-        <div class="mobile-nav-links">
-          <ResuxLink :to="overviewHref" view-transition @click="closeMobileMenu">
-            <span>{{ profile.nav[0]?.label || 'الرئيسية' }}</span>
-          </ResuxLink>
-          <ResuxLink :to="proceduresHref" view-transition @click="closeMobileMenu">
-            <span>{{ profile.nav[1]?.label || 'بروتوكولات التفتيش' }}</span>
-          </ResuxLink>
-          <ResuxLink :to="faqHref" view-transition @click="closeMobileMenu">
-            <span>{{ profile.nav[2]?.label || 'دليل الجودة (FAQ)' }}</span>
-          </ResuxLink>
-          <ResuxLink :to="gamesHref" view-transition @click="closeMobileMenu">
-            <span>{{ profile.nav[3]?.label || 'مختبر الألعاب' }}</span>
-          </ResuxLink>
-          <ResuxLink :to="cvHref" view-transition @click="closeMobileMenu">
-            <span>{{ profile.nav[4]?.label || 'السيرة الذاتية (ATS)' }}</span>
-          </ResuxLink>
-          <ResuxLink :to="contactHref" view-transition @click="closeMobileMenu">
-            <span>{{ profile.nav[5]?.label || 'تواصل' }}</span>
-          </ResuxLink>
-        </div>
-
-        <div class="mobile-actions-strip">
-          <a :href="cvPdfLink" download class="btn-primary" style="flex: 1; text-align: center; justify-content: center;" @click="closeMobileMenu">
-            <span>تحميل PDF</span>
-          </a>
-          <a :href="cvDocxLink" download class="btn-secondary" style="flex: 1; text-align: center; justify-content: center;" @click="closeMobileMenu">
-            <span>تحميل Word</span>
-          </a>
+          <div class="mobile-actions-strip">
+            <a :href="cvPdfLink" download class="btn-primary" style="flex: 1; text-align: center; justify-content: center;" @click="closeMobileMenu">
+              <span>{{ lang === 'ar' ? 'تحميل PDF' : 'Download PDF' }}</span>
+            </a>
+            <a :href="cvDocxLink" download class="btn-secondary" style="flex: 1; text-align: center; justify-content: center;" @click="closeMobileMenu">
+              <span>Word (.DOCX)</span>
+            </a>
+          </div>
         </div>
       </div>
     </header>
