@@ -62,7 +62,7 @@ const JSON_LD_GRAPH = JSON.stringify({
       "@type": "WebSite",
       "@id": "https://el-hassan-resux-portfolio.vercel.app/#website",
       "url": "https://el-hassan-resux-portfolio.vercel.app/",
-      "name": "الحسن محمد عبد اللاه | أخصائي جودة وسلامة الأغذية",
+      "name": "الحسن محمد عبد الله | أخصائي جودة وسلامة الأغذية",
       "alternateName": "El Hassan Mohamed | Food Safety & QA/QC Portfolio",
       "inLanguage": ["ar-EG", "en-US"],
       "publisher": { "@id": "https://el-hassan-resux-portfolio.vercel.app/#person" }
@@ -70,7 +70,7 @@ const JSON_LD_GRAPH = JSON.stringify({
     {
       "@type": "Person",
       "@id": "https://el-hassan-resux-portfolio.vercel.app/#person",
-      "name": "الحسن محمد عبد اللاه عبد الغني",
+      "name": "الحسن محمد عبد الله عبد الغني",
       "alternateName": [
         "El Hassan Mohamed Abd Alla Abd ElGhani",
         "El Hassan Mohamed",
@@ -143,10 +143,10 @@ const JSON_LD_GRAPH = JSON.stringify({
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "ما هي المؤهلات العلمية والشهادات المهنية لأخصائي سلامة الغذاء الحسن محمد عبد اللاه؟",
+          "name": "ما هي المؤهلات العلمية والشهادات المهنية لأخصائي سلامة الغذاء الحسن محمد عبد الله؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "الحسن محمد عبد اللاه حاصل على بكالوريوس العلوم الزراعية من جامعة عين شمس دفعة 2024 بتقدير عام جيد، وهو أخصائي معتمد في نظم إدارة سلامة الغذاء ISO 22000:2018 ونظام الهاسب (HACCP) وممارسات التصنيع الجيد (GMP/GHP)."
+            "text": "الحسن محمد عبد الله حاصل على بكالوريوس العلوم الزراعية من جامعة عين شمس دفعة 2024 بتقدير عام جيد، وهو أخصائي معتمد في نظم إدارة سلامة الغذاء ISO 22000:2018 ونظام الهاسب (HACCP) وممارسات التصنيع الجيد (GMP/GHP)."
           }
         },
         {
@@ -277,13 +277,13 @@ export default defineResuxConfig({
   },
   app: {
     head: {
-      title: 'الحسن محمد عبد اللاه | أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000, HACCP, GMP)',
+      title: 'الحسن محمد عبد الله | أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000, HACCP, GMP)',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'الملف المهني الرسمي والسيرة الذاتية للحسن محمد عبد اللاه عبد الغني — خريج كلية الزراعة جامعة عين شمس (2024) وأخصائي توكيد وجودة الأغذية ونظم سلامة الغذاء (ISO 22000, ISO 50001, ISO 14001, HACCP, PRPs, GMP, GHP) بالجيزة ومصر.'
+          content: 'الملف المهني الرسمي والسيرة الذاتية للحسن محمد عبد الله عبد الغني — خريج كلية الزراعة جامعة عين شمس (2024) وأخصائي توكيد وجودة الأغذية ونظم سلامة الغذاء (ISO 22000, ISO 50001, ISO 14001, HACCP, PRPs, GMP, GHP) بالجيزة ومصر.'
         },
         { name: 'author', content: 'El Hassan Mohamed Abd Alla Abd ElGhani' },
         { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },

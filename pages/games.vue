@@ -11,7 +11,7 @@ const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
 
 const pageTitle = lang.value === 'ar'
-  ? 'مختبر ألعاب الجودة وسلامة الغذاء التفاعلي | الحسن محمد عبد اللاه'
+  ? 'مختبر ألعاب الجودة وسلامة الغذاء التفاعلي | الحسن محمد عبد الله'
   : 'Interactive Food Safety & QA Games Laboratory | El Hassan Mohamed'
 const pageDesc = lang.value === 'ar'
   ? 'مختبر تفاعلي يحتوي على 3 ألعاب تدريبية في سلامة الغذاء: شجرة قرارات الهاسب (HACCP Decision Tree)، ومصنف المخاطر (Hazard Sorter)، وفاحص سلسلة التبريد (Cold Chain Auditor).'

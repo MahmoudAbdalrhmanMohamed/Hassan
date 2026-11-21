@@ -128,7 +128,7 @@ The English CV replica on `/en/cv` and all English copy retain the original word
 
 ### 4.2 Authentic Egyptian Arabic Translation (Non-AI Tone)
 The Arabic copy avoids literal or mechanical machine-translation phrasing and adopts standard terminology from Egyptian Agricultural faculties, NFSA (الهيئة القومية لسلامة الغذاء), and ISO certification bodies:
-- الاسم: **الحسن محمد عبد اللاه عبد الغني**
+- الاسم: **الحسن محمد عبد الله عبد الغني**
 - التخصص: **أخصائي توكيد وجودة الأغذية وسلامة الغذاء (QA/QC & FSMS Specialist)**
 - المؤهل: **بكالوريوس العلوم الزراعية – جامعة عين شمس (دفعة 2024)**
 - معهد الجودة: **معهد الجودة وسلامة الغذاء – برنامج تدريب نظم إدارة الجودة والسلامة الغذائية**

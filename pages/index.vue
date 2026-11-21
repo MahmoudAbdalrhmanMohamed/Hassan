@@ -12,16 +12,16 @@ const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
 
 const pageTitle = lang.value === 'ar'
-  ? 'الحسن محمد عبد اللاه | أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000, HACCP, GMP)'
+  ? 'الحسن محمد عبد الله | أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000, HACCP, GMP)'
   : 'El Hassan Mohamed | Food Safety, QA/QC & ISO 22000 Specialist (Giza, Egypt)'
 const pageDesc = lang.value === 'ar'
-  ? 'الملف المهني الرسمي للحسن محمد عبد اللاه عبد الغني — خريج كلية الزراعة جامعة عين شمس (2024) وأخصائي توكيد وجودة الأغذية ونظم سلامة الغذاء (ISO 22000, ISO 50001, ISO 14001, HACCP, PRPs, GMP, GHP) بالجيزة ومصر.'
+  ? 'الملف المهني الرسمي للحسن محمد عبد الله عبد الغني — خريج كلية الزراعة جامعة عين شمس (2024) وأخصائي توكيد وجودة الأغذية ونظم سلامة الغذاء (ISO 22000, ISO 50001, ISO 14001, HACCP, PRPs, GMP, GHP) بالجيزة ومصر.'
   : 'Agriculture graduate (Ain Shams University, 2024) trained in Food Safety & Quality Management Systems: ISO 22000:2018, ISO 50001:2018, ISO 14001, HACCP, PRPs, GMP, and GHP.'
 const ogTitle = lang.value === 'ar'
-  ? 'الحسن محمد عبد اللاه | أخصائي جودة وسلامة الأغذية'
+  ? 'الحسن محمد عبد الله | أخصائي جودة وسلامة الأغذية'
   : 'El Hassan Mohamed | Food Safety & Quality Assurance Portfolio'
 const ogDesc = lang.value === 'ar'
-  ? 'استكشف مؤهلات وخبرات ومشاريع ونظم سلامة الغذاء للحسن محمد عبد اللاه عبد الغني والسيرة الذاتية القياسية ATS.'
+  ? 'استكشف مؤهلات وخبرات ومشاريع ونظم سلامة الغذاء للحسن محمد عبد الله عبد الغني والسيرة الذاتية القياسية ATS.'
   : 'Explore El Hassan Mohamed\'s Food Safety & QA/QC qualifications, ISO certifications, HACCP system design projects, and downloadable ATS CV.'
 
 useSeoMeta({

@@ -150,7 +150,7 @@ export const HASSAN_DATA: Record<'ar' | 'en', HassanProfile> = {
   ar: {
     topBadge: 'خريج زراعة عين شمس ۲۰۲٤ • جاهز للعمل بالجيزة والقاهرة',
     colorPickerLabel: 'اللون:',
-    name: 'الحسن محمد عبد اللاه عبد الغني',
+    name: 'الحسن محمد عبد الله عبد الغني',
     degreeBadge: 'بكالوريوس زراعة عين شمس ٢٠٢٤',
     role: 'أخصائي توكيد وجودة الأغذية وسلامة الغذاء (QA/QC & FSMS) • معتمد في ISO 22000 و HACCP و GMP',
     phone: '01143125143',
@@ -375,11 +375,11 @@ export const HASSAN_DATA: Record<'ar' | 'en', HassanProfile> = {
     contactFormSubmit: 'إرسال الرسالة عبر البريد',
     contactFormSuccess: 'تم تجهيز رسالتك وسيتم تحويلك لإرسالها مباشرة.',
     cv: {
-      title: 'السيرة الذاتية القياسية (ATS CV) | الحسن محمد عبد اللاه',
+      title: 'السيرة الذاتية القياسية (ATS CV) | الحسن محمد عبد الله',
       previewEyebrow: 'نسخة طبق الأصل ومطابقة لأنظمة الفرز الآلي (ATS)',
       previewTitle: 'معاينة السيرة الذاتية القياسية بجدول خط كاليبري',
       previewDesc: 'تنسيق قياسي من عمود واحد بحدود جدول معتمدة، مُهيأ خصيصاً لاجتياز محركات قراءة السير الذاتية بالشركات العالمية والمحلية بنسبة 100%.',
-      name: 'الحسن محمد عبد اللاه عبد الغني',
+      name: 'الحسن محمد عبد الله عبد الغني',
       locationAndPhone: 'الجيزة، مصر   01143125143 (20+)',
       email: 'hm6574062@gmail.com',
       linkedin: 'https://www.linkedin.com/in/alhassan-mohamed-184a8a286/',

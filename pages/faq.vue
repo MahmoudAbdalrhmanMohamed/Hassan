@@ -11,7 +11,7 @@ const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
 
 const pageTitle = lang.value === 'ar'
-  ? 'دليل سلامة الغذاء والجودة والأسئلة الشائعة | الحسن محمد عبد اللاه'
+  ? 'دليل سلامة الغذاء والجودة والأسئلة الشائعة | الحسن محمد عبد الله'
   : 'Food Safety & QA Regulatory Knowledge Guide (FAQ) | El Hassan Mohamed'
 const ogTitle = lang.value === 'ar'
   ? 'دليل سلامة الغذاء والجودة والأسئلة الشائعة (NFSA, HACCP, ISO 22000)'

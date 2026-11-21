@@ -117,7 +117,7 @@ const table = new Table({
             spacing: { after: 40 },
             children: [
               new TextRun({
-                text: 'الحسن محمد عبد اللاه عبد الغني',
+                text: 'الحسن محمد عبد الله عبد الغني',
                 font: 'Calibri',
                 size: 27, // 13.5pt
                 bold: true

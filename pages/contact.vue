@@ -14,7 +14,7 @@ const pageTitle = lang.value === 'ar'
   ? 'تواصل مباشر مع الحسن محمد | أخصائي توكيد وجودة الأغذية'
   : 'Direct Contact & Employment Inquiries | El Hassan Mohamed'
 const ogTitle = lang.value === 'ar'
-  ? 'تواصل مع الحسن محمد عبد اللاه (هاتف، بريد، مقابلة توظيف)'
+  ? 'تواصل مع الحسن محمد عبد الله (هاتف، بريد، مقابلة توظيف)'
   : 'Contact El Hassan Mohamed (Phone, Email, Interview Inquiries)'
 
 useSeoMeta({

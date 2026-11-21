@@ -36,7 +36,7 @@ try {
     $cell1.Font.Name = "Calibri"
     
     $p1 = $cell1.Paragraphs.Add()
-    $p1.Range.Text = "الحسن محمد عبد اللاه عبد الغني"
+    $p1.Range.Text = "الحسن محمد عبد الله عبد الغني"
     $p1.Range.Font.Size = 14
     $p1.Range.Font.Bold = $true
     

@@ -11,7 +11,7 @@ const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
 
 const pageTitle = lang.value === 'ar'
-  ? 'بروتوكولات التفتيش وسلامة الغذاء | الحسن محمد عبد اللاه'
+  ? 'بروتوكولات التفتيش وسلامة الغذاء | الحسن محمد عبد الله'
   : 'Food Safety & QA Inspection Protocols | El Hassan Mohamed'
 const ogTitle = lang.value === 'ar'
   ? 'بروتوكولات التفتيش ونظم سلامة الغذاء (HACCP, ISO 22000, SSOPs, CAPA)'
