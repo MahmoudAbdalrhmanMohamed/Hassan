@@ -6,8 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "resux dev",
-    "build:tailwind": "tailwindcss -c ./tailwind.config.cjs -i ./tailwind-input.css -o ./public/standalone.css --minify",
-    "build": "resux build",
+    "build:tailwind": "tailwindcss -c ./tailwind.config.cjs -i ./assets/css/tailwind.css -o ./public/tailwind.css --minify",
+    "build": "tailwindcss -c ./tailwind.config.cjs -i ./assets/css/tailwind.css -o ./public/tailwind.css --minify && node -e \"require('fs').copyFileSync('public/tailwind.css', 'public/styles.css')\" && resux build",
     "start": "resux start",
     "preview": "resux preview",
     "indexnow": "node ./scripts/submit-indexnow.mjs"

@@ -129,6 +129,33 @@ export function printDocument(): void {
   }
 }
 
+export function copyTextToClipboard(text: string, toastMessage = ''): void {
+  if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      if (toastMessage) showToast(toastMessage)
+    }).catch(() => {
+      fallbackCopy(text, toastMessage)
+    })
+  } else {
+    fallbackCopy(text, toastMessage)
+  }
+}
+
+function fallbackCopy(text: string, toastMessage = ''): void {
+  try {
+    if (typeof document === 'undefined') return
+    const el = document.createElement('textarea')
+    el.value = text
+    el.style.position = 'fixed'
+    el.style.left = '-9999px'
+    document.body.appendChild(el)
+    el.select()
+    document.execCommand('copy')
+    document.body.removeChild(el)
+    if (toastMessage) showToast(toastMessage)
+  } catch {}
+}
+
 export function showToast(message: string): void {
   if (typeof document === 'undefined') return
   let toast = document.getElementById('hassan-toast')

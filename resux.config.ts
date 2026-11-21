@@ -3,9 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 process.env.RESUX_HALAL_REPORT_SIGNING_SECRET =
   process.env.RESUX_HALAL_REPORT_SIGNING_SECRET || "resux-halal-report-secret-32-chars-minimum-token-abc123"
 
-const INLINE_STYLES_CSS = existsSync('public/styles.css')
-  ? readFileSync('public/styles.css', 'utf8')
-  : ''
+// Environment and styling configuration
 
 const PREFS_AND_SHORTCUTS_SCRIPT = `(function(){try{
   var r=document.documentElement;
@@ -317,7 +315,8 @@ export default defineResuxConfig({
           media: 'print',
           'data-font-lazy': 'true'
         },
-        ...(INLINE_STYLES_CSS ? [] : [{ rel: 'stylesheet', href: '/styles.css' }]),
+        { rel: 'stylesheet', href: '/tailwind.css' },
+        { rel: 'stylesheet', href: '/styles.css' },
         { rel: 'alternate', type: 'text/plain', title: 'LLMs Dossier', href: '/llms.txt' }
       ],
       script: [
@@ -340,11 +339,9 @@ export default defineResuxConfig({
         }
       ],
       style: [
-        ...(INLINE_STYLES_CSS
-          ? [{ id: 'resux-styles-inline', innerHTML: INLINE_STYLES_CSS }]
-          : []),
         {
-          innerHTML: ':root { --accent: #1B4332; --accent-ink: #FFFFFF; }'
+          css: ':root { --accent: #1B4332; --accent-ink: #FFFFFF; --font-ar-body: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Cairo", Arial, sans-serif; --font-ar-heading: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif; --font-en-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }',
+          children: ':root { --accent: #1B4332; --accent-ink: #FFFFFF; --font-ar-body: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Cairo", Arial, sans-serif; --font-ar-heading: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif; --font-en-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }'
         }
       ]
     }

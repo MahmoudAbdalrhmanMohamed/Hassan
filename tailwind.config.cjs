@@ -1,19 +1,32 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./public/standalone-preview.html'],
+  darkMode: ['selector', '[data-theme="dark"]'],
+  content: [
+    './app.vue',
+    './layouts/**/*.{vue,ts,tsx}',
+    './pages/**/*.{vue,ts,tsx}',
+    './components/**/*.{vue,ts,tsx}',
+    './composables/**/*.{ts,tsx}',
+    './resux.config.ts',
+    './public/standalone-preview.html'
+  ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        display: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
-        serif: ['Calibri', 'Carlito', 'Segoe UI', 'sans-serif'],
-        mono: ['JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+        sans: ['var(--font-ar-body)', 'var(--font-en-body)', 'sans-serif'],
+        display: ['var(--font-ar-heading)', 'var(--font-en-body)', 'sans-serif'],
+        mono: ['var(--font-mono)', 'monospace']
       },
       colors: {
-        paper: {
-          50: '#FAF8F5',
-          100: '#F3EFEA',
-          200: '#E6E0D6',
-          300: '#D5CBBF'
+        chambers: {
+          bg: 'var(--bg)',
+          surface: 'var(--surface)',
+          alt: 'var(--surface-alt)',
+          ink: 'var(--ink)',
+          muted: 'var(--ink-muted)',
+          border: 'var(--border)',
+          accent: 'var(--accent)',
+          soft: 'var(--accent-soft)'
         },
         forest: {
           50: '#F0F7F4',
@@ -23,20 +36,15 @@ module.exports = {
           800: '#132F23',
           900: '#0D2018'
         },
-        ochre: {
+        amber: {
           50: '#FFFBEB',
           100: '#FEF3C7',
           600: '#B45309',
           700: '#9A3412',
           800: '#7C2D12'
-        },
-        ink: {
-          900: '#18181B',
-          700: '#3F3F46',
-          500: '#57534E',
-          400: '#78716C'
         }
       }
     }
-  }
+  },
+  plugins: []
 };

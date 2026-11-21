@@ -3,7 +3,6 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale, printDocument } from '../composables/browserHelpers'
 
 definePageMeta({
-  layout: "default",
   viewTransition: true
 })
 
@@ -33,129 +32,155 @@ function onPrint() {
 </script>
 
 <template>
-  <main class="page">
+  <section class="space-y-8 rx-animate-in">
     <!-- Top Action Bar -->
-    <div style="background: var(--surface); border: 1px solid var(--border-stone); border-radius: 1.25rem; padding: 1.5rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);" class="no-print">
+    <div class="no-print rx-card-static p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
-        <span class="eyebrow" style="margin-bottom: 0.35rem; display: inline-block;">{{ cv.previewEyebrow }}</span>
-        <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--text-ink); margin: 0;">{{ cv.previewTitle }}</h1>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.25rem 0 0 0;">{{ cv.previewDesc }}</p>
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rx-badge-accent mb-2">
+          {{ cv.previewEyebrow }}
+        </span>
+        <h1 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">
+          {{ cv.previewTitle }}
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--ink-muted)] mt-1 max-w-2xl leading-relaxed">
+          {{ cv.previewDesc }}
+        </p>
       </div>
 
-      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
-        <a :href="cvPdfLink" download class="btn-primary" style="padding: 0.65rem 1.15rem; font-size: 0.85rem;">
-          {{ cv.downloadPdf }}
+      <div class="flex flex-wrap gap-2.5 items-center shrink-0">
+        <a :href="cvPdfLink" download class="px-4 py-2 text-xs font-bold rx-btn-primary inline-flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"/></svg>
+          <span>{{ cv.downloadPdf }}</span>
         </a>
-        <a :href="cvDocxLink" download class="btn-secondary" style="padding: 0.65rem 1.15rem; font-size: 0.85rem;">
-          {{ cv.downloadDocx }}
+        <a :href="cvDocxLink" download class="px-3.5 py-2 text-xs font-semibold rx-btn-outline inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>{{ cv.downloadDocx }}</span>
         </a>
-        <button type="button" class="btn-outline" style="padding: 0.65rem 1.15rem; font-size: 0.85rem; cursor: pointer;" @click="onPrint">
-          {{ cv.printLabel }}
+        <button type="button" class="px-3.5 py-2 text-xs font-semibold rx-btn-outline inline-flex items-center gap-1.5 cursor-pointer" @click="onPrint">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>{{ cv.printLabel }}</span>
         </button>
       </div>
     </div>
 
     <!-- White Paper Sheet Replica (Bordered Single-Column Calibri ATS) -->
-    <div class="cv-paper-container">
-      <table class="cv-paper-table">
-        <tbody>
-          <!-- 1. Contact Information -->
-          <tr>
-            <td>
-              <div style="font-size: 1.35rem; font-weight: 700; color: #111111;">{{ cv.name }}</div>
-              <div style="font-size: 1.05rem; font-weight: 700; color: #111111; margin-top: 3px;" dir="ltr">{{ cv.locationAndPhone }}</div>
-              <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;" dir="ltr">
-                <a :href="`mailto:${cv.email}`" style="font-size: 0.95rem; color: #1B4332; text-decoration: underline;">{{ cv.email }}</a>
-                <span style="color: #666666;">|</span>
-                <a :href="cv.linkedinUrl" target="_blank" rel="noopener noreferrer" style="font-size: 0.95rem; color: #1B4332; text-decoration: underline;">{{ cv.linkedin }}</a>
-              </div>
-            </td>
-          </tr>
-
-          <!-- 2. Summary -->
-          <tr>
-            <td>
-              <div class="cv-heading">{{ cv.summaryHeading }}</div>
-              <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; color: #222222;">
-                {{ cv.summaryText }}
-              </p>
-            </td>
-          </tr>
-
-          <!-- 3. Education -->
-          <tr>
-            <td>
-              <div class="cv-heading">{{ cv.educationHeading }}</div>
-              <div style="font-size: 0.9rem; line-height: 1.6; padding-inline-start: 0.5rem; color: #222222;">
-                <p style="margin: 0 0 4px 0;"><strong>{{ cv.educationDegreeLabel }}</strong> {{ cv.educationDegree }}</p>
-                <p style="margin: 0 0 4px 0;"><strong>{{ cv.educationUniversityLabel }}</strong> {{ cv.educationUniversity }}</p>
-                <p style="margin: 0;"><strong>{{ cv.educationGraduationLabel }}</strong> {{ cv.educationGraduation }}</p>
-              </div>
-            </td>
-          </tr>
-
-          <!-- 4. Work Experience -->
-          <tr>
-            <td>
-              <div class="cv-heading">{{ cv.experienceHeading }}</div>
-              <div style="font-size: 0.9rem; line-height: 1.6; padding-inline-start: 0.5rem; color: #222222;">
-                <div v-for="(exp, eIdx) in cv.experienceItems" :key="eIdx" :style="{ marginBottom: eIdx < cv.experienceItems.length - 1 ? '1rem' : '0' }">
-                  <p style="margin: 0 0 2px 0;"><strong>{{ exp.titleLabel }}</strong> {{ exp.title }}</p>
-                  <p style="margin: 0 0 2px 0;"><strong>{{ exp.orgLabel }}</strong> {{ exp.org }}</p>
-                  <p v-if="exp.duration" style="margin: 0 0 4px 0;"><strong>{{ exp.durationLabel }}</strong> {{ exp.duration }}</p>
-                  <p style="margin: 0 0 2px 0;"><strong>{{ exp.respLabel }}</strong></p>
-                  <ul style="margin: 0; padding-inline-start: 1.5rem;">
-                    <li v-for="(b, bIdx) in exp.bullets" :key="bIdx">{{ b }}</li>
-                  </ul>
+    <div class="rx-card-double p-3 sm:p-6 overflow-x-auto bg-white dark:bg-[#111827]">
+      <div class="cv-paper-container max-w-4xl mx-auto bg-white text-black p-4 sm:p-8 rounded-lg shadow-sm border border-slate-200">
+        <table class="cv-paper-table w-full border-collapse">
+          <tbody>
+            <!-- 1. Contact Information -->
+            <tr>
+              <td class="p-4 border border-black">
+                <div class="text-xl font-bold text-black">{{ cv.name }}</div>
+                <div class="text-base font-bold text-black mt-1" dir="ltr">{{ cv.locationAndPhone }}</div>
+                <div class="mt-1 flex flex-wrap gap-3 items-center text-sm" dir="ltr">
+                  <a :href="`mailto:${cv.email}`" class="text-[#1B4332] underline font-semibold">{{ cv.email }}</a>
+                  <span class="text-gray-400">|</span>
+                  <a :href="cv.linkedinUrl" target="_blank" rel="noopener noreferrer" class="text-[#1B4332] underline font-semibold">{{ cv.linkedin }}</a>
                 </div>
-              </div>
-            </td>
-          </tr>
+              </td>
+            </tr>
 
-          <!-- 5. Academic & Practical Projects -->
-          <tr>
-            <td>
-              <div class="cv-heading">{{ cv.projectsHeading }}</div>
-              <div style="font-size: 0.9rem; line-height: 1.6; padding-inline-start: 0.5rem; color: #222222;">
-                <p style="margin: 0 0 4px 0;"><strong>{{ cv.projectsProjectLabel }}</strong> {{ cv.projectsProjectTitle }}</p>
-                <ul style="margin: 0; padding-inline-start: 1.5rem;">
-                  <li v-for="(b, bIdx) in cv.projectsBullets" :key="bIdx">{{ b }}</li>
+            <!-- 2. Summary -->
+            <tr>
+              <td class="p-4 border border-black">
+                <div class="cv-heading font-bold text-base border-b border-black pb-1 mb-2">{{ cv.summaryHeading }}</div>
+                <p class="text-sm leading-relaxed text-black m-0">
+                  {{ cv.summaryText }}
+                </p>
+              </td>
+            </tr>
+
+            <!-- 3. Education -->
+            <tr>
+              <td class="p-4 border border-black">
+                <div class="cv-heading font-bold text-base border-b border-black pb-1 mb-2">{{ cv.educationHeading }}</div>
+                <div class="text-sm leading-relaxed space-y-1">
+                  <p class="m-0"><strong>{{ cv.educationDegreeLabel }}</strong> {{ cv.educationDegree }}</p>
+                  <p class="m-0"><strong>{{ cv.educationUniversityLabel }}</strong> {{ cv.educationUniversity }}</p>
+                  <p class="m-0"><strong>{{ cv.educationGraduationLabel }}</strong> {{ cv.educationGraduation }}</p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 4. Work Experience -->
+            <tr>
+              <td class="p-4 border border-black">
+                <div class="cv-heading font-bold text-base border-b border-black pb-1 mb-2">{{ cv.experienceHeading }}</div>
+                <div class="space-y-4">
+                  <div v-for="(item, idx) in cv.experienceItems" :key="idx" class="space-y-1 text-sm">
+                    <p class="m-0 font-bold"><strong>{{ item.titleLabel }}</strong> {{ item.title }}</p>
+                    <p class="m-0"><strong>{{ item.orgLabel }}</strong> {{ item.org }}</p>
+                    <p v-if="item.duration" class="m-0"><strong>{{ item.durationLabel }}</strong> {{ item.duration }}</p>
+                    <div class="pt-1">
+                      <p class="m-0 font-semibold">{{ item.respLabel }}</p>
+                      <ul class="list-disc ps-5 mt-1 space-y-1">
+                        <li v-for="(bullet, bIdx) in item.bullets" :key="bIdx">{{ bullet }}</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 5. Projects -->
+            <tr>
+              <td class="p-4 border border-black">
+                <div class="cv-heading font-bold text-base border-b border-black pb-1 mb-2">{{ cv.projectsHeading }}</div>
+                <div class="space-y-4">
+                  <div v-for="(proj, pIdx) in cv.projectsItems" :key="pIdx" class="space-y-1 text-sm">
+                    <p class="m-0 font-bold">{{ proj.title }}</p>
+                    <p class="m-0 text-gray-700">{{ proj.subtitle }}</p>
+                    <ul class="list-disc ps-5 mt-1 space-y-1">
+                      <li v-for="(pb, pbIdx) in proj.bullets" :key="pbIdx">{{ pb }}</li>
+                    </ul>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 6. Certifications -->
+            <tr>
+              <td class="p-4 border border-black">
+                <div class="cv-heading font-bold text-base border-b border-black pb-1 mb-2">{{ cv.certificationsHeading }}</div>
+                <ul class="list-disc ps-5 mt-1 space-y-1 text-sm">
+                  <li v-for="(cert, cIdx) in cv.certificationsItems" :key="cIdx">{{ cert }}</li>
                 </ul>
-              </div>
-            </td>
-          </tr>
+              </td>
+            </tr>
 
-          <!-- 6. Certifications -->
-          <tr>
-            <td>
-              <div class="cv-heading">{{ cv.certificationsHeading }}</div>
-              <ul style="margin: 0; padding-inline-start: 1.75rem; font-size: 0.9rem; line-height: 1.65; color: #222222;">
-                <li v-for="(c, cIdx) in cv.certificationsList" :key="cIdx">{{ c }}</li>
-              </ul>
-            </td>
-          </tr>
+            <!-- 7. Technical Competencies -->
+            <tr>
+              <td class="p-4 border border-black">
+                <div class="cv-heading font-bold text-base border-b border-black pb-1 mb-2">{{ cv.techCompetenciesHeading }}</div>
+                <ul class="list-disc ps-5 mt-1 space-y-1 text-sm">
+                  <li v-for="(tc, tcIdx) in cv.techCompetenciesItems" :key="tcIdx">{{ tc }}</li>
+                </ul>
+              </td>
+            </tr>
 
-          <!-- 7. Technical Skills, Computer Skills & Languages -->
-          <tr>
-            <td>
-              <div class="cv-heading">{{ cv.technicalSkillsHeading }}</div>
-              <ul style="margin: 0 0 1rem 0; padding-inline-start: 1.75rem; font-size: 0.9rem; line-height: 1.65; color: #222222;">
-                <li v-for="(s, sIdx) in cv.technicalSkillsList" :key="sIdx">{{ s }}</li>
-              </ul>
+            <!-- 8. Computer Skills -->
+            <tr>
+              <td class="p-4 border border-black">
+                <div class="cv-heading font-bold text-base border-b border-black pb-1 mb-2">{{ cv.compSkillsHeading }}</div>
+                <ul class="list-disc ps-5 mt-1 space-y-1 text-sm">
+                  <li v-for="(cs, csIdx) in cv.compSkillsItems" :key="csIdx">{{ cs }}</li>
+                </ul>
+              </td>
+            </tr>
 
-              <div class="cv-heading">{{ cv.computerSkillsHeading }}</div>
-              <ul style="margin: 0 0 1rem 0; padding-inline-start: 1.75rem; font-size: 0.9rem; line-height: 1.65; color: #222222;">
-                <li v-for="(cs, csIdx) in cv.computerSkillsList" :key="csIdx">{{ cs }}</li>
-              </ul>
-
-              <div class="cv-heading">{{ cv.languagesHeading }}</div>
-              <ul style="margin: 0; padding-inline-start: 1.75rem; font-size: 0.9rem; line-height: 1.65; color: #222222;">
-                <li v-for="(l, lIdx) in cv.languagesList" :key="lIdx">{{ l }}</li>
-              </ul>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            <!-- 9. Languages -->
+            <tr>
+              <td class="p-4 border border-black">
+                <div class="cv-heading font-bold text-base border-b border-black pb-1 mb-2">{{ cv.languagesHeading }}</div>
+                <ul class="list-disc ps-5 mt-1 space-y-1 text-sm">
+                  <li v-for="(l, lIdx) in cv.languagesItems" :key="lIdx">{{ l }}</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </main>
+  </section>
 </template>

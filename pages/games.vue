@@ -3,7 +3,6 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale } from '../composables/browserHelpers'
 
 definePageMeta({
-  layout: "default",
   viewTransition: true
 })
 
@@ -58,71 +57,104 @@ function switchTab(tab: 'haccp' | 'sorter' | 'temp') {
 </script>
 
 <template>
-  <main class="page">
-    <!-- Header Hero -->
-    <div style="background: var(--surface); border: 1px solid var(--border-stone); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-      <span class="eyebrow" style="margin-bottom: 0.5rem; display: inline-block;">
-        {{ lang === 'ar' ? 'المختبر التفاعلي والتدريب العملي' : 'Interactive QA Simulator & Training Arena' }}
+  <section class="space-y-8 rx-animate-in">
+    <!-- Header -->
+    <div class="border-b rx-divider pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
+          {{ lang === 'ar' ? 'المختبر التفاعلي والتدريب العملي' : 'Interactive QA Simulator & Training Arena' }}
+        </div>
+        <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold text-[var(--ink)]">
+          {{ lang === 'ar' ? 'مختبر ألعاب وتطبيقات الجودة وسلامة الغذاء' : 'Food Safety & QA Interactive Game Laboratory' }}
+        </h1>
+        <p class="text-sm text-[var(--ink-muted)] mt-2 max-w-3xl leading-relaxed">
+          {{ lang === 'ar'
+            ? 'محاكاة تفاعلية مبنية على معايير الكودكس أليمنتاريوس (Codex Alimentarius) والهيئة القومية لسلامة الغذاء؛ لاختبار آليات فرز المخاطر، وفحص سلسلة التبريد، وتحديد نقاط التحكم الحرجة (CCPs).'
+            : 'Hands-on interactive simulations applying Codex Alimentarius and ISO 22000 methodologies for hazard analysis, critical limits verification, and cold chain auditing.'
+          }}
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rx-badge-accent text-xs font-bold self-start md:self-auto shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>{{ lang === 'ar' ? '٣ ألعاب محاكاة تفاعلية' : '3 Live Simulation Labs' }}</span>
       </span>
-      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-ink); margin: 0 0 0.5rem 0;">
-        {{ lang === 'ar' ? 'مختبر ألعاب وتطبيقات الجودة وسلامة الغذاء' : 'Food Safety & QA Interactive Game Laboratory' }}
-      </h1>
-      <p style="font-size: 0.95rem; color: var(--text-muted); margin: 0; line-height: 1.6;">
-        {{ lang === 'ar'
-          ? 'محاكاة تفاعلية مبنية على معايير الكودكس أليمنتاريوس (Codex Alimentarius) والهيئة القومية لسلامة الغذاء؛ لاختبار آليات فرز المخاطر، وفحص سلسلة التبريد، وتحديد نقاط التحكم الحرجة (CCPs).'
-          : 'Hands-on interactive simulations applying Codex Alimentarius and ISO 22000 methodologies for hazard analysis, critical limits verification, and cold chain auditing.'
-        }}
-      </p>
     </div>
 
     <!-- Games Arena Tabs -->
-    <div class="games-arena">
-      <div class="game-tab-strip" role="tablist">
+    <div class="space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="tablist">
         <button
           type="button"
           role="tab"
-          :class="['game-tab-btn', { active: activeTab === 'haccp' }]"
+          :class="activeTab === 'haccp'
+            ? 'p-4 text-start border-2 border-[var(--accent)] bg-[var(--accent-soft)] rounded-xl transition-all shadow-sm flex items-center justify-between cursor-pointer'
+            : 'p-4 text-start border rx-divider bg-[var(--surface)] hover:border-[var(--accent)] rounded-xl transition-all flex items-center justify-between cursor-pointer'"
           :aria-selected="activeTab === 'haccp'"
           @click="switchTab('haccp')"
         >
-          <span>🌳 1. {{ lang === 'ar' ? 'شجرة قرارات الهاسب (HACCP Tree)' : 'HACCP Decision Tree' }}</span>
+          <div>
+            <div class="font-bold text-sm" :class="activeTab === 'haccp' ? 'text-[var(--accent)]' : 'text-[var(--ink)]'">
+              🌳 1. {{ lang === 'ar' ? 'شجرة قرارات الهاسب' : 'HACCP Decision Tree' }}
+            </div>
+            <div class="text-xs text-[var(--ink-muted)] mt-0.5">Codex Alimentarius CCPs</div>
+          </div>
+          <span v-if="activeTab === 'haccp'" class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
         </button>
 
         <button
           type="button"
           role="tab"
-          :class="['game-tab-btn', { active: activeTab === 'sorter' }]"
+          :class="activeTab === 'sorter'
+            ? 'p-4 text-start border-2 border-[var(--accent)] bg-[var(--accent-soft)] rounded-xl transition-all shadow-sm flex items-center justify-between cursor-pointer'
+            : 'p-4 text-start border rx-divider bg-[var(--surface)] hover:border-[var(--accent)] rounded-xl transition-all flex items-center justify-between cursor-pointer'"
           :aria-selected="activeTab === 'sorter'"
           @click="switchTab('sorter')"
         >
-          <span>🎯 2. {{ lang === 'ar' ? 'تحدي فرز المخاطر (Hazard Sorter)' : 'Hazard Sorter Challenge' }}</span>
+          <div>
+            <div class="font-bold text-sm" :class="activeTab === 'sorter' ? 'text-[var(--accent)]' : 'text-[var(--ink)]'">
+              🎯 2. {{ lang === 'ar' ? 'تحدي فرز المخاطر' : 'Hazard Sorter Challenge' }}
+            </div>
+            <div class="text-xs text-[var(--ink-muted)] mt-0.5">Biological / Chemical / Physical</div>
+          </div>
+          <span v-if="activeTab === 'sorter'" class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
         </button>
 
         <button
           type="button"
           role="tab"
-          :class="['game-tab-btn', { active: activeTab === 'temp' }]"
+          :class="activeTab === 'temp'
+            ? 'p-4 text-start border-2 border-[var(--accent)] bg-[var(--accent-soft)] rounded-xl transition-all shadow-sm flex items-center justify-between cursor-pointer'
+            : 'p-4 text-start border rx-divider bg-[var(--surface)] hover:border-[var(--accent)] rounded-xl transition-all flex items-center justify-between cursor-pointer'"
           :aria-selected="activeTab === 'temp'"
           @click="switchTab('temp')"
         >
-          <span>❄️ 3. {{ lang === 'ar' ? 'فاحص سلسلة التبريد (Cold Chain)' : 'Cold Chain Auditor' }}</span>
+          <div>
+            <div class="font-bold text-sm" :class="activeTab === 'temp' ? 'text-[var(--accent)]' : 'text-[var(--ink)]'">
+              ❄️ 3. {{ lang === 'ar' ? 'فاحص سلسلة التبريد' : 'Cold Chain Auditor' }}
+            </div>
+            <div class="text-xs text-[var(--ink-muted)] mt-0.5">Danger Zone & Critical Limits</div>
+          </div>
+          <span v-if="activeTab === 'temp'" class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
         </button>
       </div>
 
-      <!-- Active Game Pane 1: HACCP Decision Tree -->
-      <div :class="['game-pane', { 'is-active': activeTab === 'haccp' }]">
-        <HaccpDecisionTree />
-      </div>
+      <!-- Game Stage Box -->
+      <div class="rx-card-double p-5 sm:p-8">
+        <!-- Active Game Pane 1: HACCP Decision Tree -->
+        <div :class="['game-pane', { 'is-active': activeTab === 'haccp' }]">
+          <HaccpDecisionTree />
+        </div>
 
-      <!-- Active Game Pane 2: Hazard Sorter -->
-      <div :class="['game-pane', { 'is-active': activeTab === 'sorter' }]">
-        <HazardSorterGame />
-      </div>
+        <!-- Active Game Pane 2: Hazard Sorter -->
+        <div :class="['game-pane', { 'is-active': activeTab === 'sorter' }]">
+          <HazardSorterGame />
+        </div>
 
-      <!-- Active Game Pane 3: Cold Chain Inspector -->
-      <div :class="['game-pane', { 'is-active': activeTab === 'temp' }]">
-        <ColdChainInspector />
+        <!-- Active Game Pane 3: Cold Chain Inspector -->
+        <div :class="['game-pane', { 'is-active': activeTab === 'temp' }]">
+          <ColdChainInspector />
+        </div>
       </div>
     </div>
-  </main>
+  </section>
 </template>

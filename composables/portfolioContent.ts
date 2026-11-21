@@ -161,9 +161,9 @@ export const HASSAN_DATA: Record<'ar' | 'en', HassanProfile> = {
     nav: [
       { label: 'الرئيسية', path: '/' },
       { label: 'بروتوكولات التفتيش', path: '/procedures' },
-      { label: 'دليل الجودة (FAQ)', path: '/faq' },
+      { label: 'دليل الجودة', path: '/faq' },
       { label: 'مختبر الألعاب', path: '/games' },
-      { label: 'السيرة الذاتية (ATS)', path: '/cv' },
+      { label: 'السيرة الذاتية', path: '/cv' },
       { label: 'تواصل', path: '/contact' }
     ],
     heroSubtitle: 'أخصائي توكيد الجودة (QA) ومراقبة الجودة (QC) وسلامة الغذاء • بكالوريوس العلوم الزراعية (جامعة عين شمس، 2024)',
@@ -505,10 +505,10 @@ export const HASSAN_DATA: Record<'ar' | 'en', HassanProfile> = {
     location: 'Giza, Egypt',
     nav: [
       { label: 'Overview', path: '/en' },
-      { label: 'Procedures & Protocols', path: '/en/procedures' },
-      { label: 'QA Knowledge Guide', path: '/en/faq' },
-      { label: 'Interactive QA Lab', path: '/en/games' },
-      { label: 'ATS CV Viewer', path: '/en/cv' },
+      { label: 'Protocols', path: '/en/procedures' },
+      { label: 'QA Guide', path: '/en/faq' },
+      { label: 'QA Lab Games', path: '/en/games' },
+      { label: 'ATS Resume', path: '/en/cv' },
       { label: 'Contact', path: '/en/contact' }
     ],
     heroSubtitle: 'Food Safety, Quality Assurance (QA) & Quality Control (QC) Specialist • B.Sc. in Agriculture (Ain Shams University, 2024)',

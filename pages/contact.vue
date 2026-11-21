@@ -3,7 +3,6 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale, showToast, sendMailtoInquiry } from '../composables/browserHelpers'
 
 definePageMeta({
-  layout: "default",
   viewTransition: true
 })
 
@@ -34,6 +33,7 @@ const formEmail = ref('')
 const formCompany = ref('')
 const formSubject = ref('')
 const formMessage = ref('')
+const isSubmitted = ref(false)
 
 const whatsAppLink = computed(() => {
   const msg = lang.value === 'ar'
@@ -43,6 +43,7 @@ const whatsAppLink = computed(() => {
 })
 
 function handleFormSubmit() {
+  isSubmitted.value = true
   showToast(profile.value.contactFormSuccess)
 
   const subject = `[QA/QC] ${formSubject.value || 'Opportunity'} - ${formCompany.value || formName.value}`
@@ -50,132 +51,210 @@ function handleFormSubmit() {
 
   sendMailtoInquiry('hm6574062@gmail.com', subject, body)
 }
+
+const cvPdfLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arabic_CV.pdf' : '/El_Hassan_Mohamed_CV.pdf')
+const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arabic_CV.docx' : '/El_Hassan_Mohamed_CV.docx')
 </script>
 
 <template>
-  <main class="page">
-    <!-- Header Hero -->
-    <div style="background: var(--surface); border: 1px solid var(--border-stone); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-      <span class="eyebrow" style="margin-bottom: 0.5rem; display: inline-block;">
-        {{ lang === 'ar' ? 'التنسيق والمقابلات' : 'Direct Coordination' }}
-      </span>
-      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-ink); margin: 0 0 0.5rem 0;">
+  <section class="space-y-8 rx-animate-in">
+    <!-- Header -->
+    <div class="border-b rx-divider pb-6">
+      <div class="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
+        {{ lang === 'ar' ? 'التواصل المباشر والمقابلات المهنية' : 'Direct QA Recruitment & Consultations' }}
+      </div>
+      <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold text-[var(--ink)]">
         {{ profile.contactHeading }}
       </h1>
-      <p style="font-size: 0.95rem; color: var(--text-muted); margin: 0; line-height: 1.6;">
+      <p class="text-sm text-[var(--ink-muted)] mt-2 max-w-3xl leading-relaxed">
         {{ profile.contactSubtitle }}
       </p>
     </div>
 
-    <!-- Contact Layout Grid -->
-    <div class="contact-layout">
-      <!-- Left Column: Coordinates & Quick Channels -->
-      <div class="contact-card-box">
-        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-ink); margin: 0 0 1.25rem 0;">
-          {{ lang === 'ar' ? 'بيانات التواصل المباشر' : 'Direct Contact Channels' }}
-        </h2>
-
-        <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem;">
-          <div style="background: var(--bg-paper); border: 1px solid var(--border-stone); border-radius: 0.85rem; padding: 1rem; display: flex; align-items: center; gap: 1rem;">
-            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.65rem; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </div>
-            <div>
-              <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block;">{{ lang === 'ar' ? 'الاتصال الهاتفي' : 'Phone Call' }}</span>
-              <a href="tel:+201143125143" style="font-size: 1rem; font-weight: 800; color: var(--text-ink); text-decoration: none;" dir="ltr">+20 114 312 5143</a>
-            </div>
-          </div>
-
-          <div style="background: var(--bg-paper); border: 1px solid var(--border-stone); border-radius: 0.85rem; padding: 1rem; display: flex; align-items: center; gap: 1rem;">
-            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.65rem; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </div>
-            <div>
-              <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block;">{{ lang === 'ar' ? 'البريد الإلكتروني' : 'Email Address' }}</span>
-              <a href="mailto:hm6574062@gmail.com" style="font-size: 0.95rem; font-weight: 800; color: var(--text-ink); text-decoration: none;">hm6574062@gmail.com</a>
-            </div>
-          </div>
-
-          <div style="background: var(--bg-paper); border: 1px solid var(--border-stone); border-radius: 0.85rem; padding: 1rem; display: flex; align-items: center; gap: 1rem;">
-            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.65rem; background: #0A66C220; color: #0A66C2; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/>
-              </svg>
-            </div>
-            <div>
-              <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block;">LinkedIn</span>
-              <a :href="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" style="font-size: 0.95rem; font-weight: 800; color: #0A66C2; text-decoration: underline;">alhassan-mohamed</a>
-            </div>
-          </div>
-
-          <div style="background: var(--bg-paper); border: 1px solid var(--border-stone); border-radius: 0.85rem; padding: 1rem; display: flex; align-items: center; gap: 1rem;">
-            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.65rem; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-            </div>
-            <div>
-              <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block;">{{ lang === 'ar' ? 'الموقع الجغرافي' : 'Location' }}</span>
-              <span style="font-size: 0.95rem; font-weight: 800; color: var(--text-ink);">{{ profile.location }}</span>
-            </div>
-          </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Main Contact Form Section -->
+      <div class="lg:col-span-7 rx-card-static p-6 sm:p-8 space-y-5">
+        <div class="border-b rx-divider pb-4 flex items-center justify-between">
+          <h2 class="font-serif-editorial font-bold text-xl text-[var(--ink)]">
+            {{ lang === 'ar' ? 'إرسال استفسار أو طلب مقابلة عمل' : 'Send an Inquiry or Interview Request' }}
+          </h2>
+          <span class="text-xs px-2.5 py-1 rx-badge-accent font-bold">
+            {{ lang === 'ar' ? 'رد خلال ٢٤ ساعة' : 'Response < 24h' }}
+          </span>
         </div>
 
-        <a :href="whatsAppLink" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width: 100%; justify-content: center; background: #25D366; border-color: #25D366; color: #FFFFFF !important;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.38-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8 2.53 1.09 2.53.73 2.99.69.45-.04 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3"/>
-          </svg>
-          <span>{{ lang === 'ar' ? 'محادثة مباشرة عبر WhatsApp' : 'Direct WhatsApp Chat' }}</span>
-        </a>
-      </div>
+        <div v-if="isSubmitted" class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 space-y-2">
+          <div class="font-bold flex items-center gap-2 text-sm">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+            <span>{{ profile.contactFormSuccess }}</span>
+          </div>
+          <p class="text-xs leading-relaxed opacity-90">
+            {{ lang === 'ar' ? 'تم تجهيز الرسالة وإرسالها إلى البريد المباشر (hm6574062@gmail.com). شكراً لتواصلك.' : 'Message prepared and dispatched to (hm6574062@gmail.com). Thank you for reaching out.' }}
+          </p>
+        </div>
 
-      <!-- Right Column: Consultation / Interview Booking Form -->
-      <div class="contact-card-box">
-        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-ink); margin: 0 0 1.25rem 0;">
-          {{ lang === 'ar' ? 'إرسال استفسار أو طلب مقابلة' : 'Send Inquiry / Interview Request' }}
-        </h2>
+        <form class="space-y-4" @submit.prevent="handleFormSubmit">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="contact-name" class="block text-xs font-bold text-[var(--ink)]">
+                {{ lang === 'ar' ? 'الاسم الكامل *' : 'Full Name *' }}
+              </label>
+              <input
+                id="contact-name"
+                v-model="formName"
+                type="text"
+                required
+                :placeholder="lang === 'ar' ? 'مثال: م. أحمد عبد الرحمن' : 'e.g. Eng. Ahmed'"
+                class="w-full px-3.5 py-2.5 text-xs rx-input"
+              />
+            </div>
 
-        <form @submit.prevent="handleFormSubmit">
-          <div class="form-group">
-            <label class="form-label">{{ profile.contactFormName }} *</label>
-            <input v-model="formName" type="text" required class="form-input" />
+            <div class="space-y-1.5">
+              <label for="contact-email" class="block text-xs font-bold text-[var(--ink)]">
+                {{ lang === 'ar' ? 'البريد الإلكتروني *' : 'Email Address *' }}
+              </label>
+              <input
+                id="contact-email"
+                v-model="formEmail"
+                type="email"
+                required
+                placeholder="name@company.com"
+                class="w-full px-3.5 py-2.5 text-xs rx-input"
+                dir="ltr"
+              />
+            </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label">{{ profile.contactFormEmail }} *</label>
-            <input v-model="formEmail" type="email" required class="form-input" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="contact-company" class="block text-xs font-bold text-[var(--ink)]">
+                {{ lang === 'ar' ? 'اسم الشركة / المنشأة الغذائية' : 'Company / Food Facility' }}
+              </label>
+              <input
+                id="contact-company"
+                v-model="formCompany"
+                type="text"
+                :placeholder="lang === 'ar' ? 'مثال: شركة تصنيع غذائي' : 'e.g. Food Processing Co.'"
+                class="w-full px-3.5 py-2.5 text-xs rx-input"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="contact-subject" class="block text-xs font-bold text-[var(--ink)]">
+                {{ lang === 'ar' ? 'الموضوع / المنصب المعني' : 'Subject / Position' }}
+              </label>
+              <input
+                id="contact-subject"
+                v-model="formSubject"
+                type="text"
+                :placeholder="lang === 'ar' ? 'مثال: مقابلة عمل أخصائي توكيد جودة' : 'e.g. QA Specialist Role'"
+                class="w-full px-3.5 py-2.5 text-xs rx-input"
+              />
+            </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label">{{ profile.contactFormCompany }}</label>
-            <input v-model="formCompany" type="text" class="form-input" />
+          <div class="space-y-1.5">
+            <label for="contact-message" class="block text-xs font-bold text-[var(--ink)]">
+              {{ lang === 'ar' ? 'تفاصيل الرسالة أو الاستفسار *' : 'Message Details *' }}
+            </label>
+            <textarea
+              id="contact-message"
+              v-model="formMessage"
+              required
+              rows="4"
+              :placeholder="lang === 'ar' ? 'اكتب تفاصيل الفرصة الوظيفية أو الاستشارة المطلوبة هنا...' : 'Write job details or inquiry message here...'"
+              class="w-full px-3.5 py-2.5 text-xs rx-input resize-y"
+            />
           </div>
 
-          <div class="form-group">
-            <label class="form-label">{{ profile.contactFormSubject }}</label>
-            <input v-model="formSubject" type="text" class="form-input" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">{{ profile.contactFormMessage }} *</label>
-            <textarea v-model="formMessage" rows="4" required class="form-textarea"></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <line x1="22" y1="2" x2="11" y2="13"/>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-            </svg>
-            <span>{{ profile.contactFormSubmit }}</span>
+          <button
+            type="submit"
+            class="w-full sm:w-auto px-6 py-2.5 text-xs font-bold rx-btn-primary inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span>{{ lang === 'ar' ? 'إرسال الرسالة فورياً' : 'Send Message Now' }}</span>
           </button>
         </form>
       </div>
+
+      <!-- Right Column: Official Direct Coordinates & WhatsApp -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="rx-card-double p-6 space-y-5">
+          <div class="border-b rx-divider pb-3">
+            <h3 class="font-serif-editorial font-bold text-lg text-[var(--ink)]">
+              {{ lang === 'ar' ? 'بيانات التواصل المباشر' : 'Direct Official Coordinates' }}
+            </h3>
+            <p class="text-xs text-[var(--ink-muted)] mt-0.5">
+              {{ lang === 'ar' ? 'الجيزة والقاهرة الكبرى • متاح للانضمام الفوري' : 'Giza & Greater Cairo • Available Immediately' }}
+            </p>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <!-- Phone -->
+            <a href="tel:+201143125143" class="p-3.5 rounded-xl border rx-divider bg-[var(--surface-elevated)] flex items-center justify-between gap-3 hover:border-[var(--accent)] transition-colors">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg rx-badge-accent flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <div class="text-[11px] text-[var(--ink-muted)]">{{ lang === 'ar' ? 'الاتصال الهاتفي المباشر' : 'Direct Phone Call' }}</div>
+                  <div class="font-bold text-[var(--ink)] font-mono-code ltr-num mt-0.5">+20 114 312 5143</div>
+                </div>
+              </div>
+              <span class="text-xs text-[var(--accent)] font-semibold">اتصال</span>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:hm6574062@gmail.com" class="p-3.5 rounded-xl border rx-divider bg-[var(--surface-elevated)] flex items-center justify-between gap-3 hover:border-[var(--accent)] transition-colors">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg rx-badge-secondary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <div class="text-[11px] text-[var(--ink-muted)]">{{ lang === 'ar' ? 'البريد الإلكتروني الرسمي' : 'Official Email' }}</div>
+                  <div class="font-bold text-[var(--ink)] font-mono-code mt-0.5">hm6574062@gmail.com</div>
+                </div>
+              </div>
+              <span class="text-xs text-[var(--accent)] font-semibold">إرسال</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/alhassan-mohamed-184a8a286/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border rx-divider bg-[var(--surface-elevated)] flex items-center justify-between gap-3 hover:border-[var(--accent)] transition-colors">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg rx-badge-brass flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </div>
+                <div>
+                  <div class="text-[11px] text-[var(--ink-muted)]">LinkedIn Profile</div>
+                  <div class="font-bold text-[var(--ink)] font-mono-code mt-0.5">alhassan-mohamed</div>
+                </div>
+              </div>
+              <span class="text-xs text-[var(--accent)] font-semibold">عرض</span>
+            </a>
+          </div>
+
+          <!-- Direct WhatsApp Button -->
+          <a
+            :href="whatsAppLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full text-center px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>{{ lang === 'ar' ? 'محادثة مباشرة عبر WhatsApp' : 'Direct WhatsApp Chat' }}</span>
+          </a>
+
+          <!-- Download Resume Buttons -->
+          <div class="pt-3 border-t rx-divider grid grid-cols-2 gap-2">
+            <a :href="cvPdfLink" download class="text-center px-3 py-2 text-xs font-bold rx-btn-primary block">
+              {{ lang === 'ar' ? 'تحميل PDF' : 'Download PDF' }}
+            </a>
+            <a :href="cvDocxLink" download class="text-center px-3 py-2 text-xs font-semibold rx-btn-outline block">
+              {{ lang === 'ar' ? 'تحميل DOCX' : 'Download DOCX' }}
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
-  </main>
+  </section>
 </template>

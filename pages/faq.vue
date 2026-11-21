@@ -3,7 +3,6 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale } from '../composables/browserHelpers'
 
 definePageMeta({
-  layout: "default",
   viewTransition: true
 })
 
@@ -29,45 +28,140 @@ useSeoMeta({
   themeColor: "#1B4332"
 })
 
+const openFaqIndex = ref(0)
+
+function toggleFaqItem(idx: number) {
+  openFaqIndex.value = openFaqIndex.value === idx ? -1 : idx
+}
+
 const contactPageLink = computed(() => i18n.localePath('/contact'))
 const gamesPageLink = computed(() => i18n.localePath('/games'))
 </script>
 
 <template>
-  <main class="page">
-    <!-- Header Hero -->
-    <div style="background: var(--surface); border: 1px solid var(--border-stone); border-radius: 1.25rem; padding: 2rem; margin-bottom: 2.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-      <span class="eyebrow" style="margin-bottom: 0.5rem; display: inline-block;">
-        {{ lang === 'ar' ? 'المرجع العلمي والتنظيمي' : 'Regulatory & Technical Reference' }}
-      </span>
-      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-ink); margin: 0 0 0.5rem 0;">
+  <section class="space-y-10 rx-animate-in">
+    <!-- Header -->
+    <div class="border-b rx-divider pb-6">
+      <div class="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
+        {{ lang === 'ar' ? 'المرجع العلمي والتنظيمي لسلامة الأغذية' : 'Food Safety & Regulatory QA Knowledge Base' }}
+      </div>
+      <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold text-[var(--ink)]">
         {{ profile.faqHeading }}
       </h1>
-      <p style="font-size: 0.95rem; color: var(--text-muted); margin: 0 0 1.25rem 0; line-height: 1.6;">
+      <p class="text-sm text-[var(--ink-muted)] mt-2 max-w-3xl leading-relaxed">
         {{ profile.faqSubtitle }}
       </p>
+    </div>
 
-      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
-        <ResuxLink :to="gamesPageLink" view-transition class="btn-primary" style="font-size: 0.82rem; padding: 0.55rem 1rem;">
-          <span>{{ lang === 'ar' ? 'اختبر معلوماتك في مختبر الألعاب' : 'Test Knowledge in QA Games Lab' }}</span>
-        </ResuxLink>
-        <ResuxLink :to="contactPageLink" view-transition class="btn-secondary" style="font-size: 0.82rem; padding: 0.55rem 1rem;">
-          <span>{{ lang === 'ar' ? 'طرح استفسار تخصصي' : 'Ask a QA Question' }}</span>
-        </ResuxLink>
+    <!-- Quick Highlights Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="rx-card p-5 space-y-2">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rx-badge-accent">NFSA White List</span>
+        <h3 class="font-serif-editorial font-bold text-base text-[var(--ink)]">
+          {{ lang === 'ar' ? 'اشتراطات سلامة الغذاء المصرية' : 'Egyptian NFSA Compliance' }}
+        </h3>
+        <p class="text-xs text-[var(--ink-muted)] leading-relaxed">
+          {{ lang === 'ar'
+            ? 'تطبيق اشتراطات القائمة البيضاء، وإدارة التتبع، وسحب المنتجات، والتفتيش الدوري.'
+            : 'Fulfillment of National Food Safety Authority criteria, white list auditing, and product recall protocols.' }}
+        </p>
+      </div>
+
+      <div class="rx-card p-5 space-y-2">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rx-badge-secondary">HACCP & CCPs</span>
+        <h3 class="font-serif-editorial font-bold text-base text-[var(--ink)]">
+          {{ lang === 'ar' ? 'نقاط التحكم الحرجة والمخاطر' : 'CCP & Hazard Control' }}
+        </h3>
+        <p class="text-xs text-[var(--ink-muted)] leading-relaxed">
+          {{ lang === 'ar'
+            ? 'شجرة قرارات الكودكس، وتحديد الحدود الحرجة، وإجراءات الرصد المستمر والمعايرة.'
+            : 'Codex decision tree application, critical limits verification, and continuous monitoring systems.' }}
+        </p>
+      </div>
+
+      <div class="rx-card p-5 space-y-2">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rx-badge-brass">ISO 22000 & CAPA</span>
+        <h3 class="font-serif-editorial font-bold text-base text-[var(--ink)]">
+          {{ lang === 'ar' ? 'التحسين المستمر والأسباب الجذرية' : 'Continuous Improvement & RCA' }}
+        </h3>
+        <p class="text-xs text-[var(--ink-muted)] leading-relaxed">
+          {{ lang === 'ar'
+            ? 'تحليل الأسباب الجذرية عبر منهجية 5-Whys، وإغلاق تقارير الإجراءات التصحيحية والوقائية.'
+            : 'Root cause analysis via 5-Whys methodology, corrective action plans, and non-conformity tracking.' }}
+        </p>
       </div>
     </div>
 
-    <!-- FAQ Cards List -->
-    <div class="faq-grid">
-      <article v-for="(faq, fIdx) in profile.faqs" :key="fIdx" class="faq-card">
-        <h2 class="faq-q">
-          <span class="faq-q-badge">س {{ fIdx + 1 }}</span>
-          <span>{{ faq.q }}</span>
+    <!-- Accordion FAQ Items -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--accent)]">
+          {{ lang === 'ar' ? 'الأسئلة التقنية والإجابات المعتمدة' : 'Technical QA Questions & Verified Answers' }}
         </h2>
-        <p class="faq-a">
-          {{ faq.a }}
-        </p>
-      </article>
+        <span class="text-xs text-[var(--ink-muted)] font-mono-code">
+          {{ profile.faqs.length }} {{ lang === 'ar' ? 'أسئلة موثقة' : 'Verified Entries' }}
+        </span>
+      </div>
+
+      <div class="space-y-3">
+        <div
+          v-for="(faq, fIdx) in profile.faqs"
+          :key="fIdx"
+          class="rx-card-static overflow-hidden transition-colors"
+        >
+          <button
+            type="button"
+            :aria-expanded="openFaqIndex === fIdx ? 'true' : 'false'"
+            :aria-controls="`faq-panel-${fIdx}`"
+            class="w-full px-5 py-4 text-start flex items-center justify-between gap-4 hover:bg-[var(--surface-alt)] transition-colors cursor-pointer"
+            @click="toggleFaqItem(fIdx)"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-6 h-6 rounded-md rx-badge-accent text-xs font-bold flex items-center justify-center shrink-0">
+                {{ fIdx + 1 }}
+              </span>
+              <span class="font-serif-editorial font-bold text-base sm:text-lg leading-snug text-[var(--ink)]">
+                {{ faq.q }}
+              </span>
+            </div>
+            <span
+              class="shrink-0 w-7 h-7 inline-flex items-center justify-center rounded-md text-sm font-bold transition-colors"
+              :class="openFaqIndex === fIdx ? 'rx-badge-accent' : 'rx-badge'"
+              aria-hidden="true"
+            >
+              {{ openFaqIndex === fIdx ? '−' : '+' }}
+            </span>
+          </button>
+
+          <div
+            v-if="openFaqIndex === fIdx"
+            :id="`faq-panel-${fIdx}`"
+            class="px-5 pb-5 pt-1 text-sm text-[var(--ink-muted)] leading-relaxed border-t rx-divider rx-accordion-body"
+          >
+            <p>{{ faq.a }}</p>
+          </div>
+        </div>
+      </div>
     </div>
-  </main>
+
+    <!-- Bottom Action CTA Banner -->
+    <div class="rx-card-double p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+      <div class="space-y-1 text-center sm:text-start">
+        <h3 class="font-serif-editorial font-bold text-lg text-[var(--ink)]">
+          {{ lang === 'ar' ? 'هل لديك استفسار محدد حول الجودة أو سلامة الأغذية؟' : 'Have a Specific Quality or Food Safety Inquiry?' }}
+        </h3>
+        <p class="text-xs text-[var(--ink-muted)]">
+          {{ lang === 'ar' ? 'تواصل فورياً للحصول على استشارة متخصصة أو تحديد موعد لمقابلة عمل.' : 'Reach out directly for specialized QA consultation or interview scheduling.' }}
+        </p>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <ResuxLink :to="gamesPageLink" view-transition class="px-4 py-2 text-xs font-bold rx-btn-outline inline-block">
+          {{ lang === 'ar' ? 'مختبر الألعاب' : 'QA Games Lab' }}
+        </ResuxLink>
+        <ResuxLink :to="contactPageLink" view-transition class="px-4 py-2 text-xs font-bold rx-btn-primary inline-block">
+          {{ lang === 'ar' ? 'تواصل مباشر' : 'Contact Directly' }}
+        </ResuxLink>
+      </div>
+    </div>
+  </section>
 </template>

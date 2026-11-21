@@ -25,9 +25,9 @@ function syncNavigationAndPreferences() {
       const href = link.getAttribute('href') || '/'
       const linkClean = normalizeCleanPath(href)
       if (linkClean === clean) {
-        link.classList.add('active-link')
+        link.classList.add('rx-nav-active', 'active-link')
       } else {
-        link.classList.remove('active-link')
+        link.classList.remove('rx-nav-active', 'active-link')
       }
     }
   }
