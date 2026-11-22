@@ -10,10 +10,11 @@ const score = ref(0)
 const streak = ref(0)
 const bestStreak = ref(0)
 const completed = ref(false)
-const lastResult = ref<{ isCorrect: boolean; selected: string; item: any } | null>(null)
+const lastResult = ref<{ isCorrect: boolean; selected: 'biological' | 'chemical' | 'physical' | 'allergen'; item: any } | null>(null)
 
 const totalItems = computed(() => HAZARDS_POOL.length)
 const currentItem = computed(() => HAZARDS_POOL[currentIndex.value] || HAZARDS_POOL[0])
+const progressPercentage = computed(() => Math.round(((currentIndex.value) / totalItems.value) * 100))
 
 function onClassify(category: 'biological' | 'chemical' | 'physical' | 'allergen') {
   if (completed.value) return
@@ -54,119 +55,204 @@ function onRestartGame() {
 </script>
 
 <template>
-  <div class="game-container" style="background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 1.25rem; padding: 1.75rem;">
-    <!-- Top Progress & Score Board -->
-    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-stone); padding-bottom: 1rem;">
+  <div class="space-y-6">
+    <!-- Game Control & Score Bar -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b rx-divider">
       <div>
-        <span class="pill-program">{{ lang === 'ar' ? 'تحدي فرز وتصنيف المخاطر الغذائية' : 'Food Safety Hazard Sorter Challenge' }}</span>
-        <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-ink); margin: 0.35rem 0 0 0;">
-          {{ lang === 'ar' ? `الخطر ${currentIndex + 1} من ${totalItems}` : `Hazard ${currentIndex + 1} of ${totalItems}` }}
-        </h3>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rx-badge-accent">
+            <span>Codex Alimentarius HACCP</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rx-badge">
+            <span>NFSA Food Safety Standards</span>
+          </span>
+        </div>
+        <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink)] mt-1.5">
+          {{ lang === 'ar' ? 'تحدي فرز وتصنيف المخاطر الغذائية (Hazard Sorter)' : 'Food Safety Hazard Sorter Challenge' }}
+        </h2>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 0.75rem;">
-        <div style="background: var(--bg-paper); border: 1px solid var(--border-stone); border-radius: 0.65rem; padding: 0.4rem 0.85rem; text-align: center;">
-          <span style="font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block;">{{ lang === 'ar' ? 'النقاط' : 'Score' }}</span>
-          <span style="font-size: 1.15rem; font-weight: 900; color: var(--accent);">{{ score }}</span>
+      <div class="flex items-center gap-2.5 shrink-0 self-end sm:self-auto">
+        <div class="px-3.5 py-1.5 rounded-xl border rx-divider bg-[var(--surface-alt)] text-center min-w-[4.5rem]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)] block">{{ lang === 'ar' ? 'النقاط' : 'Score' }}</span>
+          <span class="font-mono-code text-lg font-bold text-[var(--accent)]">{{ score }}</span>
         </div>
-        <div style="background: var(--bg-paper); border: 1px solid var(--border-stone); border-radius: 0.65rem; padding: 0.4rem 0.85rem; text-align: center;">
-          <span style="font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block;">{{ lang === 'ar' ? 'التتابع' : 'Streak' }}</span>
-          <span style="font-size: 1.15rem; font-weight: 900; color: var(--accent-ochre);">🔥 {{ streak }}</span>
+        <div class="px-3.5 py-1.5 rounded-xl border rx-divider bg-[var(--surface-alt)] text-center min-w-[4.5rem]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)] block">{{ lang === 'ar' ? 'التتابع' : 'Streak' }}</span>
+          <span class="font-mono-code text-lg font-bold text-amber-600">🔥 {{ streak }}</span>
         </div>
-        <button type="button" class="btn-outline" style="padding: 0.4rem 0.75rem; font-size: 0.75rem;" @click="onRestartGame">
+        <button
+          type="button"
+          class="px-3 py-1.5 text-xs font-semibold rx-btn-outline cursor-pointer"
+          @click="onRestartGame"
+        >
           {{ lang === 'ar' ? 'إعادة' : 'Reset' }}
         </button>
       </div>
     </div>
 
-    <!-- Active Hazard Card -->
-    <div v-if="!completed" style="margin-bottom: 1.5rem;">
-      <div style="background: var(--bg-paper); border: 2px solid var(--border-stone); border-radius: 1rem; padding: 1.75rem; text-align: center; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
-        <span style="font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.5rem;">
-          {{ lang === 'ar' ? 'حدد التصنيف الصحيح للخطر التالي:' : 'Classify the following food hazard:' }}
-        </span>
-        <h4 style="font-size: 1.45rem; font-weight: 900; color: var(--text-ink); margin: 0 0 0.5rem 0;">
-          {{ lang === 'ar' ? currentItem.nameAr : currentItem.nameEn }}
-        </h4>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">
-          <strong>{{ lang === 'ar' ? 'مصدر الخطر المحتمل:' : 'Potential Ingress Source:' }}</strong> {{ lang === 'ar' ? currentItem.sourceAr : currentItem.sourceEn }}
-        </p>
+    <!-- Active Game Content -->
+    <div v-if="!completed" class="space-y-5">
+      <!-- Progress Bar -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between items-center text-xs font-semibold text-[var(--ink-muted)]">
+          <span>{{ lang === 'ar' ? `الخطر ${currentIndex + 1} من ${totalItems}` : `Hazard ${currentIndex + 1} of ${totalItems}` }}</span>
+          <span class="font-mono-code">{{ progressPercentage }}%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--surface-alt)] border rx-divider overflow-hidden">
+          <div
+            class="h-full bg-[var(--accent)] transition-all duration-300"
+            :style="{ width: `${progressPercentage}%` }"
+          ></div>
+        </div>
       </div>
 
-      <!-- 4 Classification Buttons -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem;">
+      <!-- Active Contaminant Dossier Card -->
+      <div class="p-6 sm:p-8 rounded-xl border rx-divider bg-[var(--surface)] text-center shadow-sm space-y-3">
+        <span class="text-xs font-bold text-[var(--accent)] uppercase tracking-wider block">
+          {{ lang === 'ar' ? 'قم بتصنيف الخطر التالي فوراً وفق المعايير المعتمدة:' : 'Classify the following food hazard according to standard criteria:' }}
+        </span>
+        <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">
+          {{ lang === 'ar' ? currentItem.nameAr : currentItem.nameEn }}
+        </h3>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[var(--surface-alt)] border rx-divider text-xs text-[var(--ink)] max-w-xl mx-auto">
+          <span class="font-bold text-[var(--ink-muted)]">{{ lang === 'ar' ? 'مصدر الدخول المحتمل:' : 'Ingress Source:' }}</span>
+          <span>{{ lang === 'ar' ? currentItem.sourceAr : currentItem.sourceEn }}</span>
+        </div>
+      </div>
+
+      <!-- 4 Classification Action Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Biological -->
         <button
           type="button"
-          class="btn-secondary"
-          style="flex-direction: column; padding: 1rem; text-align: center; border-color: #10B981; color: var(--text-ink) !important;"
+          class="p-4 rounded-xl border-2 border-emerald-500/40 bg-emerald-50/50 dark:bg-emerald-950/20 hover:border-emerald-500 transition-all text-start cursor-pointer group shadow-sm"
           @click="onClassify('biological')"
         >
-          <span style="font-size: 1.5rem; margin-bottom: 0.25rem;">🦠</span>
-          <span style="font-weight: 800; font-size: 0.95rem;">{{ lang === 'ar' ? 'خطر بيولوجي (حيوي)' : 'Biological Hazard' }}</span>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">{{ lang === 'ar' ? 'بكتيريا، فطريات، فيروسات' : 'Bacteria, Fungi, Viruses' }}</span>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl group-hover:scale-110 transition-transform">🦠</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">Bio</span>
+          </div>
+          <div class="font-bold text-sm text-[var(--ink)]">
+            {{ lang === 'ar' ? 'خطر بيولوجي (حيوي)' : 'Biological Hazard' }}
+          </div>
+          <div class="text-[11px] text-[var(--ink-muted)] mt-1">
+            {{ lang === 'ar' ? 'بكتيريا، فطريات، فيروسات' : 'Bacteria, Fungi, Viruses' }}
+          </div>
         </button>
 
+        <!-- Chemical -->
         <button
           type="button"
-          class="btn-secondary"
-          style="flex-direction: column; padding: 1rem; text-align: center; border-color: #3B82F6; color: var(--text-ink) !important;"
+          class="p-4 rounded-xl border-2 border-blue-500/40 bg-blue-50/50 dark:bg-blue-950/20 hover:border-blue-500 transition-all text-start cursor-pointer group shadow-sm"
           @click="onClassify('chemical')"
         >
-          <span style="font-size: 1.5rem; margin-bottom: 0.25rem;">🧪</span>
-          <span style="font-weight: 800; font-size: 0.95rem;">{{ lang === 'ar' ? 'خطر كيميائي' : 'Chemical Hazard' }}</span>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">{{ lang === 'ar' ? 'متبقيات مبيدات، منظفات، سموم' : 'Pesticides, Cleaners, Toxins' }}</span>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl group-hover:scale-110 transition-transform">🧪</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white">Chem</span>
+          </div>
+          <div class="font-bold text-sm text-[var(--ink)]">
+            {{ lang === 'ar' ? 'خطر كيميائي' : 'Chemical Hazard' }}
+          </div>
+          <div class="text-[11px] text-[var(--ink-muted)] mt-1">
+            {{ lang === 'ar' ? 'متبقيات مبيدات، سموم، CIP' : 'Pesticides, Toxins, Cleaners' }}
+          </div>
         </button>
 
+        <!-- Physical -->
         <button
           type="button"
-          class="btn-secondary"
-          style="flex-direction: column; padding: 1rem; text-align: center; border-color: #F59E0B; color: var(--text-ink) !important;"
+          class="p-4 rounded-xl border-2 border-amber-500/40 bg-amber-50/50 dark:bg-amber-950/20 hover:border-amber-500 transition-all text-start cursor-pointer group shadow-sm"
           @click="onClassify('physical')"
         >
-          <span style="font-size: 1.5rem; margin-bottom: 0.25rem;">⚙️</span>
-          <span style="font-weight: 800; font-size: 0.95rem;">{{ lang === 'ar' ? 'خطر فيزيائي' : 'Physical Hazard' }}</span>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">{{ lang === 'ar' ? 'زجاج، معادن، بلاستيك، خشب' : 'Glass, Metal, Plastics, Wood' }}</span>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl group-hover:scale-110 transition-transform">⚙️</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-600 text-white">Phys</span>
+          </div>
+          <div class="font-bold text-sm text-[var(--ink)]">
+            {{ lang === 'ar' ? 'خطر فيزيائي' : 'Physical Hazard' }}
+          </div>
+          <div class="text-[11px] text-[var(--ink-muted)] mt-1">
+            {{ lang === 'ar' ? 'زجاج، معادن، بلاستيك' : 'Glass, Metal, Plastic' }}
+          </div>
         </button>
 
+        <!-- Allergen -->
         <button
           type="button"
-          class="btn-secondary"
-          style="flex-direction: column; padding: 1rem; text-align: center; border-color: #EC4899; color: var(--text-ink) !important;"
+          class="p-4 rounded-xl border-2 border-rose-500/40 bg-rose-50/50 dark:bg-rose-950/20 hover:border-rose-500 transition-all text-start cursor-pointer group shadow-sm"
           @click="onClassify('allergen')"
         >
-          <span style="font-size: 1.5rem; margin-bottom: 0.25rem;">⚠️</span>
-          <span style="font-weight: 800; font-size: 0.95rem;">{{ lang === 'ar' ? 'مسبب للحساسية' : 'Food Allergen' }}</span>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">{{ lang === 'ar' ? 'فول سوداني، جلوتين، صويا' : 'Peanuts, Gluten, Soybeans' }}</span>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl group-hover:scale-110 transition-transform">⚠️</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-600 text-white">Allergen</span>
+          </div>
+          <div class="font-bold text-sm text-[var(--ink)]">
+            {{ lang === 'ar' ? 'مسبب للحساسية' : 'Food Allergen' }}
+          </div>
+          <div class="text-[11px] text-[var(--ink-muted)] mt-1">
+            {{ lang === 'ar' ? 'فول سوداني، جلوتين، صويا' : 'Peanuts, Gluten, Soy' }}
+          </div>
         </button>
       </div>
 
-      <!-- Feedback Strip for Previous Answer -->
-      <div v-if="lastResult" style="margin-top: 1.25rem; background: var(--bg-subtle); border-radius: 0.75rem; padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.75rem;">
-        <span :style="{ background: lastResult.isCorrect ? '#10B981' : '#EF4444', color: '#FFFFFF', padding: '0.2rem 0.5rem', borderRadius: '0.35rem', fontWeight: 800, fontSize: '0.75rem' }">
-          {{ lastResult.isCorrect ? (lang === 'ar' ? 'أحسنت!' : 'Correct!') : (lang === 'ar' ? 'خطأ' : 'Wrong!') }}
+      <!-- Instant Learning & CAPA Action Strip -->
+      <div v-if="lastResult" class="p-4 rounded-xl border rx-divider bg-[var(--surface-alt)] flex items-start gap-3 shadow-sm">
+        <span
+          :class="[
+            'px-2.5 py-1 rounded text-xs font-bold shrink-0 text-white',
+            lastResult.isCorrect ? 'bg-emerald-600' : 'bg-rose-600'
+          ]"
+        >
+          {{ lastResult.isCorrect ? (lang === 'ar' ? 'أحسنت!' : 'Correct!') : (lang === 'ar' ? 'خطأ' : 'Wrong') }}
         </span>
-        <span style="font-size: 0.85rem; color: var(--text-ink);">
-          <strong>{{ lang === 'ar' ? lastResult.item.nameAr : lastResult.item.nameEn }}:</strong>
-          {{ lang === 'ar' ? lastResult.item.preventionAr : lastResult.item.preventionEn }}
-        </span>
+        <div class="text-xs text-[var(--ink)] space-y-0.5">
+          <div class="font-bold">
+            {{ lang === 'ar' ? lastResult.item.nameAr : lastResult.item.nameEn }}:
+          </div>
+          <div class="text-[var(--ink-muted)]">
+            <span class="font-semibold text-[var(--accent)]">{{ lang === 'ar' ? 'الإجراء الوقائي المعتمد (CAPA):' : 'Preventive Control (CAPA):' }}</span>
+            {{ lang === 'ar' ? lastResult.item.preventionAr : lastResult.item.preventionEn }}
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Final Game Summary -->
-    <div v-else style="background: var(--bg-paper); border: 2px solid var(--accent); border-radius: 1rem; padding: 2rem; text-align: center;">
-      <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">🏆</span>
-      <h4 style="font-size: 1.5rem; font-weight: 900; color: var(--text-ink); margin: 0 0 0.5rem 0;">
-        {{ lang === 'ar' ? 'اكتمل التحدي بنجاح!' : 'Challenge Completed!' }}
-      </h4>
-      <p style="font-size: 1.1rem; color: var(--accent); font-weight: 800; margin: 0 0 0.5rem 0;">
-        {{ lang === 'ar' ? `النتيجة النهائية: ${score} نقطة` : `Final Score: ${score} points` }}
-      </p>
-      <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0 0 1.5rem 0;">
-        {{ lang === 'ar' ? `أعلى تتابع إجابات صحيحة: ${bestStreak}` : `Best Consecutive Streak: ${bestStreak}` }}
-      </p>
-      <button type="button" class="btn-primary" style="margin: 0 auto;" @click="onRestartGame">
-        <span>{{ lang === 'ar' ? 'إعادة التحدي' : 'Play Again' }}</span>
-      </button>
+    <!-- Final Game Summary & Performance Review -->
+    <div v-else class="p-8 rounded-xl border-2 border-[var(--accent)] bg-[var(--surface)] text-center space-y-5 shadow-lg">
+      <div class="text-5xl">🏆</div>
+      <div class="space-y-1">
+        <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">
+          {{ lang === 'ar' ? 'اكتمل تحدي فرز المخاطر بنجاح!' : 'Hazard Sorting Challenge Completed!' }}
+        </h3>
+        <p class="text-xs sm:text-sm text-[var(--ink-muted)] max-w-lg mx-auto leading-relaxed">
+          {{ lang === 'ar'
+            ? 'لقد اختبرت تصنيف كافة المخاطر البيولوجية والكيميائية والفيزيائية ومسببات الحساسية وفق متطلبات سلامة الغذاء.'
+            : 'You have successfully evaluated all biological, chemical, physical, and allergen hazards under Food Safety standards.'
+          }}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 max-w-xs mx-auto">
+        <div class="p-3 rounded-xl bg-[var(--surface-alt)] border rx-divider">
+          <div class="text-xs text-[var(--ink-muted)]">{{ lang === 'ar' ? 'إجمالي النقاط' : 'Final Score' }}</div>
+          <div class="font-mono-code text-2xl font-bold text-[var(--accent)]">{{ score }}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--surface-alt)] border rx-divider">
+          <div class="text-xs text-[var(--ink-muted)]">{{ lang === 'ar' ? 'أعلى تتابع' : 'Best Streak' }}</div>
+          <div class="font-mono-code text-2xl font-bold text-amber-600">🔥 {{ bestStreak }}</div>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <button
+          type="button"
+          class="px-6 py-3 text-xs font-bold rx-btn-primary cursor-pointer shadow-sm"
+          @click="onRestartGame"
+        >
+          {{ lang === 'ar' ? 'إعادة التحدي مرة أخرى' : 'Retake Challenge' }}
+        </button>
+      </div>
     </div>
   </div>
 </template>

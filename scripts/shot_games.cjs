@@ -5,11 +5,11 @@ const fs = require('fs');
 
 async function shotGames() {
   const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-  const tmpDir = path.join(os.tmpdir(), 'edge-games-shot-' + Date.now());
+  const tmpDir = path.join(os.tmpdir(), 'edge-games-inspect-' + Date.now());
   const proc = spawn(edgePath, [
     '--headless',
-    '--window-size=1440,1100',
-    '--remote-debugging-port=9222',
+    '--window-size=1280,1000',
+    '--remote-debugging-port=9225',
     '--no-first-run',
     '--no-default-browser-check',
     '--user-data-dir=' + tmpDir
@@ -18,7 +18,7 @@ async function shotGames() {
   await new Promise(r => setTimeout(r, 1800));
 
   try {
-    const listRes = await fetch('http://127.0.0.1:9222/json/list');
+    const listRes = await fetch('http://127.0.0.1:9225/json/list');
     const tabs = await listRes.json();
     const pageTab = tabs.find(t => t.type === 'page' && !t.url.startsWith('chrome-extension://'));
     const ws = new WebSocket(pageTab.webSocketDebuggerUrl);
@@ -31,40 +31,46 @@ async function shotGames() {
       ws.send(JSON.stringify({ id, method, params }));
     });
 
-    const exceptions = [];
-    const consoleLogs = [];
-
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
       if (data.id && pending.has(data.id)) {
         pending.get(data.id)(data.result);
         pending.delete(data.id);
       }
-      if (data.method === 'Runtime.exceptionThrown') {
-        exceptions.push(data.params.exceptionDetails);
-      }
-      if (data.method === 'Runtime.consoleAPICalled') {
-        consoleLogs.push(data.params);
-      }
     };
 
     await new Promise(r => ws.onopen = r);
-
     await send('Runtime.enable');
     await send('Page.enable');
+
     await send('Page.navigate', { url: 'http://localhost:3000/games' });
-    await new Promise(r => setTimeout(r, 2000));
+    await new Promise(r => setTimeout(r, 1500));
 
-    const shot = await send('Page.captureScreenshot', { format: 'png' });
-    const shotPath = 'C:/Users/origin/.gemini/antigravity/brain/f608b844-ce3b-44b3-a5f2-d7e3b19de6e8/current_games_shot.png';
-    fs.writeFileSync(shotPath, Buffer.from(shot.data, 'base64'));
-    console.log('Saved current_games_shot.png');
-    console.log('Exceptions:', JSON.stringify(exceptions, null, 2));
+    // Tab 1: HACCP
+    let shot = await send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync('C:/Users/origin/.gemini/antigravity/brain/f608b844-ce3b-44b3-a5f2-d7e3b19de6e8/games_tab1_haccp.png', Buffer.from(shot.data, 'base64'));
 
+    // Click Tab 2: Sorter
+    await send('Runtime.evaluate', {
+      expression: 'document.querySelectorAll("button[role=\'tab\']")[1].click()'
+    });
+    await new Promise(r => setTimeout(r, 500));
+    shot = await send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync('C:/Users/origin/.gemini/antigravity/brain/f608b844-ce3b-44b3-a5f2-d7e3b19de6e8/games_tab2_sorter.png', Buffer.from(shot.data, 'base64'));
+
+    // Click Tab 3: Temp
+    await send('Runtime.evaluate', {
+      expression: 'document.querySelectorAll("button[role=\'tab\']")[2].click()'
+    });
+    await new Promise(r => setTimeout(r, 500));
+    shot = await send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync('C:/Users/origin/.gemini/antigravity/brain/f608b844-ce3b-44b3-a5f2-d7e3b19de6e8/games_tab3_temp.png', Buffer.from(shot.data, 'base64'));
+
+    console.log('Saved all 3 game tab screenshots');
     ws.close();
   } finally {
     proc.kill();
   }
 }
 
-shotGames().catch(console.error);
+shotGames();
