@@ -110,6 +110,7 @@ const gamesPageLink = computed(() => i18n.localePath('/games'))
           class="rx-card-static overflow-hidden transition-colors"
         >
           <button
+            :id="`faq-btn-${fIdx}`"
             type="button"
             :aria-expanded="openFaqIndex === fIdx ? 'true' : 'false'"
             :aria-controls="`faq-panel-${fIdx}`"
@@ -134,8 +135,10 @@ const gamesPageLink = computed(() => i18n.localePath('/games'))
           </button>
 
           <div
-            v-if="openFaqIndex === fIdx"
             :id="`faq-panel-${fIdx}`"
+            role="region"
+            :aria-labelledby="`faq-btn-${fIdx}`"
+            :class="openFaqIndex === fIdx ? 'block' : 'hidden'"
             class="px-5 pb-5 pt-1 text-sm text-[var(--ink-muted)] leading-relaxed border-t rx-divider rx-accordion-body"
           >
             <p>{{ faq.a }}</p>

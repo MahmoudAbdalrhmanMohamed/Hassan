@@ -99,7 +99,14 @@ function onRestartGame() {
           <span>{{ lang === 'ar' ? `الخطر ${currentIndex + 1} من ${totalItems}` : `Hazard ${currentIndex + 1} of ${totalItems}` }}</span>
           <span class="font-mono-code">{{ progressPercentage }}%</span>
         </div>
-        <div class="w-full h-2 rounded-full bg-[var(--surface-alt)] border rx-divider overflow-hidden">
+        <div
+          class="w-full h-2 rounded-full bg-[var(--surface-alt)] border rx-divider overflow-hidden"
+          role="progressbar"
+          :aria-valuenow="progressPercentage"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          :aria-label="lang === 'ar' ? 'نسبة إنجاز فرز المخاطر' : 'Hazard Sorter Progress'"
+        >
           <div
             class="h-full bg-[var(--accent)] transition-all duration-300"
             :style="{ width: `${progressPercentage}%` }"

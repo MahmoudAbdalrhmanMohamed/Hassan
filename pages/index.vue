@@ -219,9 +219,10 @@ function copyDossierSummary() {
           <h2 class="text-xl font-bold font-serif-editorial text-[var(--ink)]">{{ profile.standardsHeading }}</h2>
           <p class="text-xs sm:text-sm text-[var(--ink-muted)] mt-1">{{ profile.standardsSubtitle }}</p>
         </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="flex items-center gap-1.5 flex-wrap" role="group" :aria-label="lang === 'ar' ? 'تصفية معايير الجودة' : 'Quality Standards Filter'">
           <button
             type="button"
+            :aria-pressed="activeFilter === 'all' ? 'true' : 'false'"
             :class="activeFilter === 'all' ? 'px-3 py-1.5 text-xs font-bold rx-btn-primary' : 'px-3 py-1.5 text-xs font-semibold rx-btn-outline'"
             @click="activeFilter = 'all'"
           >
@@ -229,6 +230,7 @@ function copyDossierSummary() {
           </button>
           <button
             type="button"
+            :aria-pressed="activeFilter === 'iso' ? 'true' : 'false'"
             :class="activeFilter === 'iso' ? 'px-3 py-1.5 text-xs font-bold rx-btn-primary' : 'px-3 py-1.5 text-xs font-semibold rx-btn-outline'"
             @click="activeFilter = 'iso'"
           >
@@ -236,6 +238,7 @@ function copyDossierSummary() {
           </button>
           <button
             type="button"
+            :aria-pressed="activeFilter === 'program' ? 'true' : 'false'"
             :class="activeFilter === 'program' ? 'px-3 py-1.5 text-xs font-bold rx-btn-primary' : 'px-3 py-1.5 text-xs font-semibold rx-btn-outline'"
             @click="activeFilter = 'program'"
           >

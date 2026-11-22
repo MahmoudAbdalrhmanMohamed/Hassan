@@ -26,8 +26,10 @@ function syncNavigationAndPreferences() {
       const linkClean = normalizeCleanPath(href)
       if (linkClean === clean) {
         link.classList.add('rx-nav-active', 'active-link')
+        link.setAttribute('aria-current', 'page')
       } else {
         link.classList.remove('rx-nav-active', 'active-link')
+        link.removeAttribute('aria-current')
       }
     }
   }
@@ -77,5 +79,18 @@ export default defineResuxPlugin(() => {
 
   window.addEventListener('popstate', () => {
     setTimeout(syncNavigationAndPreferences, 50)
+  })
+
+  // 4. Accessibility: Close mobile navigation drawer on Escape key press
+  window.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      const drawer = document.getElementById('mobile-nav-drawer')
+      if (drawer) {
+        const toggleBtn = document.querySelector('button[aria-controls="mobile-nav-drawer"]') as HTMLButtonElement | null
+        if (toggleBtn) {
+          toggleBtn.click()
+        }
+      }
+    }
   })
 })

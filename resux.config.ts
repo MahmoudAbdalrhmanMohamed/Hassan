@@ -315,7 +315,6 @@ export default defineResuxConfig({
           media: 'print',
           'data-font-lazy': 'true'
         },
-        { rel: 'stylesheet', href: '/tailwind.css' },
         { rel: 'stylesheet', href: '/styles.css' },
         { rel: 'alternate', type: 'text/plain', title: 'LLMs Dossier', href: '/llms.txt' }
       ],

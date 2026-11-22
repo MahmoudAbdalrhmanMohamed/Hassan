@@ -129,11 +129,13 @@ function onResetGame() {
       <span class="text-xs font-bold text-[var(--ink-muted)] block">
         {{ lang === 'ar' ? 'اختر سيناريو خط التصنيع المراد تدقيقه:' : 'Select industrial process step to audit:' }}
       </span>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" :aria-label="lang === 'ar' ? 'سيناريوهات خط التصنيع' : 'Process Scenarios'">
         <button
           v-for="(sc, idx) in HACCP_SCENARIOS"
           :key="sc.id"
           type="button"
+          role="tab"
+          :aria-selected="currentScenarioIndex === idx ? 'true' : 'false'"
           :class="currentScenarioIndex === idx
             ? 'p-2.5 text-start text-xs font-bold rounded-lg border-2 border-[var(--accent)] bg-[var(--surface-alt)] shadow-sm cursor-pointer'
             : 'p-2.5 text-start text-xs font-semibold rounded-lg border rx-divider bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer'"

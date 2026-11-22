@@ -60,11 +60,15 @@ const contactPageLink = computed(() => i18n.localePath('/contact'))
     </div>
 
     <!-- 4 Track Selector Buttons -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" role="tablist" :aria-label="lang === 'ar' ? 'مسارات بروتوكولات التفتيش' : 'Inspection Protocol Tracks'">
       <button
         v-for="(proc, pIdx) in profile.procedures"
         :key="proc.id"
+        :id="`procedure-tab-${pIdx}`"
         type="button"
+        role="tab"
+        :aria-selected="activeIndex === pIdx ? 'true' : 'false'"
+        :aria-controls="`procedure-panel-${pIdx}`"
         :class="activeIndex === pIdx
           ? 'p-4 text-start border-2 border-[var(--accent)] bg-[var(--accent-soft)] rounded-xl transition-all shadow-sm'
           : 'p-4 text-start border rx-divider bg-[var(--surface)] hover:border-[var(--accent)] rounded-xl transition-all'"
@@ -80,7 +84,12 @@ const contactPageLink = computed(() => i18n.localePath('/contact'))
     </div>
 
     <!-- Main 12-Column Detail View -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div
+      :id="`procedure-panel-${activeIndex}`"
+      role="tabpanel"
+      :aria-labelledby="`procedure-tab-${activeIndex}`"
+      class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+    >
       <!-- Left Column: Step-by-Step Execution Stages -->
       <div class="lg:col-span-7 rx-card-static p-6 sm:p-7 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b rx-divider pb-4">
