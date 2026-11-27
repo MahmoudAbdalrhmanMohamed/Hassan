@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { COLD_CHAIN_TARGETS } from '../../composables/useColdChainGame'
-import { normalizeLocale } from '../../composables/browserHelpers'
+import { COLD_CHAIN_TARGETS } from '../composables/useColdChainGame'
+import { normalizeLocale } from '../composables/browserHelpers'
 
 const i18n = useI18n()
 const lang = computed(() => normalizeLocale(i18n.locale.value))
@@ -215,8 +215,10 @@ function onResetGame() {
           </span>
           <div class="mt-1 flex items-center gap-2">
             <span
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border"
-              :class="zoneAnalysis.badgeClass"
+              :class="[
+                'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border',
+                zoneAnalysis.badgeClass
+              ]"
             >
               <span class="w-2 h-2 rounded-full" :style="{ backgroundColor: zoneAnalysis.color }"></span>
               <span>{{ lang === 'ar' ? zoneAnalysis.ar : zoneAnalysis.zone }}</span>

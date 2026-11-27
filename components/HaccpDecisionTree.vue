@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { HACCP_SCENARIOS } from '../../composables/useHaccpGame'
-import { normalizeLocale } from '../../composables/browserHelpers'
+import { HACCP_SCENARIOS } from '../composables/useHaccpGame'
+import { normalizeLocale } from '../composables/browserHelpers'
 
 const i18n = useI18n()
 const lang = computed(() => normalizeLocale(i18n.locale.value))

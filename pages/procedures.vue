@@ -3,7 +3,7 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale } from '../composables/browserHelpers'
 
 definePageMeta({
-  viewTransition: true
+  viewTransition: false
 })
 
 const i18n = useI18n()
@@ -74,7 +74,7 @@ const contactPageLink = computed(() => i18n.localePath('/contact'))
           : 'p-4 text-start border rx-divider bg-[var(--surface)] hover:border-[var(--accent)] rounded-xl transition-all'"
         @click="selectProcedure(pIdx)"
       >
-        <div class="font-bold text-sm" :class="activeIndex === pIdx ? 'text-[var(--accent)]' : 'text-[var(--ink)]'">
+        <div :class="['font-bold text-sm', activeIndex === pIdx ? 'text-[var(--accent)]' : 'text-[var(--ink)]']">
           {{ (pIdx + 1) }}. {{ proc.badge }}
         </div>
         <div class="text-xs text-[var(--ink-muted)] mt-1 line-clamp-1">
@@ -158,7 +158,6 @@ const contactPageLink = computed(() => i18n.localePath('/contact'))
           <div class="space-y-2.5">
             <ResuxLink
               :to="gamesPageLink"
-              view-transition
               class="w-full text-center px-4 py-2.5 text-xs font-bold rx-btn-primary block"
             >
               {{ lang === 'ar' ? 'فتح محاكي شجرة قرارات الهاسب (HACCP)' : 'Open HACCP Decision Tree Simulator' }}
@@ -166,7 +165,6 @@ const contactPageLink = computed(() => i18n.localePath('/contact'))
 
             <ResuxLink
               :to="contactPageLink"
-              view-transition
               class="w-full text-center px-4 py-2.5 text-xs font-bold rx-btn-outline block"
             >
               {{ lang === 'ar' ? 'طلب استشارة أو مقابلة توظيف' : 'Schedule QA Consultation / Interview' }}

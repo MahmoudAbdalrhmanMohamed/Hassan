@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { HAZARDS_POOL } from '../../composables/useHazardSorterGame'
-import { normalizeLocale } from '../../composables/browserHelpers'
+import { HAZARDS_POOL } from '../composables/useHazardSorterGame'
+import { normalizeLocale } from '../composables/browserHelpers'
 
 const i18n = useI18n()
 const lang = computed(() => normalizeLocale(i18n.locale.value))
@@ -79,7 +79,10 @@ function onRestartGame() {
         </div>
         <div class="px-3.5 py-1.5 rounded-xl border rx-divider bg-[var(--surface-alt)] text-center min-w-[4.5rem]">
           <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)] block">{{ lang === 'ar' ? 'التتابع' : 'Streak' }}</span>
-          <span class="font-mono-code text-lg font-bold text-amber-600">🔥 {{ streak }}</span>
+          <span class="font-mono-code text-lg font-bold text-amber-600 inline-flex items-center justify-center gap-1">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
+            <span>{{ streak }}</span>
+          </span>
         </div>
         <button
           type="button"
@@ -137,7 +140,9 @@ function onRestartGame() {
           @click="onClassify('biological')"
         >
           <div class="flex items-center justify-between mb-2">
-            <span class="text-2xl group-hover:scale-110 transition-transform">🦠</span>
+            <span class="w-9 h-9 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 2v5M12 17v5M4.93 4.93l3.54 3.54M15.54 15.54l3.54 3.54M2 12h5M17 12h5M4.93 19.07l3.54-3.54M15.54 8.46l3.54-3.54" /></svg>
+            </span>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">Bio</span>
           </div>
           <div class="font-bold text-sm text-[var(--ink)]">
@@ -155,7 +160,9 @@ function onRestartGame() {
           @click="onClassify('chemical')"
         >
           <div class="flex items-center justify-between mb-2">
-            <span class="text-2xl group-hover:scale-110 transition-transform">🧪</span>
+            <span class="w-9 h-9 rounded-lg bg-blue-600/15 text-blue-700 dark:text-blue-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.73 3h10.54A2 2 0 0 0 19 17l-5-9V3" /><path d="M7.5 14h9" /></svg>
+            </span>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white">Chem</span>
           </div>
           <div class="font-bold text-sm text-[var(--ink)]">
@@ -173,7 +180,9 @@ function onRestartGame() {
           @click="onClassify('physical')"
         >
           <div class="flex items-center justify-between mb-2">
-            <span class="text-2xl group-hover:scale-110 transition-transform">⚙️</span>
+            <span class="w-9 h-9 rounded-lg bg-amber-600/15 text-amber-700 dark:text-amber-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+            </span>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-600 text-white">Phys</span>
           </div>
           <div class="font-bold text-sm text-[var(--ink)]">
@@ -191,7 +200,9 @@ function onRestartGame() {
           @click="onClassify('allergen')"
         >
           <div class="flex items-center justify-between mb-2">
-            <span class="text-2xl group-hover:scale-110 transition-transform">⚠️</span>
+            <span class="w-9 h-9 rounded-lg bg-rose-600/15 text-rose-700 dark:text-rose-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+            </span>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-600 text-white">Allergen</span>
           </div>
           <div class="font-bold text-sm text-[var(--ink)]">
@@ -227,7 +238,9 @@ function onRestartGame() {
 
     <!-- Final Game Summary & Performance Review -->
     <div v-else class="p-8 rounded-xl border-2 border-[var(--accent)] bg-[var(--surface)] text-center space-y-5 shadow-lg">
-      <div class="text-5xl">🏆</div>
+      <div class="w-14 h-14 mx-auto rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2z" /></svg>
+      </div>
       <div class="space-y-1">
         <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--ink)]">
           {{ lang === 'ar' ? 'اكتمل تحدي فرز المخاطر بنجاح!' : 'Hazard Sorting Challenge Completed!' }}
@@ -247,7 +260,10 @@ function onRestartGame() {
         </div>
         <div class="p-3 rounded-xl bg-[var(--surface-alt)] border rx-divider">
           <div class="text-xs text-[var(--ink-muted)]">{{ lang === 'ar' ? 'أعلى تتابع' : 'Best Streak' }}</div>
-          <div class="font-mono-code text-2xl font-bold text-amber-600">🔥 {{ bestStreak }}</div>
+          <div class="font-mono-code text-2xl font-bold text-amber-600 inline-flex items-center justify-center gap-1">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
+            <span>{{ bestStreak }}</span>
+          </div>
         </div>
       </div>
 

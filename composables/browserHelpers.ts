@@ -117,6 +117,161 @@ export function applyThemeAndAccent(theme: ThemeMode, accentKey: AccentPresetKey
   }
 }
 
+export function syncScopeSelectionDom(id: string, label?: string, desc?: string): void {
+  const doc = globalThis.document
+  if (!doc) return
+  const sel = doc.getElementById('native-scope-select') as HTMLSelectElement | null
+  if (sel) {
+    sel.value = id
+    for (let i = 0; i < sel.options.length; i++) {
+      sel.options[i].selected = (sel.options[i].value === id)
+    }
+  }
+  if (label) {
+    const lblEl = doc.getElementById('scope-trigger-label')
+    if (lblEl) lblEl.textContent = label
+  }
+  if (desc) {
+    const descEl = doc.getElementById('scope-trigger-desc')
+    if (descEl) descEl.textContent = desc
+  }
+  const lb = doc.getElementById('scope-options-listbox')
+  if (lb) {
+    lb.hidden = true
+    lb.setAttribute('hidden', 'true')
+    lb.style.display = 'none'
+  }
+  const bd = doc.getElementById('scope-select-backdrop')
+  if (bd) {
+    bd.hidden = true
+    bd.setAttribute('hidden', 'true')
+    bd.style.display = 'none'
+  }
+  const trig = doc.getElementById('input-inquiry-scope')
+  if (trig) {
+    trig.setAttribute('aria-expanded', 'false')
+  }
+}
+
+export function toggleSelectDropdownDom(isOpen: boolean): void {
+  const doc = globalThis.document
+  if (!doc) return
+  const lb = doc.getElementById('scope-options-listbox')
+  const bd = doc.getElementById('scope-select-backdrop')
+  const trig = doc.getElementById('input-inquiry-scope')
+  if (isOpen) {
+    if (lb) {
+      lb.hidden = false
+      lb.removeAttribute('hidden')
+      lb.style.display = 'block'
+    }
+    if (bd) {
+      bd.hidden = false
+      bd.removeAttribute('hidden')
+      bd.style.display = 'block'
+    }
+    if (trig) trig.setAttribute('aria-expanded', 'true')
+  } else {
+    if (lb) {
+      lb.hidden = true
+      lb.setAttribute('hidden', 'true')
+      lb.style.display = 'none'
+    }
+    if (bd) {
+      bd.hidden = true
+      bd.setAttribute('hidden', 'true')
+      bd.style.display = 'none'
+    }
+    if (trig) trig.setAttribute('aria-expanded', 'false')
+  }
+}
+
+export function triggerFileInputDom(): void {
+  const doc = globalThis.document
+  if (!doc) return
+  const input = doc.getElementById('fileInputEl') as HTMLInputElement | null
+  if (input && !input.disabled) {
+    input.click()
+  }
+}
+
+export function resetFileInputDom(): void {
+  const doc = globalThis.document
+  if (!doc) return
+  const input = doc.getElementById('fileInputEl') as HTMLInputElement | null
+  if (input) {
+    input.value = ''
+  }
+}
+
+export function scheduleAsyncDomTask(task: () => void | Promise<void>): void {
+  setTimeout(() => {
+    void task()
+  }, 0)
+}
+
+export function triggerResumableActionDom(elementId: string): void {
+  const doc = globalThis.document
+  if (!doc) return
+  const btn = doc.getElementById(elementId) as HTMLButtonElement | null
+  if (btn && !btn.disabled) {
+    btn.click()
+  }
+}
+
+export function focusContactErrorDom(
+  errors?: Record<string, string>,
+  fallbackBannerId = 'rx-form-error-alert'
+): void {
+  const doc = globalThis.document
+  if (!doc) return
+  const fieldTargetMap: Array<[string, string]> = [
+    ['senderName', 'input-sender-name'],
+    ['senderEmail', 'input-sender-email'],
+    ['message', 'input-inquiry-msg']
+  ]
+  if (errors) {
+    for (const [key, domId] of fieldTargetMap) {
+      if (errors[key]) {
+        const input = doc.getElementById(domId) as HTMLElement | null
+        if (input) {
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          input.focus({ preventScroll: true })
+          return
+        }
+      }
+    }
+  }
+  const banner = doc.getElementById(fallbackBannerId)
+  if (banner) {
+    banner.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    banner.focus({ preventScroll: true })
+  }
+}
+
+export function syncContactFormDomInputs(): {
+  name?: string
+  email?: string
+  phone?: string
+  scopeId?: string
+  message?: string
+} {
+  const doc = globalThis.document
+  if (!doc) return {}
+  const res: { name?: string; email?: string; phone?: string; scopeId?: string; message?: string } = {}
+  const nameEl = doc.getElementById('input-sender-name') as HTMLInputElement | null
+  const emailEl = doc.getElementById('input-sender-email') as HTMLInputElement | null
+  const phoneEl = doc.getElementById('input-sender-phone') as HTMLInputElement | null
+  const scopeEl = doc.getElementById('native-scope-select') as HTMLSelectElement | null
+  const msgEl = doc.getElementById('input-inquiry-msg') as HTMLTextAreaElement | null
+  if (nameEl && nameEl.value !== undefined) res.name = nameEl.value
+  if (emailEl && emailEl.value !== undefined) res.email = emailEl.value
+  if (phoneEl && phoneEl.value !== undefined) res.phone = phoneEl.value
+  if (scopeEl && scopeEl.value) res.scopeId = scopeEl.value
+  if (msgEl && msgEl.value !== undefined) res.message = msgEl.value
+  return res
+}
+
 export function sendMailtoInquiry(email: string, subject: string, body: string): void {
   if (typeof window === 'undefined') return
   const enc = encodeURIComponent
@@ -158,15 +313,21 @@ function fallbackCopy(text: string, toastMessage = ''): void {
 
 export function showToast(message: string): void {
   if (typeof document === 'undefined') return
-  let toast = document.getElementById('hassan-toast')
+  let toast = document.getElementById('rx-toast') || document.getElementById('hassan-toast')
   if (!toast) {
     toast = document.createElement('div')
-    toast.id = 'hassan-toast'
+    toast.id = 'rx-toast'
+    toast.className = 'fixed bottom-5 end-5 z-50 px-4 py-3 rx-card-static border-s-4 border-s-[var(--accent)] text-xs font-bold shadow-lg'
     document.body.appendChild(toast)
   }
-  toast.textContent = message
-  toast.classList.add('toast-visible')
+  const textSpan = toast.querySelector('#rx-toast-text') || toast
+  textSpan.textContent = message
+  toast.classList.remove('hidden')
+  toast.style.display = 'block'
   setTimeout(() => {
-    toast?.classList.remove('toast-visible')
-  }, 2400)
+    toast?.classList.add('hidden')
+    if (toast) toast.style.display = 'none'
+  }, 2800)
 }
+
+export const showChambersToast = showToast

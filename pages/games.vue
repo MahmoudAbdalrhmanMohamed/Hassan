@@ -3,7 +3,7 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale } from '../composables/browserHelpers'
 
 definePageMeta({
-  viewTransition: true
+  viewTransition: false
 })
 
 const i18n = useI18n()
@@ -11,10 +11,10 @@ const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
 
 const pageTitle = lang.value === 'ar'
-  ? 'مختبر ألعاب الجودة وسلامة الغذاء التفاعلي | الحسن محمد عبد الله'
-  : 'Interactive Food Safety & QA Games Laboratory | El Hassan Mohamed'
+  ? 'مختبر ألعاب الجودة وسلامة الغذاء التفاعلي | الحسن محمد عبد الله عبد الغني'
+  : 'Interactive Food Safety & QA Simulation Games | El Hassan Mohamed'
 const pageDesc = lang.value === 'ar'
-  ? 'مختبر تفاعلي يحتوي على 3 ألعاب تدريبية في سلامة الغذاء: شجرة قرارات الهاسب (HACCP Decision Tree)، ومصنف المخاطر (Hazard Sorter)، وفاحص سلسلة التبريد (Cold Chain Auditor).'
+  ? 'مختبر تفاعلي يحتوي على ٣ ألعاب تدريبية في سلامة الغذاء: شجرة قرارات الهاسب (HACCP Decision Tree)، ومصنف المخاطر (Hazard Sorter)، وفاحص سلسلة التبريد (Cold Chain Auditor).'
   : 'Interactive food safety simulation lab with 3 training challenges: HACCP Decision Tree Simulator, Food Hazard Sorter, and Cold Chain Inspector.'
 const ogTitle = lang.value === 'ar'
   ? 'مختبر ألعاب الجودة وسلامة الغذاء (HACCP, Hazards, Cold Chain)'
@@ -68,7 +68,7 @@ function setTab(tab: 'haccp' | 'sorter' | 'temp') {
     <!-- Games Arena Tabs -->
     <div class="space-y-6">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="tablist" :aria-label="lang === 'ar' ? 'تبويبات ألعاب سلامة الغذاء' : 'Food safety game tabs'">
-        <!-- Tab 1 -->
+        <!-- Tab 1: HACCP Decision Tree -->
         <button
           id="tab-haccp"
           type="button"
@@ -80,16 +80,21 @@ function setTab(tab: 'haccp' | 'sorter' | 'temp') {
           aria-controls="panel-haccp"
           @click="setTab('haccp')"
         >
-          <div>
-            <div class="font-bold text-sm" :class="activeTab === 'haccp' ? 'text-[var(--accent)]' : 'text-[var(--ink)]'">
-              🌳 1. {{ lang === 'ar' ? 'شجرة قرارات الهاسب' : 'HACCP Decision Tree' }}
+          <div class="flex items-center gap-3">
+            <div :class="['w-9 h-9 rounded-lg flex items-center justify-center shrink-0', activeTab === 'haccp' ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface-alt)] text-[var(--accent)]']">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
             </div>
-            <div class="text-xs text-[var(--ink-muted)] mt-0.5">Codex Alimentarius CCPs</div>
+            <div>
+              <div :class="['font-bold text-sm', activeTab === 'haccp' ? 'text-[var(--accent)]' : 'text-[var(--ink)]']">
+                1. {{ lang === 'ar' ? 'شجرة قرارات الهاسب' : 'HACCP Decision Tree' }}
+              </div>
+              <div class="text-xs text-[var(--ink-muted)] mt-0.5">Codex Alimentarius CCPs</div>
+            </div>
           </div>
           <span v-if="activeTab === 'haccp'" class="w-2.5 h-2.5 rounded-full bg-[var(--accent)]"></span>
         </button>
 
-        <!-- Tab 2 -->
+        <!-- Tab 2: Hazard Sorter -->
         <button
           id="tab-sorter"
           type="button"
@@ -101,16 +106,21 @@ function setTab(tab: 'haccp' | 'sorter' | 'temp') {
           aria-controls="panel-sorter"
           @click="setTab('sorter')"
         >
-          <div>
-            <div class="font-bold text-sm" :class="activeTab === 'sorter' ? 'text-[var(--accent)]' : 'text-[var(--ink)]'">
-              🎯 2. {{ lang === 'ar' ? 'تحدي فرز المخاطر' : 'Hazard Sorter Challenge' }}
+          <div class="flex items-center gap-3">
+            <div :class="['w-9 h-9 rounded-lg flex items-center justify-center shrink-0', activeTab === 'sorter' ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface-alt)] text-[var(--accent)]']">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
             </div>
-            <div class="text-xs text-[var(--ink-muted)] mt-0.5">Biological / Chemical / Physical</div>
+            <div>
+              <div :class="['font-bold text-sm', activeTab === 'sorter' ? 'text-[var(--accent)]' : 'text-[var(--ink)]']">
+                2. {{ lang === 'ar' ? 'تحدي فرز المخاطر' : 'Hazard Sorter Challenge' }}
+              </div>
+              <div class="text-xs text-[var(--ink-muted)] mt-0.5">Biological / Chemical / Physical</div>
+            </div>
           </div>
           <span v-if="activeTab === 'sorter'" class="w-2.5 h-2.5 rounded-full bg-[var(--accent)]"></span>
         </button>
 
-        <!-- Tab 3 -->
+        <!-- Tab 3: Cold Chain Inspector -->
         <button
           id="tab-temp"
           type="button"
@@ -122,17 +132,22 @@ function setTab(tab: 'haccp' | 'sorter' | 'temp') {
           aria-controls="panel-temp"
           @click="setTab('temp')"
         >
-          <div>
-            <div class="font-bold text-sm" :class="activeTab === 'temp' ? 'text-[var(--accent)]' : 'text-[var(--ink)]'">
-              ❄️ 3. {{ lang === 'ar' ? 'فاحص سلسلة التبريد' : 'Cold Chain Auditor' }}
+          <div class="flex items-center gap-3">
+            <div :class="['w-9 h-9 rounded-lg flex items-center justify-center shrink-0', activeTab === 'temp' ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface-alt)] text-[var(--accent)]']">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
             </div>
-            <div class="text-xs text-[var(--ink-muted)] mt-0.5">Danger Zone & Critical Limits</div>
+            <div>
+              <div :class="['font-bold text-sm', activeTab === 'temp' ? 'text-[var(--accent)]' : 'text-[var(--ink)]']">
+                3. {{ lang === 'ar' ? 'فاحص سلسلة التبريد' : 'Cold Chain Auditor' }}
+              </div>
+              <div class="text-xs text-[var(--ink-muted)] mt-0.5">Danger Zone & Critical Limits</div>
+            </div>
           </div>
           <span v-if="activeTab === 'temp'" class="w-2.5 h-2.5 rounded-full bg-[var(--accent)]"></span>
         </button>
       </div>
 
-      <!-- Game Stage Panels (Clean Vue conditional visibility) -->
+      <!-- Game Stage Panels (Conditional visibility) -->
       <div class="rx-card-double p-5 sm:p-8">
         <!-- Active Game Pane 1: HACCP Decision Tree -->
         <div :class="activeTab === 'haccp' ? 'block' : 'hidden'" id="panel-haccp" role="tabpanel" aria-labelledby="tab-haccp">

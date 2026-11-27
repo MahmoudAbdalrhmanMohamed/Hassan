@@ -1,9 +1,20 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { defineResuxConfig } from 'resuxjs'
+import fontsModule from 'resuxjs/fonts'
 
 process.env.RESUX_HALAL_REPORT_SIGNING_SECRET =
   process.env.RESUX_HALAL_REPORT_SIGNING_SECRET || "resux-halal-report-secret-32-chars-minimum-token-abc123"
 
-// Environment and styling configuration
+const ENV = (globalThis as unknown as { process?: { env?: Record<string, string | undefined> } }).process?.env || {}
+const VERCEL_HOST = ENV.VERCEL_ENV === 'production'
+  ? (ENV.VERCEL_PROJECT_PRODUCTION_URL || ENV.VERCEL_URL || 'el-hassan-resux-portfolio.vercel.app')
+  : (ENV.VERCEL_URL || '')
+const SITE_ORIGIN = VERCEL_HOST ? `https://${VERCEL_HOST}` : ''
+const CANONICAL_ORIGIN = SITE_ORIGIN || 'https://el-hassan-resux-portfolio.vercel.app'
+const IS_DEV = ENV.npm_lifecycle_event === 'dev'
+const INLINE_TAILWIND_CSS = !IS_DEV && existsSync('public/tailwind.css')
+  ? readFileSync('public/tailwind.css', 'utf8')
+  : ''
 
 const PREFS_AND_SHORTCUTS_SCRIPT = `(function(){try{
   var r=document.documentElement;
@@ -38,6 +49,10 @@ const PREFS_AND_SHORTCUTS_SCRIPT = `(function(){try{
     r.style.setProperty('--accent-ink',ink);
     r.style.setProperty('--accent-soft','rgba('+rr+','+gg+','+bb+','+(isDark?0.22:0.12)+')');
     r.style.setProperty('--accent-border','rgba('+rr+','+gg+','+bb+','+(isDark?0.45:0.28)+')');
+    r.style.setProperty('--secondary',acc);
+    r.style.setProperty('--secondary-soft','rgba('+rr+','+gg+','+bb+','+(isDark?0.20:0.11)+')');
+    r.style.setProperty('--brass',acc);
+    r.style.setProperty('--brass-soft','rgba('+rr+','+gg+','+bb+','+(isDark?0.22:0.13)+')');
   }
   var syncUi=function(){
     var isAr=(r.getAttribute('lang')||'ar')==='ar';
@@ -53,6 +68,113 @@ const PREFS_AND_SHORTCUTS_SCRIPT = `(function(){try{
     if(tm){tm.setAttribute('content',acc);}
   };
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',syncUi,{once:true});}else{syncUi();}
+
+  window.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key&&e.key.toLowerCase()==='k'){
+      e.preventDefault();
+      var b=document.getElementById('btn-cmd-open');
+      if(b)b.click();
+    }else if(e.key==='Escape'){
+      var c1=document.getElementById('btn-detail-close');
+      if(c1)c1.click();
+      var c2=document.getElementById('btn-cmd-close');
+      if(c2)c2.click();
+      var lb=document.getElementById('scope-options-listbox');
+      if(lb){lb.hidden=true;lb.setAttribute('hidden','true');lb.style.display='none';}
+      var bd=document.getElementById('scope-select-backdrop');
+      if(bd){bd.hidden=true;bd.setAttribute('hidden','true');bd.style.display='none';}
+      var trig=document.getElementById('input-inquiry-scope');
+      if(trig){trig.setAttribute('aria-expanded','false');}
+    }
+  });
+
+  document.addEventListener('click',function(e){
+    var m=document.getElementById('rx-cmd-modal');
+    if(m&&(e.target===m||(e.target&&e.target.classList&&e.target.classList.contains('rx-modal-backdrop')))){
+      var cb=document.getElementById('btn-cmd-close');
+      if(cb)cb.click();
+    }
+    var btn=e.target&&e.target.closest?e.target.closest('#btn-cmd-open,#btn-mobile-cmd'):null;
+    if(btn){
+      btn.classList.add('is-loading');
+      var idle=btn.querySelectorAll('.cmd-icon-idle,.cmd-text-idle');
+      var load=btn.querySelectorAll('.cmd-icon-loading,.cmd-text-loading');
+      idle.forEach(function(el){el.classList.add('hidden');});
+      load.forEach(function(el){el.classList.remove('hidden');});
+      setTimeout(function(){
+        btn.classList.remove('is-loading');
+        idle.forEach(function(el){el.classList.remove('hidden');});
+        load.forEach(function(el){el.classList.add('hidden');});
+      },700);
+    }
+    var trigger=e.target&&e.target.closest?e.target.closest('#input-inquiry-scope'):null;
+    if(trigger){
+      if(trigger.disabled)return;
+      var lb=document.getElementById('scope-options-listbox');
+      var bd=document.getElementById('scope-select-backdrop');
+      if(lb){
+        var isHidden=lb.hidden||lb.getAttribute('hidden')!==null||lb.style.display==='none';
+        if(isHidden){
+          lb.hidden=false;lb.removeAttribute('hidden');lb.style.display='block';
+          if(bd){bd.hidden=false;bd.removeAttribute('hidden');bd.style.display='block';}
+          trigger.setAttribute('aria-expanded','true');
+        }else{
+          lb.hidden=true;lb.setAttribute('hidden','true');lb.style.display='none';
+          if(bd){bd.hidden=true;bd.setAttribute('hidden','true');bd.style.display='none';}
+          trigger.setAttribute('aria-expanded','false');
+        }
+      }
+      return;
+    }
+    var bdClick=e.target&&e.target.id==='scope-select-backdrop';
+    if(bdClick){
+      var lb2=document.getElementById('scope-options-listbox');
+      var bd2=document.getElementById('scope-select-backdrop');
+      var trig2=document.getElementById('input-inquiry-scope');
+      if(lb2){lb2.hidden=true;lb2.setAttribute('hidden','true');lb2.style.display='none';}
+      if(bd2){bd2.hidden=true;bd2.setAttribute('hidden','true');bd2.style.display='none';}
+      if(trig2){trig2.setAttribute('aria-expanded','false');}
+      return;
+    }
+    var opt=e.target&&e.target.closest?e.target.closest('#scope-options-listbox button[role="option"]'):null;
+    if(opt){
+      var id=opt.getAttribute('data-scope-id');
+      var label=opt.getAttribute('data-scope-label');
+      var desc=opt.getAttribute('data-scope-desc');
+      if(id){
+        var sel=document.getElementById('native-scope-select');
+        if(sel){
+          sel.value=id;
+          for(var i=0;i<sel.options.length;i++){sel.options[i].selected=(sel.options[i].value===id);}
+        }
+        var lblEl=document.getElementById('scope-trigger-label');
+        if(lblEl&&label){lblEl.textContent=label;}
+        var descEl=document.getElementById('scope-trigger-desc');
+        if(descEl&&desc){descEl.textContent=desc;}
+        var lb3=document.getElementById('scope-options-listbox');
+        if(lb3){lb3.hidden=true;lb3.setAttribute('hidden','true');lb3.style.display='none';}
+        var bd3=document.getElementById('scope-select-backdrop');
+        if(bd3){bd3.hidden=true;bd3.setAttribute('hidden','true');bd3.style.display='none';}
+        var trig3=document.getElementById('input-inquiry-scope');
+        if(trig3){trig3.setAttribute('aria-expanded','false');}
+      }
+    }
+  });
+
+  var preloadResux=function(){
+    try{
+      if(window.__RESUX__&&window.__RESUX__.modules){
+        Object.values(window.__RESUX__.modules).forEach(function(url){
+          if(!url||document.querySelector('link[href="'+url+'"]'))return;
+          var l=document.createElement('link');
+          l.rel='modulepreload';
+          l.href=url;
+          document.head.appendChild(l);
+        });
+      }
+    }catch(e){}
+  };
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',preloadResux,{once:true});}else{preloadResux();}
 }catch(e){}})();`
 
 const JSON_LD_GRAPH = JSON.stringify({
@@ -62,8 +184,8 @@ const JSON_LD_GRAPH = JSON.stringify({
       "@type": "WebSite",
       "@id": "https://el-hassan-resux-portfolio.vercel.app/#website",
       "url": "https://el-hassan-resux-portfolio.vercel.app/",
-      "name": "الحسن محمد عبد الله | أخصائي جودة وسلامة الأغذية",
-      "alternateName": "El Hassan Mohamed | Food Safety & QA/QC Portfolio",
+      "name": "الحسن محمد عبد الله عبد الغني | أخصائي جودة وسلامة الأغذية",
+      "alternateName": "El Hassan Mohamed Abd Alla | Food Safety & QA/QC Portfolio",
       "inLanguage": ["ar-EG", "en-US"],
       "publisher": { "@id": "https://el-hassan-resux-portfolio.vercel.app/#person" }
     },
@@ -143,10 +265,10 @@ const JSON_LD_GRAPH = JSON.stringify({
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "ما هي المؤهلات العلمية والشهادات المهنية لأخصائي سلامة الغذاء الحسن محمد عبد الله؟",
+          "name": "ما هي المؤهلات العلمية والشهادات المهنية لأخصائي سلامة الغذاء الحسن محمد عبد الله عبد الغني؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "الحسن محمد عبد الله حاصل على بكالوريوس العلوم الزراعية من جامعة عين شمس دفعة 2024 بتقدير عام جيد، وهو أخصائي معتمد في نظم إدارة سلامة الغذاء ISO 22000:2018 ونظام الهاسب (HACCP) وممارسات التصنيع الجيد (GMP/GHP)."
+            "text": "الحسن محمد عبد الله عبد الغني حاصل على بكالوريوس العلوم الزراعية من جامعة عين شمس دفعة 2024 بتقدير عام جيد، وهو أخصائي معتمد في نظم إدارة سلامة الغذاء ISO 22000:2018 ونظام الهاسب (HACCP) وممارسات التصنيع الجيد (GMP/GHP)."
           }
         },
         {
@@ -167,7 +289,7 @@ const JSON_LD_GRAPH = JSON.stringify({
         },
         {
           "@type": "Question",
-          "name": "How to contact Food Safety & QA/QC Specialist El Hassan Mohamed or download his ATS resume?",
+          "name": "How to contact Food Safety & QA/QC Specialist El Hassan Mohamed Abd Alla or download his ATS resume?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Direct contact is available via phone at +201143125143, email at hm6574062@gmail.com, or LinkedIn. Official bilingual ATS-compliant resumes in PDF and Word formats can be downloaded directly from /cv and /en/cv."
@@ -183,7 +305,7 @@ export default defineResuxConfig({
     target: "auto"
   },
   router: {
-    viewTransition: true
+    viewTransition: false
   },
   routeRules: {
     '/**': {
@@ -201,7 +323,19 @@ export default defineResuxConfig({
     '/__resux/plugins/**': {
       headers: { 'cache-control': 'public, max-age=0, s-maxage=3600, must-revalidate' }
     },
+    '/__resux/middleware/**': {
+      headers: { 'cache-control': 'public, max-age=0, s-maxage=3600, must-revalidate' }
+    },
+    '/__resux/vue-islands/**': {
+      headers: { 'cache-control': 'public, max-age=0, s-maxage=3600, must-revalidate' }
+    },
     '/__resux/chunks/**': {
+      headers: { 'cache-control': 'public, max-age=31536000, immutable' }
+    },
+    '/__resux/image': {
+      headers: { 'cache-control': 'public, max-age=31536000, s-maxage=31536000, immutable' }
+    },
+    '/tailwind.css': {
       headers: { 'cache-control': 'public, max-age=31536000, immutable' }
     },
     '/styles.css': {
@@ -214,57 +348,33 @@ export default defineResuxConfig({
       headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' }
     }
   },
+  runtimeConfig: {
+    public: {
+      siteUrl: SITE_ORIGIN,
+      image: {
+        format: 'webp',
+        quality: 84,
+        densities: [1, 2]
+      }
+    }
+  },
   modules: [
-    'resuxjs/i18n',
-    'security',
     [
-      'resuxjs/fonts',
+      fontsModule,
       {
-        autoScan: false,
-        preconnect: true,
         strategy: 'lazy',
+        deferUntilPageLoad: true,
+        preconnect: true,
         google: [
-          {
-            name: 'IBM Plex Sans Arabic',
-            weights: [400, 600, 700],
-            display: 'swap'
-          },
-          {
-            name: 'Readex Pro',
-            weights: [600, 700],
-            display: 'swap'
-          },
-          {
-            name: 'Plus Jakarta Sans',
-            weights: [400, 600, 700],
-            display: 'swap'
-          }
-        ],
-        families: [
-          {
-            name: 'IBM Plex Sans Arabic',
-            provider: 'google',
-            weights: [400, 600, 700],
-            display: 'swap',
-            fallbacks: ['Arial']
-          },
-          {
-            name: 'Readex Pro',
-            provider: 'google',
-            weights: [600, 700],
-            display: 'swap',
-            fallbacks: ['Arial']
-          },
-          {
-            name: 'Plus Jakarta Sans',
-            provider: 'google',
-            weights: [400, 600, 700],
-            display: 'swap',
-            fallbacks: ['Arial']
-          }
+          { name: 'IBM Plex Sans Arabic', weights: [400, 600, 700] },
+          { name: 'Readex Pro', weights: [600, 700] },
+          { name: 'Plus Jakarta Sans', weights: [400, 600, 700] },
+          { name: 'JetBrains Mono', weights: [400, 600] }
         ]
       }
-    ]
+    ],
+    'resuxjs/i18n',
+    'security'
   ],
   i18n: {
     defaultLocale: 'ar',
@@ -277,7 +387,7 @@ export default defineResuxConfig({
   },
   app: {
     head: {
-      title: 'الحسن محمد عبد الله | أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000, HACCP, GMP)',
+      title: 'الحسن محمد عبد الله عبد الغني | أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000, HACCP, GMP)',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -295,27 +405,19 @@ export default defineResuxConfig({
         { name: 'google-site-verification', content: 'googlecc11456c182b76e5' },
         { property: 'og:type', content: 'profile' },
         { property: 'og:site_name', content: 'El Hassan Mohamed Portfolio' },
-        { property: 'og:image', content: 'https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg' },
+        { property: 'og:image', content: `${CANONICAL_ORIGIN}/el-hassan-portrait.jpg` },
         { property: 'og:image:width', content: '887' },
         { property: 'og:image:height', content: '1024' },
         { property: 'og:image:type', content: 'image/jpeg' },
         { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'preconnect', href: 'https://www.googletagmanager.com' },
         { rel: 'dns-prefetch', href: 'https://www.googletagmanager.com' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', href: '/favicon.svg' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap',
-          media: 'print',
-          'data-font-lazy': 'true'
-        },
-        { rel: 'stylesheet', href: '/styles.css' },
+        ...(INLINE_TAILWIND_CSS ? [] : [{ rel: 'stylesheet', href: '/tailwind.css' }]),
         { rel: 'alternate', type: 'text/plain', title: 'LLMs Dossier', href: '/llms.txt' }
       ],
       script: [
@@ -327,20 +429,14 @@ export default defineResuxConfig({
           innerHTML: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'G-G1N6SFKGQG');"
         },
         { innerHTML: PREFS_AND_SHORTCUTS_SCRIPT },
-        {
-          innerHTML: "(function(){function l(){document.querySelectorAll('link[data-font-lazy]').forEach(function(e){e.media='all';});}if(document.readyState==='complete'){l();}else{window.addEventListener('load',l,{once:true});}})();"
-        },
         { type: 'application/ld+json', innerHTML: JSON_LD_GRAPH }
       ],
-      noscript: [
-        {
-          innerHTML: '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">'
-        }
-      ],
       style: [
+        ...(INLINE_TAILWIND_CSS
+          ? [{ id: 'resux-tailwind-inline', textContent: INLINE_TAILWIND_CSS }]
+          : []),
         {
-          css: ':root { --accent: #1B4332; --accent-ink: #FFFFFF; --font-ar-body: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Cairo", Arial, sans-serif; --font-ar-heading: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif; --font-en-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }',
-          children: ':root { --accent: #1B4332; --accent-ink: #FFFFFF; --font-ar-body: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Cairo", Arial, sans-serif; --font-ar-heading: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif; --font-en-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }'
+          textContent: ':root { --accent: #1B4332; --accent-ink: #FFFFFF; --font-ar-body: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Cairo", Arial, sans-serif; --font-ar-heading: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif; --font-en-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }'
         }
       ]
     }

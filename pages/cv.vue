@@ -3,7 +3,7 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale, printDocument } from '../composables/browserHelpers'
 
 definePageMeta({
-  viewTransition: true
+  viewTransition: false
 })
 
 const i18n = useI18n()

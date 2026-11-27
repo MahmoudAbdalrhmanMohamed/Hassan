@@ -3,7 +3,7 @@ import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale } from '../composables/browserHelpers'
 
 definePageMeta({
-  viewTransition: true
+  viewTransition: false
 })
 
 const i18n = useI18n()
@@ -126,8 +126,10 @@ const gamesPageLink = computed(() => i18n.localePath('/games'))
               </span>
             </div>
             <span
-              class="shrink-0 w-7 h-7 inline-flex items-center justify-center rounded-md text-sm font-bold transition-colors"
-              :class="openFaqIndex === fIdx ? 'rx-badge-accent' : 'rx-badge'"
+              :class="[
+                'shrink-0 w-7 h-7 inline-flex items-center justify-center rounded-md text-sm font-bold transition-colors',
+                openFaqIndex === fIdx ? 'rx-badge-accent' : 'rx-badge'
+              ]"
               aria-hidden="true"
             >
               {{ openFaqIndex === fIdx ? '−' : '+' }}
@@ -138,8 +140,10 @@ const gamesPageLink = computed(() => i18n.localePath('/games'))
             :id="`faq-panel-${fIdx}`"
             role="region"
             :aria-labelledby="`faq-btn-${fIdx}`"
-            :class="openFaqIndex === fIdx ? 'block' : 'hidden'"
-            class="px-5 pb-5 pt-1 text-sm text-[var(--ink-muted)] leading-relaxed border-t rx-divider rx-accordion-body"
+            :class="[
+              'px-5 pb-5 pt-1 text-sm text-[var(--ink-muted)] leading-relaxed border-t rx-divider rx-accordion-body',
+              openFaqIndex === fIdx ? 'block' : 'hidden'
+            ]"
           >
             <p>{{ faq.a }}</p>
           </div>
@@ -158,10 +162,10 @@ const gamesPageLink = computed(() => i18n.localePath('/games'))
         </p>
       </div>
       <div class="flex items-center gap-2.5 shrink-0">
-        <ResuxLink :to="gamesPageLink" view-transition class="px-4 py-2 text-xs font-bold rx-btn-outline inline-block">
+        <ResuxLink :to="gamesPageLink" class="px-4 py-2 text-xs font-bold rx-btn-outline inline-block">
           {{ lang === 'ar' ? 'مختبر الألعاب' : 'QA Games Lab' }}
         </ResuxLink>
-        <ResuxLink :to="contactPageLink" view-transition class="px-4 py-2 text-xs font-bold rx-btn-primary inline-block">
+        <ResuxLink :to="contactPageLink" class="px-4 py-2 text-xs font-bold rx-btn-primary inline-block">
           {{ lang === 'ar' ? 'تواصل مباشر' : 'Contact Directly' }}
         </ResuxLink>
       </div>

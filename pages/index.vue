@@ -4,7 +4,7 @@ import { copyTextToClipboard, normalizeLocale } from '../composables/browserHelp
 
 definePageMeta({
   layout: "default",
-  viewTransition: true
+  viewTransition: false
 })
 
 const i18n = useI18n()
@@ -35,6 +35,12 @@ useSeoMeta({
   twitterCard: "summary_large_image",
   twitterImage: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
   themeColor: "#1B4332"
+})
+
+useHead({
+  link: [
+    { rel: 'preload', as: 'image', href: '/el-hassan-portrait.webp', type: 'image/webp', fetchpriority: 'high' }
+  ]
 })
 
 const activeFilter = ref<'all' | 'iso' | 'program'>('all')
@@ -121,19 +127,19 @@ function copyDossierSummary() {
 
         <!-- Hero Action CTAs -->
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <ResuxLink :to="proceduresPageLink" view-transition class="px-5 py-2.5 text-sm font-bold rx-btn-primary inline-flex items-center gap-2">
+          <ResuxLink :to="proceduresPageLink" class="px-5 py-2.5 text-sm font-bold rx-btn-primary inline-flex items-center gap-2">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span>{{ lang === 'ar' ? 'بروتوكولات التفتيش' : 'Inspection Protocols' }}</span>
           </ResuxLink>
-          <ResuxLink :to="gamesPageLink" view-transition class="px-4 py-2.5 text-sm font-bold rx-btn-outline inline-flex items-center gap-2">
+          <ResuxLink :to="gamesPageLink" class="px-4 py-2.5 text-sm font-bold rx-btn-outline inline-flex items-center gap-2">
             <svg class="w-4 h-4 text-[var(--accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4m7-2h.01m3 0h.01"/></svg>
             <span>{{ lang === 'ar' ? 'مختبر ألعاب الجودة (3)' : 'QA Lab Games (3)' }}</span>
           </ResuxLink>
-          <ResuxLink :to="cvPageLink" view-transition class="px-4 py-2.5 text-sm font-bold rx-btn-outline inline-flex items-center gap-2">
+          <ResuxLink :to="cvPageLink" class="px-4 py-2.5 text-sm font-bold rx-btn-outline inline-flex items-center gap-2">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             <span>{{ lang === 'ar' ? 'السيرة الذاتية (ATS)' : 'ATS Resume' }}</span>
           </ResuxLink>
-          <ResuxLink :to="contactPageLink" view-transition class="px-4 py-2.5 text-sm font-bold rx-btn-outline inline-flex items-center gap-2">
+          <ResuxLink :to="contactPageLink" class="px-4 py-2.5 text-sm font-bold rx-btn-outline inline-flex items-center gap-2">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>{{ profile.btnContact }}</span>
           </ResuxLink>
@@ -144,18 +150,15 @@ function copyDossierSummary() {
       <div class="lg:col-span-5 rx-card-double p-5 sm:p-6 flex flex-col justify-between space-y-5">
         <div class="flex flex-col sm:flex-row items-center gap-4 border-b rx-divider pb-4">
           <div class="w-28 h-32 sm:w-32 sm:h-36 rounded-xl overflow-hidden border-2 border-[var(--accent)] shadow-md shrink-0 bg-[var(--surface-alt)]">
-            <picture>
-              <source type="image/webp" srcset="/el-hassan-portrait.webp" />
-              <img
-                src="/el-hassan-portrait.jpg"
-                :alt="profile.name"
-                width="128"
-                height="146"
-                fetchpriority="high"
-                decoding="async"
-                class="w-full h-full object-cover object-top"
-              />
-            </picture>
+            <img
+              src="/el-hassan-portrait.webp"
+              :alt="profile.name"
+              width="128"
+              height="146"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-full object-cover object-top"
+            />
           </div>
           <div class="text-center sm:text-start space-y-1.5 min-w-0">
             <span class="inline-block text-[11px] px-2.5 py-0.5 rx-badge-brass font-bold">
@@ -358,10 +361,10 @@ function copyDossierSummary() {
       </div>
 
       <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <ResuxLink :to="proceduresPageLink" view-transition class="px-5 py-2.5 text-xs font-bold rx-btn-primary">
+        <ResuxLink :to="proceduresPageLink" class="px-5 py-2.5 text-xs font-bold rx-btn-primary">
           <span>{{ lang === 'ar' ? 'بروتوكولات التفتيش' : 'View Protocols' }}</span>
         </ResuxLink>
-        <ResuxLink :to="gamesPageLink" view-transition class="px-4 py-2.5 text-xs font-bold rx-btn-outline">
+        <ResuxLink :to="gamesPageLink" class="px-4 py-2.5 text-xs font-bold rx-btn-outline">
           <span>{{ lang === 'ar' ? 'مختبر الألعاب (3)' : 'Interactive Games (3)' }}</span>
         </ResuxLink>
       </div>
