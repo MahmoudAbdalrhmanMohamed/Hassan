@@ -95,6 +95,21 @@ export default defineNitroConfig({
         "cache-control": "public, max-age=31536000, immutable"
       }
     },
+    "/og-*.png": {
+      headers: {
+        "cache-control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, must-revalidate"
+      }
+    },
+    "/favicon*": {
+      headers: {
+        "cache-control": "public, max-age=604800, stale-while-revalidate=86400"
+      }
+    },
+    "/apple-touch-icon.png": {
+      headers: {
+        "cache-control": "public, max-age=604800, stale-while-revalidate=86400"
+      }
+    },
     "/El_Hassan_*": {
       headers: {
         "cache-control": "public, max-age=604800, stale-while-revalidate=86400"

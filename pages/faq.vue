@@ -1,32 +1,37 @@
 <script setup lang="ts">
 import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale } from '../composables/browserHelpers'
+import { buildPortfolioSeoHead } from '../composables/usePortfolioSeo'
 
 definePageMeta({
   viewTransition: false
 })
 
 const i18n = useI18n()
+const runtimeConfig = useRuntimeConfig()
 const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
+const isAr = lang.value === 'ar'
 
-const pageTitle = lang.value === 'ar'
-  ? 'دليل سلامة الغذاء والجودة والأسئلة الشائعة | الحسن محمد عبد الله'
-  : 'Food Safety & QA Regulatory Knowledge Guide (FAQ) | El Hassan Mohamed'
-const ogTitle = lang.value === 'ar'
-  ? 'دليل سلامة الغذاء والجودة والأسئلة الشائعة (NFSA, HACCP, ISO 22000)'
-  : 'Food Safety, QA/QC & Regulatory Knowledge Guide (NFSA, HACCP, ISO 22000)'
+const pageTitle = isAr
+  ? 'دليل سلامة الغذاء والجودة والأسئلة الشائعة (NFSA, CCP, Cold Chain) | الحسن محمد عبد الله'
+  : 'Food Safety & NFSA Regulatory Guide (FAQ) | El Hassan Mohamed'
+const pageDesc = isAr
+  ? 'دليل مرجعي موثق حول اشتراطات الهيئة القومية لسلامة الغذاء (NFSA)، والفرق بين CCP و OPRP و PRP، وإدارة مسببات الحساسية وضبط سلسلة التبريد.'
+  : 'Verified food safety regulatory guide covering Egyptian NFSA compliance, CCP vs OPRP vs PRP distinctions, allergen management, and cold chain temperature control.'
 
-useSeoMeta({
+const { seoMeta, head } = buildPortfolioSeoHead({
+  lang: lang.value,
+  routePath: '/faq',
   title: pageTitle,
-  description: profile.value.faqSubtitle,
-  ogTitle: ogTitle,
-  ogDescription: profile.value.faqSubtitle,
-  ogImage: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-  ogType: "article",
-  twitterCard: "summary_large_image",
-  themeColor: "#1B4332"
+  description: pageDesc,
+  ogType: 'article',
+  breadcrumbLabel: isAr ? 'دليل الجودة' : 'QA Guide',
+  origin: String((runtimeConfig.public as Record<string, unknown>)?.canonicalOrigin || '')
 })
+
+useSeoMeta(seoMeta)
+useHead(head)
 
 const openFaqIndex = ref(0)
 

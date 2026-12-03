@@ -1,32 +1,37 @@
 <script setup lang="ts">
 import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale } from '../composables/browserHelpers'
+import { buildPortfolioSeoHead } from '../composables/usePortfolioSeo'
 
 definePageMeta({
   viewTransition: false
 })
 
 const i18n = useI18n()
+const runtimeConfig = useRuntimeConfig()
 const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
+const isAr = lang.value === 'ar'
 
-const pageTitle = lang.value === 'ar'
-  ? 'بروتوكولات التفتيش وسلامة الغذاء | الحسن محمد عبد الله'
-  : 'Food Safety & QA Inspection Protocols | El Hassan Mohamed'
-const ogTitle = lang.value === 'ar'
-  ? 'بروتوكولات التفتيش ونظم سلامة الغذاء (HACCP, ISO 22000, SSOPs, CAPA)'
-  : 'Food Safety & QA Inspection Protocols (HACCP, ISO 22000, SSOPs, CAPA)'
+const pageTitle = isAr
+  ? 'بروتوكولات التفتيش ونظم سلامة الغذاء (HACCP, ISO 22000, CAPA) | الحسن محمد عبد الله'
+  : 'Food Safety & QA Inspection Protocols (HACCP, ISO 22000, CAPA) | El Hassan Mohamed'
+const pageDesc = isAr
+  ? 'المسارات الإجرائية لتطبيق المبادئ السبعة للهاسب (HACCP)، ودورة التدقيق ISO 22000:2018 PDCA، وبرامج النظافة SSOPs، وتحليل الأسباب الجذرية RCA & CAPA.'
+  : 'Step-by-step industrial QA inspection protocols covering Codex HACCP 7 Principles, ISO 22000:2018 PDCA audit cycle, SSOPs/PRPs, and RCA/CAPA workflows.'
 
-useSeoMeta({
+const { seoMeta, head } = buildPortfolioSeoHead({
+  lang: lang.value,
+  routePath: '/procedures',
   title: pageTitle,
-  description: profile.value.proceduresSubtitle,
-  ogTitle: ogTitle,
-  ogDescription: profile.value.proceduresSubtitle,
-  ogImage: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-  ogType: "article",
-  twitterCard: "summary_large_image",
-  themeColor: "#1B4332"
+  description: pageDesc,
+  ogType: 'article',
+  breadcrumbLabel: isAr ? 'بروتوكولات التفتيش' : 'Protocols',
+  origin: String((runtimeConfig.public as Record<string, unknown>)?.canonicalOrigin || '')
 })
+
+useSeoMeta(seoMeta)
+useHead(head)
 
 const activeIndex = ref(0)
 const activeProcedure = computed(() => profile.value.procedures[activeIndex.value] || profile.value.procedures[0])

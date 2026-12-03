@@ -143,6 +143,8 @@ export interface HassanProfile {
   contactFormMessage: string
   contactFormSubmit: string
   contactFormSuccess: string
+  footerPrimary: string
+  footerLocation: string
   cv: CvData
 }
 
@@ -374,6 +376,8 @@ export const HASSAN_DATA: Record<'ar' | 'en', HassanProfile> = {
     contactFormMessage: 'تفاصيل الرسالة أو الاستفسار',
     contactFormSubmit: 'إرسال الرسالة عبر البريد',
     contactFormSuccess: 'تم تجهيز رسالتك وسيتم تحويلك لإرسالها مباشرة.',
+    footerPrimary: 'الحسن محمد عبد الله عبد الغني — أخصائي توكيد وجودة الأغذية وسلامة الغذاء',
+    footerLocation: 'الجيزة والقاهرة الكبرى، مصر • +201143125143 • hm6574062@gmail.com',
     cv: {
       title: 'السيرة الذاتية القياسية (ATS CV) | الحسن محمد عبد الله',
       previewEyebrow: 'نسخة طبق الأصل ومطابقة لأنظمة الفرز الآلي (ATS)',
@@ -718,6 +722,8 @@ export const HASSAN_DATA: Record<'ar' | 'en', HassanProfile> = {
     contactFormMessage: 'Message / Inquiry Details',
     contactFormSubmit: 'Send Inquiry via Email',
     contactFormSuccess: 'Your message has been prepared and will open in your email client.',
+    footerPrimary: 'El Hassan Mohamed Abd Alla Abd ElGhani — Food Safety & QA/QC Specialist',
+    footerLocation: 'Giza & Greater Cairo, Egypt • +201143125143 • hm6574062@gmail.com',
     cv: {
       title: 'ATS CV | El Hassan Mohamed — Food Safety & QA/QC Specialist',
       previewEyebrow: 'ATS-Compliant Document Replica',

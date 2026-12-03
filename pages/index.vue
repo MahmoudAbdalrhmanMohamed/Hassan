@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { HASSAN_DATA } from '../composables/portfolioContent'
 import { copyTextToClipboard, normalizeLocale } from '../composables/browserHelpers'
+import { buildPortfolioSeoHead } from '../composables/usePortfolioSeo'
 
 definePageMeta({
   layout: "default",
@@ -8,40 +9,40 @@ definePageMeta({
 })
 
 const i18n = useI18n()
+const runtimeConfig = useRuntimeConfig()
 const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
+const isAr = lang.value === 'ar'
 
-const pageTitle = lang.value === 'ar'
-  ? 'الحسن محمد عبد الله | أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000, HACCP, GMP)'
-  : 'El Hassan Mohamed | Food Safety, QA/QC & ISO 22000 Specialist (Giza, Egypt)'
-const pageDesc = lang.value === 'ar'
-  ? 'الملف المهني الرسمي للحسن محمد عبد الله عبد الغني — خريج كلية الزراعة جامعة عين شمس (2024) وأخصائي توكيد وجودة الأغذية ونظم سلامة الغذاء (ISO 22000, ISO 50001, ISO 14001, HACCP, PRPs, GMP, GHP) بالجيزة ومصر.'
-  : 'Agriculture graduate (Ain Shams University, 2024) trained in Food Safety & Quality Management Systems: ISO 22000:2018, ISO 50001:2018, ISO 14001, HACCP, PRPs, GMP, and GHP.'
-const ogTitle = lang.value === 'ar'
-  ? 'الحسن محمد عبد الله | أخصائي جودة وسلامة الأغذية'
-  : 'El Hassan Mohamed | Food Safety & Quality Assurance Portfolio'
-const ogDesc = lang.value === 'ar'
-  ? 'استكشف مؤهلات وخبرات ومشاريع ونظم سلامة الغذاء للحسن محمد عبد الله عبد الغني والسيرة الذاتية القياسية ATS.'
-  : 'Explore El Hassan Mohamed\'s Food Safety & QA/QC qualifications, ISO certifications, HACCP system design projects, and downloadable ATS CV.'
+const pageTitle = isAr
+  ? 'الحسن محمد عبد الله عبد الغني | أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000, HACCP, GMP)'
+  : 'El Hassan Mohamed Abd Alla | Food Safety & QA/QC Specialist (ISO 22000, HACCP, GMP)'
+const pageDesc = isAr
+  ? 'الملف المهني الرسمي والسيرة الذاتية للحسن محمد عبد الله عبد الغني — بكالوريوس العلوم الزراعية جامعة عين شمس (2024)، أخصائي توكيد وجودة الأغذية وسلامة الغذاء (ISO 22000:2018، ISO 50001، ISO 14001، HACCP، PRPs، GMP، GHP) بالجيزة والقاهرة الكبرى.'
+  : 'Official portfolio and ATS CV of El Hassan Mohamed Abd Alla Abd ElGhani — B.Sc. in Agriculture (Ain Shams University, 2024), Food Safety & QA/QC Specialist certified in ISO 22000:2018, ISO 50001, ISO 14001, HACCP, PRPs, GMP & GHP in Giza, Egypt.'
+const ogTitle = isAr
+  ? 'الحسن محمد عبد الله عبد الغني — أخصائي جودة وسلامة الأغذية'
+  : 'El Hassan Mohamed Abd Alla — Food Safety & QA/QC Specialist'
+const ogDesc = isAr
+  ? 'خريج زراعة عين شمس (2024) وأخصائي توكيد ومراقبة جودة الأغذية وسلامة الغذاء في نظم ISO 22000:2018 و HACCP و PRPs و GMP و GHP مع سيرة ذاتية قياسية ATS جاهزة للتحميل.'
+  : 'Ain Shams University Agriculture graduate (2024) specializing in ISO 22000:2018, ISO 50001, ISO 14001, HACCP, PRPs, GMP & GHP, with interactive QA simulations and ATS-compliant PDF/DOCX CVs.'
 
-useSeoMeta({
+const { seoMeta, head } = buildPortfolioSeoHead({
+  lang: lang.value,
+  routePath: '/',
   title: pageTitle,
   description: pageDesc,
-  ogTitle: ogTitle,
+  ogTitle,
   ogDescription: ogDesc,
-  ogImage: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-  ogImageAlt: profile.value.name,
-  ogType: "website",
-  twitterCard: "summary_large_image",
-  twitterImage: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-  themeColor: "#1B4332"
-})
-
-useHead({
-  link: [
+  ogType: 'profile',
+  origin: String((runtimeConfig.public as Record<string, unknown>)?.canonicalOrigin || ''),
+  extraLinks: [
     { rel: 'preload', as: 'image', href: '/el-hassan-portrait.webp', type: 'image/webp', fetchpriority: 'high' }
   ]
 })
+
+useSeoMeta(seoMeta)
+useHead(head)
 
 const activeFilter = ref<'all' | 'iso' | 'program'>('all')
 

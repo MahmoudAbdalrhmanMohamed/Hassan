@@ -11,10 +11,17 @@ El Hassan Mohamed Abd Alla Abd ElGhani is an Agriculture graduate (B.Sc., Ain Sh
 - Phone: +201143125143
 - Email: hm6574062@gmail.com
 - LinkedIn: https://www.linkedin.com/in/alhassan-mohamed-184a8a286/
-- Portfolio Website: https://el-hassan-resux-portfolio.vercel.app
-- ATS Resume: https://el-hassan-resux-portfolio.vercel.app/cv
-- PDF CV: https://el-hassan-resux-portfolio.vercel.app/El_Hassan_Mohamed_CV.pdf
-- DOCX CV: https://el-hassan-resux-portfolio.vercel.app/El_Hassan_Mohamed_CV.docx
+- Portfolio Website (Arabic): https://el-hassan-resux-portfolio.vercel.app
+- Portfolio Website (English): https://el-hassan-resux-portfolio.vercel.app/en
+- ATS Resume Viewer (AR / EN): https://el-hassan-resux-portfolio.vercel.app/cv | https://el-hassan-resux-portfolio.vercel.app/en/cv
+- Inspection Protocols (AR / EN): https://el-hassan-resux-portfolio.vercel.app/procedures | https://el-hassan-resux-portfolio.vercel.app/en/procedures
+- QA Regulatory Guide / FAQ (AR / EN): https://el-hassan-resux-portfolio.vercel.app/faq | https://el-hassan-resux-portfolio.vercel.app/en/faq
+- Interactive QA Games Lab (AR / EN): https://el-hassan-resux-portfolio.vercel.app/games | https://el-hassan-resux-portfolio.vercel.app/en/games
+- Contact (AR / EN): https://el-hassan-resux-portfolio.vercel.app/contact | https://el-hassan-resux-portfolio.vercel.app/en/contact
+- Arabic PDF CV: https://el-hassan-resux-portfolio.vercel.app/El_Hassan_Mohamed_Arabic_CV.pdf
+- Arabic DOCX CV: https://el-hassan-resux-portfolio.vercel.app/El_Hassan_Mohamed_Arabic_CV.docx
+- English PDF CV: https://el-hassan-resux-portfolio.vercel.app/El_Hassan_Mohamed_CV.pdf
+- English DOCX CV: https://el-hassan-resux-portfolio.vercel.app/El_Hassan_Mohamed_CV.docx
 
 ## Education
 - Degree: Bachelor's Degree in Agriculture (Bachelor of Agriculture)

@@ -19,33 +19,38 @@ import {
   OFFICIAL_EMAIL,
   getFoodSafetyScopeOptions
 } from '../composables/useContactForm'
+import { buildPortfolioSeoHead } from '../composables/usePortfolioSeo'
 
 definePageMeta({
   viewTransition: false
 })
 
 const i18n = useI18n()
+const runtimeConfig = useRuntimeConfig()
 const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
 const cvHref = computed(() => i18n.localePath('/cv'))
+const isAr = lang.value === 'ar'
 
-const pageTitle = lang.value === 'ar'
-  ? 'التواصل المباشر والتوظيف | الحسن محمد عبد الله عبد الغني'
-  : 'Contact & QA Recruitment | El Hassan Mohamed Abd Alla'
-const pageDesc = lang.value === 'ar'
-  ? 'تواصل مباشرة مع المهندس الحسن محمد عبد الله عبد الغني (01143125143 — الجيزة والقاهرة) لعروض توكيد وجودة الأغذية وسلامة الغذاء ونظم ISO 22000 و HACCP.'
-  : 'Direct recruitment form and official contact coordinates for Food Safety & QA/QC Specialist El Hassan Mohamed Abd Alla in Giza, Egypt.'
+const pageTitle = isAr
+  ? 'التواصل المباشر والتوظيف (QA/QC) | الحسن محمد عبد الله عبد الغني'
+  : 'Direct Contact & QA Recruitment | El Hassan Mohamed Abd Alla'
+const pageDesc = isAr
+  ? 'بيانات التواصل المباشر واستمارة عروض التوظيف والاستشارات مع أخصائي جودة وسلامة الأغذية الحسن محمد عبد الله عبد الغني بالجيزة والقاهرة الكبرى (01143125143).'
+  : 'Direct phone (+201143125143), email, LinkedIn, and recruitment inquiry form for Food Safety & QA/QC Specialist El Hassan Mohamed Abd Alla in Giza & Greater Cairo.'
 
-useSeoMeta({
+const { seoMeta, head } = buildPortfolioSeoHead({
+  lang: lang.value,
+  routePath: '/contact',
   title: pageTitle,
   description: pageDesc,
-  ogTitle: pageTitle,
-  ogDescription: pageDesc,
-  ogImage: 'https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg',
   ogType: 'profile',
-  twitterCard: 'summary_large_image',
-  themeColor: '#1B4332'
+  breadcrumbLabel: isAr ? 'تواصل' : 'Contact',
+  origin: String((runtimeConfig.public as Record<string, unknown>)?.canonicalOrigin || '')
 })
+
+useSeoMeta(seoMeta)
+useHead(head)
 
 const senderName = useState('contact_sender_name', () => '')
 const senderEmail = useState('contact_sender_email', () => '')

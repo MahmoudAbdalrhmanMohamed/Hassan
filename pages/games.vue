@@ -1,38 +1,41 @@
 <script setup lang="ts">
 import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale } from '../composables/browserHelpers'
+import { buildPortfolioSeoHead } from '../composables/usePortfolioSeo'
 
 definePageMeta({
   viewTransition: false
 })
 
 const i18n = useI18n()
+const runtimeConfig = useRuntimeConfig()
 const lang = computed(() => normalizeLocale(i18n.locale.value))
 const profile = computed(() => HASSAN_DATA[lang.value])
+const isAr = lang.value === 'ar'
 
-const pageTitle = lang.value === 'ar'
+const pageTitle = isAr
   ? 'مختبر ألعاب الجودة وسلامة الغذاء التفاعلي | الحسن محمد عبد الله عبد الغني'
-  : 'Interactive Food Safety & QA Simulation Games | El Hassan Mohamed'
-const pageDesc = lang.value === 'ar'
-  ? 'مختبر تفاعلي يحتوي على ٣ ألعاب تدريبية في سلامة الغذاء: شجرة قرارات الهاسب (HACCP Decision Tree)، ومصنف المخاطر (Hazard Sorter)، وفاحص سلسلة التبريد (Cold Chain Auditor).'
-  : 'Interactive food safety simulation lab with 3 training challenges: HACCP Decision Tree Simulator, Food Hazard Sorter, and Cold Chain Inspector.'
-const ogTitle = lang.value === 'ar'
+  : 'Interactive Food Safety & QA Simulation Lab | El Hassan Mohamed'
+const pageDesc = isAr
+  ? 'مختبر محاكاة تفاعلي في سلامة الغذاء يضم 3 تحديات عملية: شجرة قرارات الهاسب (HACCP)، ومصنف المخاطر الغذائية، وفاحص سلسلة التبريد.'
+  : 'Interactive food safety training lab with 3 practical QA simulations: Codex HACCP Decision Tree, Food Hazard Sorter, and Cold Chain Temperature Inspector.'
+const ogTitle = isAr
   ? 'مختبر ألعاب الجودة وسلامة الغذاء (HACCP, Hazards, Cold Chain)'
   : 'Interactive Food Safety & QA Simulation Games'
-const ogDesc = lang.value === 'ar'
-  ? 'تحديات تفاعلية في الرقابة على الأغذية، فحص نقاط التحكم الحرجة، تصنيف الملوثات وسلسلة التبريد.'
-  : 'Interactive simulations for food safety inspection, CCP determination, hazard sorting, and temperature auditing.'
 
-useSeoMeta({
+const { seoMeta, head } = buildPortfolioSeoHead({
+  lang: lang.value,
+  routePath: '/games',
   title: pageTitle,
   description: pageDesc,
-  ogTitle: ogTitle,
-  ogDescription: ogDesc,
-  ogImage: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-  ogType: "website",
-  twitterCard: "summary_large_image",
-  themeColor: "#1B4332"
+  ogTitle,
+  ogType: 'website',
+  breadcrumbLabel: isAr ? 'مختبر الألعاب' : 'QA Lab Games',
+  origin: String((runtimeConfig.public as Record<string, unknown>)?.canonicalOrigin || '')
 })
+
+useSeoMeta(seoMeta)
+useHead(head)
 
 const activeTab = ref<'haccp' | 'sorter' | 'temp'>('haccp')
 

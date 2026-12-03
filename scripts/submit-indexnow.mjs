@@ -10,11 +10,24 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`
 
 const URLS = [
   `https://${HOST}/`,
+  `https://${HOST}/en`,
   `https://${HOST}/cv`,
+  `https://${HOST}/en/cv`,
+  `https://${HOST}/procedures`,
+  `https://${HOST}/en/procedures`,
+  `https://${HOST}/faq`,
+  `https://${HOST}/en/faq`,
+  `https://${HOST}/games`,
+  `https://${HOST}/en/games`,
+  `https://${HOST}/contact`,
+  `https://${HOST}/en/contact`,
+  `https://${HOST}/El_Hassan_Mohamed_Arabic_CV.pdf`,
+  `https://${HOST}/El_Hassan_Mohamed_Arabic_CV.docx`,
   `https://${HOST}/El_Hassan_Mohamed_CV.pdf`,
   `https://${HOST}/El_Hassan_Mohamed_CV.docx`,
   `https://${HOST}/llms.txt`,
-  `https://${HOST}/llms-full.txt`
+  `https://${HOST}/llms-full.txt`,
+  `https://${HOST}/sitemap.xml`
 ]
 
 const payload = {

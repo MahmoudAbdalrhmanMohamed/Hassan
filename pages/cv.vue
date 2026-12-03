@@ -1,27 +1,37 @@
 <script setup lang="ts">
 import { HASSAN_DATA } from '../composables/portfolioContent'
 import { normalizeLocale, printDocument } from '../composables/browserHelpers'
+import { buildPortfolioSeoHead } from '../composables/usePortfolioSeo'
 
 definePageMeta({
   viewTransition: false
 })
 
 const i18n = useI18n()
+const runtimeConfig = useRuntimeConfig()
 const lang = computed(() => normalizeLocale(i18n.locale.value))
 const cv = computed(() => HASSAN_DATA[lang.value].cv)
+const isAr = lang.value === 'ar'
 
-useSeoMeta({
-  title: cv.value.title,
-  description: cv.value.previewDesc,
-  ogTitle: cv.value.title,
-  ogDescription: cv.value.previewDesc,
-  ogImage: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-  ogImageAlt: cv.value.name,
-  ogType: "profile",
-  twitterCard: "summary_large_image",
-  twitterImage: "https://el-hassan-resux-portfolio.vercel.app/el-hassan-portrait.jpg",
-  themeColor: "#1B4332"
+const pageTitle = isAr
+  ? 'السيرة الذاتية القياسية (ATS CV) | الحسن محمد عبد الله عبد الغني'
+  : 'Official ATS Resume (PDF & DOCX) | El Hassan Mohamed Abd Alla'
+const pageDesc = isAr
+  ? 'معاينة وتحميل السيرة الذاتية القياسية ATS باللغتين العربية والإنجليزية بصيغتي PDF و Word (.DOCX) لأخصائي جودة وسلامة الغذاء الحسن محمد عبد الله عبد الغني.'
+  : 'Preview and download the ATS-compliant single-column resume (PDF & Word) of Food Safety & QA/QC Specialist El Hassan Mohamed Abd Alla Abd ElGhani.'
+
+const { seoMeta, head } = buildPortfolioSeoHead({
+  lang: lang.value,
+  routePath: '/cv',
+  title: pageTitle,
+  description: pageDesc,
+  ogType: 'profile',
+  breadcrumbLabel: isAr ? 'السيرة الذاتية' : 'ATS Resume',
+  origin: String((runtimeConfig.public as Record<string, unknown>)?.canonicalOrigin || '')
 })
+
+useSeoMeta(seoMeta)
+useHead(head)
 
 const cvPdfLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arabic_CV.pdf' : '/El_Hassan_Mohamed_CV.pdf')
 const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arabic_CV.docx' : '/El_Hassan_Mohamed_CV.docx')

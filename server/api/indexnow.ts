@@ -7,11 +7,24 @@ export default defineEventHandler(async (event) => {
 
   const urlList = [
     `https://${host}/`,
+    `https://${host}/en`,
     `https://${host}/cv`,
+    `https://${host}/en/cv`,
+    `https://${host}/procedures`,
+    `https://${host}/en/procedures`,
+    `https://${host}/faq`,
+    `https://${host}/en/faq`,
+    `https://${host}/games`,
+    `https://${host}/en/games`,
+    `https://${host}/contact`,
+    `https://${host}/en/contact`,
+    `https://${host}/El_Hassan_Mohamed_Arabic_CV.pdf`,
+    `https://${host}/El_Hassan_Mohamed_Arabic_CV.docx`,
     `https://${host}/El_Hassan_Mohamed_CV.pdf`,
     `https://${host}/El_Hassan_Mohamed_CV.docx`,
     `https://${host}/llms.txt`,
-    `https://${host}/llms-full.txt`
+    `https://${host}/llms-full.txt`,
+    `https://${host}/sitemap.xml`
   ]
 
   const payload = {
