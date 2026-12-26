@@ -393,7 +393,7 @@ export default defineResuxConfig({
     [
       fontsModule,
       {
-        strategy: 'lazy',
+        strategy: 'preload',
         deferUntilPageLoad: true,
         preconnect: true,
         families: [
