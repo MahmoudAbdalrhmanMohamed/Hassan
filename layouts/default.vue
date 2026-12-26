@@ -825,6 +825,15 @@ const cvDocxLink = computed(() => lang.value === 'ar' ? '/El_Hassan_Mohamed_Arab
           >
             Resux
           </a>
+          <span class="opacity-50">•</span>
+          <a
+            href="https://alhussein-legal-chambers-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+          >
+            {{ lang === 'ar' ? 'موقع الحسين المهني' : "Al Hussein's Legal Portfolio" }}
+          </a>
         </div>
       </div>
     </footer>
