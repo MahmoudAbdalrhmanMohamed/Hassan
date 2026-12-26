@@ -394,7 +394,6 @@ export default defineResuxConfig({
       fontsModule,
       {
         strategy: 'preload',
-        deferUntilPageLoad: true,
         preconnect: true,
         families: [
           { name: 'JetBrains Mono', provider: 'local', strategy: 'eager', display: 'block', faces: [
